@@ -678,11 +678,25 @@ def marten_theft(binary):
     print('gameplay:', p.stdout.splitlines()[-1])
 
 
+def version(binary):
+    """--version prints the one line src/cub.lu writes, naming src/wolf.pkg's version, and exits 0."""
+    import runpy
+    rows = runpy.run_path(str(ROOT / 'tests' / 'version_test.py'))
+    named, written = rows['manifest_versions'](), rows['printed_lines']()
+    assert len(named) == 1 and len(written) == 1, ('--version', 'src/wolf.pkg names', named, 'src/cub.lu writes', written)
+    p = subprocess.run([str(binary), '--version'], capture_output=True, text=True)
+    want = written[0][0] + '\n'
+    assert p.returncode == 0 and p.stdout == want and p.stderr == '', ('--version', want, p.returncode, p.stdout, p.stderr)
+    assert written[0][1] == named[0], ('--version', 'src/wolf.pkg names', named[0], 'cub prints', written[0][1])
+    print('gameplay: --version prints %r, the version src/wolf.pkg names' % p.stdout.strip())
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--bin', required=True)
     args = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
+    version(Path(args.bin).resolve())
     diagonal_censuses(Path(args.bin).resolve())
     new_foes(Path(args.bin).resolve())
     foe_spacing(Path(args.bin).resolve())
