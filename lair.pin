@@ -1,4 +1,4 @@
-0e7597654025cdb853d9ae864e73395c6b8a6502
+80b1565e59f7841d47457a92b9a637f0644a0b92
 # lair.pin — the engine's commit (wolffe-lang/lair), the first line, forty
 # hex digits. tools/fetch-lair stages that tree into .lair/ and the engine's
 # tools (.lair/tools/*) refuse any other; src/<module> symlinks point into
@@ -14,3 +14,8 @@
 # wolf 0.2.36 / lupin 0.1.58 pin; no engine source moved), read twice
 # (`git ls-remote` and the commits API, identical); the goldens re-run on
 # Linux here and on macOS in tier full.
+#
+# 2026-12-01: lair 80b1565e (the engine's wolf 0.2.42 / lupin 0.1.63 /
+# wolf-std d58f9e1c pin, and lair's CI and pty-diagnostics changes since
+# 0e759765; no engine source moved), read twice (`git ls-remote` and the
+# commits API, identical); the goldens re-run on both hosts.
