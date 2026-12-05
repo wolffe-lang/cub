@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""tools/score-check — the score's gate over the built binaries (cb03).
+"""tools/score-check — the score's gate over the built binaries (#24).
 
     python3 -I tools/score-check [--update]
 
@@ -13,14 +13,14 @@ WAV carries the canonical header over the same bytes, and a part that does
 not parse is refused by name with no output written. --update writes the
 goldens afresh from the release binary.
 
-cb17: every scene script (`cub --score-scene NAME OUT`, one for each part
-cb17 wrote, and `six`, the replay above) pins its cue schedule as text
+#84: every scene script (`cub --score-scene NAME OUT`, one for each part
+#84 wrote, and `six`, the replay above) pins its cue schedule as text
 (tests/goldens/score/scene-<name>.cues: a `tick T cue NAME` line for every
 cue it starts) and its mixer's PCM by sha256 and length (scene-<name>.sha256);
 `six` renders the very bytes of replay.pcm; the Hush's first entry is silent
-from the Shallows' fade to its 300th tick (R-cb17-1 A). A part dropped from
+from the Shallows' fade to its 300th tick. A part dropped from
 the bank turns its scene's cue into the silence: a red golden by name.
-The sound census (`cub --sound-census`, the release binary): cb14's walk from
+The sound census (`cub --sound-census`, the release binary): #80's walk from
 the Shingle to Gravehollow, with the Stand's lookout, replayed through the
 schedule; every area entered cues its own part, the lookout the reveal, the
 Mere's water the crossing, the Howe the walk, the Hush its wait and motif.
@@ -41,7 +41,7 @@ OUT = ROOT / "target" / "score"
 GOLD = ROOT / "tests" / "goldens" / "score"
 HEAD_BYTES = 48000 * 4
 SEAM_BAR = 256
-# The bank's order (`score.names`): cb03's eleven, then cb17's fourteen.
+# The bank's order (`score.names`): #24's eleven, then #84's fourteen.
 NAMES = ["title", "shingle", "bramblehold", "larkmeadow", "boss-boar", "boss-lynx",
          "boss-elk", "boss-alpha", "den", "death", "crack",
          "cinderwick", "stand", "burn", "teeth", "underteeth", "mere", "shallows", "hush",
@@ -180,7 +180,7 @@ def main():
         binary = ROOT / "target" / tier / "cub"
         listed, scenes = names(binary)
         assert scenes == SCENES, scenes
-        # The cue schedules first (cb17): a part missing from the bank is
+        # The cue schedules first (#84): a part missing from the bank is
         # its scene's red line by name before any listing or render row.
         played = {}
         for name, ticks in SCENES:

@@ -24,8 +24,8 @@ def check(binary):
     assert len(rows) == 1300 and {(r[0], r[1], r[2]) for r in rows} == {(s, f, a) for s in range(50) for f in (80, 200) for a in range(13)}
     # reached == required; straight <= 12; nearest foe >= 30; the caches per
     # area (three inland and from the Teeth on, four on the coast and in the town, two in
-    # Gravehollow; cb05, cb14); bank step <= 1; flat run <= 2; textured share >= 90 %; walk <= 200;
-    # every path cell in its area's one path style (cb02c).
+    # Gravehollow; #54, #80); bank step <= 1; flat run <= 2; textured share >= 90 %; walk <= 200;
+    # every path cell in its area's one path style (#23).
     assert all(len(r) == 13 for r in rows), 'world audit row has the wrong columns'
     assert all(r[3] == r[4] and r[5] <= 12 and r[6] >= 30 and r[7] == {0: 4, 6: 4, 12: 2}.get(r[2], 3) and r[8] <= 1
                and r[9] <= 2 and r[10] >= 90 and r[11] <= 200 and r[12] == 0 for r in rows), 'world audit row out of bounds'
@@ -80,7 +80,7 @@ def check(binary):
         path.write_bytes(data)
         result = run(name, path, want=2)
         assert diagnostic in result.stderr and path.read_bytes() == data, 'invalid save silently reset'
-        # cb19 (cub#91 A (c), cub#50): a sentence, never the bare name: the
+        # #93 (cub#91 A (c), cub#50): a sentence, never the bare name: the
         # file, the version found, the versions this cub reads, what to do.
         found = re.match(rb'CUB (\d+)\n', data)
         sentence = [l for l in result.stderr.splitlines() if diagnostic in l]
@@ -99,8 +99,8 @@ def check(binary):
     run('migrate-schema-4', legacy)
     assert legacy.read_bytes().startswith(b'CUB 9\n') and b'slain 0 0 0 0 0 0 0 0 0 0 0 0 0\ngates 0\n' in legacy.read_bytes(), 'schema4 migration lost validation/state'
 
-    # A schema-5 file (cb05's seven masks, no gates word, no wrapper) migrates
-    # the same way (cb14): its masks kept, the six new areas' empty, no gate.
+    # A schema-5 file (#54's seven masks, no gates word, no wrapper) migrates
+    # the same way (#80): its masks kept, the six new areas' empty, no gate.
     legacy5 = out / 'schema-5.save'
     payload = before.decode().split('check ')[0]
     masks = re.search(r'^slain (.*)$', payload, re.M)[1].split()[:7]
@@ -115,9 +115,9 @@ def check(binary):
     assert migrated.startswith(b'CUB 9\n') and b'\ngates 0\n' in migrated, 'schema5 migration lost validation/state'
     assert re.search(rb'^slain (.*)$', migrated, re.M)[1].split()[:7] == [m.encode() for m in masks], 'schema5 migration lost the old masks'
 
-    # cb14 over cb15: the CUB 6 save and the journey 5 recording a binary
+    # #80 over #73: the CUB 6 save and the journey 5 recording a binary
     # built at cub 60890a49 wrote (tests/saves/provenance.json) migrate on
-    # this build's next write to CUB 9 (cb19's version), items, lore, name and time kept, the
+    # this build's next write to CUB 9 (#93's version), items, lore, name and time kept, the
     # six new areas' masks empty, no gate opened; a resume keeps the bytes.
     kept = b'\nslain 0 0 0 0 0 0 0 0 0 0 0 0 0\ngates 0\n'
     trunk6 = out / 'cb15-v6.save'
@@ -159,16 +159,16 @@ def check(binary):
 
 
 def wide(binary, out):
-    """The wide forest's censuses (cb05), fifty seeds at both fields: at most
-    two dens an area and no two within 110 route cells (R-cb05-3), no
+    """The wide forest's censuses (#54), fifty seeds at both fields: at most
+    two dens an area and no two within 110 route cells, no
     reversal within eight cells on any route or branch, the foes per area in
-    their bands (R-cb05-4), every dead-end spur rewarded, every area
+    their bands, every dead-end spur rewarded, every area
     generated under 50 ms at field 200."""
     for flag, green in (('--den-spacing', 'den-spacing: green'), ('--bends-audit', 'bends: green'),
                         ('--foe-census', 'foe-census: green'), ('--spurs-audit', 'spurs: green'),
                         ('--gen-bench', 'gen-bench: green'),
                         # Item 8: a scripted cub crosses Cinderwick in nine of ten seeds at both
-                        # fields (R-cb05-5), and a bite in reach lands on the Ashen from every aim.
+                        # fields, and a bite in reach lands on the Ashen from every aim.
                         ('--crossing-census', 'crossing: green'), ('--hitbox-audit', 'hitbox: green')):
         p = subprocess.run([str(binary), flag], capture_output=True, text=True)
         (out / (flag[2:] + '.txt')).write_text(p.stdout + p.stderr)

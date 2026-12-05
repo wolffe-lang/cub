@@ -14,7 +14,7 @@ FACINGS = [('n', ('up',)), ('ne', ('up', 'right')), ('e', ('right',)),
 
 def cases():
     for eighth, (name, arrows) in enumerate(FACINGS):
-        # 367ms lands on age11 exactly: the real-reader all-left boundary.
+        # 367ms lands on age 11 exactly: the real-reader all-left boundary.
         for ms in ((150, 200, 250, 330, 367) if eighth == 0 else (150,)):
             yield f'cb11-hand-{name}-{ms}', eighth * 32, arrows, ms
 

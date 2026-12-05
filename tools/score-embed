@@ -18,7 +18,7 @@ OUT = os.path.join(ROOT, "src", "score", "parts.lu")
 # The bank's order: the mixer's cue names (score.lu's `names`).
 ORDER = ["title", "shingle", "bramblehold", "larkmeadow", "boss-boar", "boss-lynx",
          "boss-elk", "boss-alpha", "den", "death", "crack",
-         # cb17: the ten later areas in the journey's order, Moonford, the moments.
+         # #84: the ten later areas in the journey's order, Moonford, the moments.
          "cinderwick", "stand", "burn", "teeth", "underteeth", "mere", "shallows", "hush",
          "howe", "gravehollow", "moonford", "reveal", "crossing", "walk"]
 

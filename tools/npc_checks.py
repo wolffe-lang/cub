@@ -1,4 +1,4 @@
-"""cb16's NPC rows on each shipping binary, with owned save paths (never HOME).
+"""#88's NPC rows on each shipping binary, with owned save paths (never HOME).
 
 The npc census (`--npc-audit`): every place an NPC stands on open ground the
 area's flood reaches, fifty seeds at both fields. The three witnesses run
@@ -6,7 +6,7 @@ through the binary with a save: the conversation (Quill's first line in the
 frame, the forest paused under it, Esc closing it), the purchase (pine and
 yarrow bought, 100 - 50 - 20 = 30 scent, the pouch and the NPCs' line in the
 save), the toll (sixty paid, the cub landed on the far causeway). The trunk
-writer's CUB 7 migrates to CUB 9 (cb19's version) at file level, the sett counted dug.
+writer's CUB 7 migrates to CUB 9 (#93's version) at file level, the sett counted dug.
 """
 from pathlib import Path
 import re
@@ -69,7 +69,7 @@ def check(binary):
     print('gameplay: npc census green (2200 places) and the conversation, purchase and toll witnesses on both tiers')
 
     # The trunk writer's CUB 7 (cub ed180ef5; tests/saves/provenance.json):
-    # the next write is CUB 9 (cb19), the sett's open shortcut counted dug, no theft kept.
+    # the next write is CUB 9 (#93), the sett's open shortcut counted dug, no theft kept.
     trunk7 = out / 'cb14-v7.save'
     trunk7.write_bytes((ROOT / 'tests/saves/cb14-v7.save').read_bytes())
     p = subprocess.run([str(binary), '--headless', '--save', str(trunk7), '--frames', '1', '--every', '1',

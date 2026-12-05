@@ -135,7 +135,7 @@ class ContainerCacheTests(unittest.TestCase):
         self.assertNotIn('tools/gameplay.py', linux)
 
     def test_gameplay_job_runs_each_backend_beside_the_linux_leg(self):
-        # cb19, R-cb19-7 B: the gameplay gates left the Linux leg for their
+        # #93, R-cb19-7 B: the gameplay gates left the Linux leg for their
         # own job, one backend a leg, on the same exact image cache.
         workflow = (ROOT / '.github/workflows/ci.yml').read_text()
         linux = workflow.split('\n  linux:', 1)[1].split('\n  gameplay:', 1)[0]

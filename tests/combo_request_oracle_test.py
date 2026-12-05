@@ -52,7 +52,7 @@ class ConsumedRequestsTest(unittest.TestCase):
                                   (25, [(1, 1)]), (26, [(1, 1), (12, 2)]),
                                   (43, [(1, 1), (12, 2)]),
                                   (44, [(1, 1), (12, 2), (25, 3)])):
-            # A single press pins cost12; the queued pair pins14 and18.
+            # A single press pins cost12; the queued pair pins14 and 18.
             data = presses(1) if stamina <= 12 else events
             self.assertEqual(predict(data, True, 60, stamina=stamina), expected)
 

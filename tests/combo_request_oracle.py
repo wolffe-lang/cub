@@ -1,6 +1,6 @@
 """Independent empty-arena bite oracle: consumed input, never observed actions.
 
-Only Space events occur in this witness. Stat1 starts at70 stamina, costs
+Only Space events occur in this witness. Stat1 starts at 70 stamina, costs
 12/14/18, and recovers2 at the end of an idle tick. No foes, movement or
 other actions are allowed to supply hidden state to this oracle.
 """

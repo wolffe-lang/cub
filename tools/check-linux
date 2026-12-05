@@ -3,7 +3,7 @@
 # `tools/check-linux` runs every Linux gate, the gameplay gates on both
 # backends included; `tools/check-linux --no-gameplay` is CI's Linux leg,
 # which leaves the gameplay gates to the parallel `gameplay` job
-# (`tools/check-gameplay native|release`, cb19's R-cb19-7 B: together the
+# (`tools/check-gameplay native|release`, #93's R-cb19-7 B: together the
 # two outran the leg's sixty minutes).
 set -eu
 ROOT=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
