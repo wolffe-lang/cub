@@ -8,7 +8,7 @@
 #              the checked machine, both builds, the selftest, the goldens
 #              on both tiers, the pty rows in the container) and, beside
 #              it, the gameplay gates in the container, one backend a leg
-#              (the `gameplay` job, cb19's R-cb19-7 B);
+#              (the `gameplay` job, from #93);
 #   tier full  the above plus the macOS leg (the build, the goldens and the
 #              pty rows on a macOS runner), its gameplay gates in their own
 #              job (`macos-gameplay`) and performance gates.
@@ -141,8 +141,8 @@ jobs:
             target/test.log
   gameplay:
     # tier: pr
-    # The gameplay gates, one backend a leg, beside the Linux leg (cb19,
-    # R-cb19-7 B): with them the leg outran its sixty minutes. The timeout
+    # The gameplay gates, one backend a leg, beside the Linux leg
+    # (#93): with them the leg outran its sixty minutes. The timeout
     # is the house rule's, (the peak phases + 180 s) x 1.4 for the native
     # leg, the slower: 9 s set-up, 14 s image, 13 s build, 1,522 s gameplay,
     # 15 s upload (cub#93's run 41274530832) -> 2,454 s, 41 minutes.
@@ -235,7 +235,7 @@ jobs:
             target/pty
   macos-gameplay:
     # The gameplay gates on both backends on a macOS runner, beside the macOS
-    # leg (cb19, R-cb19-7 B, as the Linux leg's). The timeout is the house
+    # leg (#93, as the Linux leg's). The timeout is the house
     # rule's, (the peak phases, scaled by cub#93's growth over trunk's,
     # + 180 s) x 1.4: 8 s set-up, 61 s build, the gameplay step's peak
     # 1,440 s on trunk (run 41047553331) x 1.06 = 1,526 s, 17 s upload and
