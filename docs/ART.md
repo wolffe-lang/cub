@@ -23,7 +23,7 @@ What cub draws, on both tiers, and why. Every sprite here is a mock frame commit
 `cub --art-study --dump DIR` writes, and the engine's `.lair/tools/goldens` keeps them current. Change a
 sprite and the sheet's golden moves with it; the diff shows exactly which cells.
 
-The rule for the tiers (pack's campaign R-PK-4, the lair's): one cell model, two glyph sets. The rich tier
+The rule for the tiers (pack's, and the lair's): one cell model, two glyph sets. The rich tier
 may use any code point in `docs/GLYPHS.md`; the plain tier uses code points 0-255 and the sixteen colours,
 what PAX's console font draws today. The sheet's plain half is held to that by `sprites_test` and `art_test`.
 
@@ -35,7 +35,7 @@ seven-row strokes so half-closed eyelids visibly cut into the word. The rich tie
 full blocks in red 196; plain uses bold `#` in bright red9 (SGR91), with identical geometry.
 The word stays whole for twenty ticks, then the opening's exact rounded-eye
 mask and aperture frames run in reverse. Nothing is printed over the fade.
-`cb12-fallen-word`, `cb12-fallen-half` and `cb12-fallen-closed` pin both tiers;
+The three fallen-card pty rows (word, half, closed) pin both tiers;
 the half frame is death age 65, the final closed frame age 380.
 
 The corner's existing original digit font, colour, alignment and background
@@ -45,12 +45,12 @@ only the counter rectangle, restoring the actual map beneath old digits; the
 last value is the ordinary full frame. A terminal-model test checks shrinking
 and growing digit widths against the HUD plan. The same big corner number
 is visible on the rest scene while the ledger continues to show exact totals.
-`cb12-scent-gain` and `cb12-scent-spend` enumerate every integer's frame on both
+The scent gain and spend pty rows enumerate every integer's frame on both
 tiers; changing render sampling cannot change their batches.
 
 ## The viewpoint
 
-Top down, the camera on the cub (ruling #130, R-CB-3): the cub is always the centre cell and the world
+Top down, the camera on the cub: the cub is always the centre cell and the world
 scrolls under it in every direction. North is up the screen; the Ashwater lies to the north of the Shingle,
 Thornmere's woods to the south and the sides.
 
@@ -587,7 +587,7 @@ wet walls with the glow-worms' pink and bones in rows.
 
 The props atlas (`props-rich`/`props-plain`) grew from 24 drawings to 40 (eight rows of five, the opened forms on
 the ninth); `docs/GLYPHS.md` gained `⠛` U+281B, `⡇` U+2847, `⢸` U+28B8 and `⣤` U+28E4, all inside PAX's console
-extent (gm01's `font/extent.txt` draws every braille pattern and block element).
+extent (the font's `font/extent.txt` draws every braille pattern and block element).
 
 ## The NPCs (#88, 2026-10-29)
 

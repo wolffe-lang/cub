@@ -1,7 +1,7 @@
 # The rich tier's glyphs
 
 Every code point cub's rich tier can draw, each once. This list is the specification for PAX's console font
-row for cub (the cub track's M-CB5, with pack's pk04): once PAX's font draws each of these at one cell, PAX
+row for cub (milestone M-CB5, with pack#26): once PAX's font draws each of these at one cell, PAX
 runs the rich tier unchanged. The plain tier uses nothing above U+00FF, so it needs no row.
 
 The list is held to the code by a test: `src/glyphs_test.lu` reads this file and compares the `U+` entries

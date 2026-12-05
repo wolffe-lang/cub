@@ -108,7 +108,7 @@ The first OS repeat after a 250/500-ms initial delay is also indistinguishable
 from a fresh press and can request one extra strike. This heuristic does
 not promise physical key-up detection or reject every held-key repeat.
 
-The reported play terminal is Ghostty on macOS. The `cb11-hand-reader` row
+The reported play terminal is Ghostty on macOS. The hand-reader pty row
 feeds Ghostty-compatible sequences through the real reader, checks the
 flags request, and compares live strike numbers with replay. Its gating
 cadence is paced by observed trace ticks: hand presses use cumulative30Hz
@@ -239,9 +239,9 @@ It never changes a saved stat. Normal play defaults to 100.
 
 `--combat-witness` is an explicit test-only empty-arena setup for the live
 input rows. Its setup is recorded too; it is not a normal journey or an
-undisclosed gameplay teleport. `cb04b-*` pty rows report eight aims,
+undisclosed gameplay teleport. The aim pty rows report eight aims,
 no-arrow roll, long-held chords, releases, displacement and facing.
-`cb07-strikes` types Right, its release and three Space presses as
+The strikes pty row types Right, its release and three Space presses as
 negotiated events, replays the recording headless a frame a tick, and
 measures the cub's drawn pixels on every frame: a cell forward-left for
 four ticks, a cell forward-right, two cells forward with the head swung
@@ -313,6 +313,6 @@ there, Enter on the seed and Enter on the difficulty start it, as always.
 A legacy save left where it is (corrupt, from a newer cub, or untouched by
 a `--save NAME` start) is named on the title and once on standard error.
 A refusal on the Load page wraps over up to eight lines above the hint.
-The `cb19-old-save-default` and `cb19-old-save-named` pty rows inject the
+The old-save pty rows (default and named) inject the
 keys, waiting on the menu's traced ticks; `feel-controls` waits on the
 game's own trace for every injection since #93 (cub#90).

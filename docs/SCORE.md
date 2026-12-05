@@ -1,9 +1,9 @@
 # The score
 
-cub's music is original: twenty-five parts written for the game in the part format the engine reads (pax's
-`notes/px32-format.md`; lair's `docs/SOUND.md`), committed as text under `score/` and carried inside the
+cub's music is original: twenty-five parts written for the game in the part format the engine reads (pax#36's
+format note; lair's `docs/SOUND.md`), committed as text under `score/` and carried inside the
 binary (`tools/score-embed` writes `src/score/parts.lu`; `src/score_test.lu` holds the two equal). Nothing
-is sampled, quoted or borrowed; no public-domain piece is used. The engine's mixer (lair, lr01) renders
+is sampled, quoted or borrowed; no public-domain piece is used. The engine's mixer (lair#8) renders
 every part to 48 kHz stereo PCM; the goldens under `tests/goldens/score/` pin the bytes on both hosts and
 both compiler backends (`tools/score-check`).
 
@@ -11,7 +11,7 @@ both compiler backends (`tools/score-check`).
 |---|---|---|
 | macOS arm64 | each part rendered once to a WAV at start (`~/.cub/sound/`, about a second), the current cue's WAV played by `/usr/bin/afplay`, a child of the game ended when the cue changes | the `sound-live` pty row: afplay appears as the game's child and is gone with it |
 | Linux x86-64 | the same WAVs; `paplay` where it is installed, else the refusal `player_missing: paplay` once on stderr before the terminal opens and a silent game | the `sound-live` row in the container (the WAVs are the sink), `sound-oss` names the OSS stub's refusal |
-| PAX | the OSS stub (`oss_ioctl_unsupported`) until wolf-std grows an ioctl adapter; `/dev/dsp` is #54's with gm01 | — |
+| PAX | the OSS stub (`oss_ioctl_unsupported`) until wolf-std grows an ioctl adapter; `/dev/dsp` is #54's | — |
 
 ## The parts
 
@@ -101,8 +101,8 @@ PCM digest, byte length and one-second PCM head are pinned on both hosts.
 The deterministic sink is the engine's mixer: `cub --score-replay OUT` runs a fixed six-second scene
 replay (the title, the Shingle, a den, the Shingle, the boar, a fall, the wake) through `sound.cue` and
 `sound.tick`; `tests/goldens/score/replay.pcm` pins every fade and the sting's hold. The audible sink plays
-WAVs: lr01's engine mixes prepared PCM but streams none, so a live transition is a cut where the mixer has a
-fade. The lair follow-on that closes the gap is a streaming sink (lr02) or a cancel on
+WAVs: lair#8's engine mixes prepared PCM but streams none, so a live transition is a cut where the mixer has a
+fade. The lair follow-on that closes the gap is a streaming sink or a cancel on
 `sound.Output`.
 
 ## Off
@@ -126,7 +126,7 @@ python3 -I tools/score-check         the goldens, the seams, the WAV header, the
 python3 -I tools/score-check --update   write the goldens afresh (the release binary)
 ```
 
-The goldens are a sha256 and length per part with the part's first second of PCM (R-cb03-4 B: a whole
+The goldens are a sha256 and length per part with the part's first second of PCM (adopted: a whole
 bank is about 26 MB), and the whole replay's PCM. #84 added a script for every new part
 (`score.scene_names`: its trigger from the scene before it, through the real schedule): each pins its cue
 schedule as text (`scene-NAME.cues`, a `tick T cue NAME` line a cue) and its mixer's PCM by sha256 and

@@ -168,7 +168,7 @@ CUB 6 wrappers migrate with empty new item fields.
 | macOS, Terminal.app or iTerm2 (arm64) | rich: block elements, braille, 256 colours, true colour where `COLORTERM` says so | pty-tested; physical-terminal glyph measurements remain open |
 | Linux, any UTF-8 terminal emulator (x86-64) | rich | the pty rows run in opted-in full CI and nightly, inside a container |
 | a Linux virtual terminal (`TERM=linux`) | plain: code points 0-255 and the sixteen colours | detected from `TERM`; untested on a VT itself |
-| PAX's console | plain today; rich once PAX's font draws `docs/GLYPHS.md` | the installer row and the font row are the #54 lane's, with pack's pk04 |
+| PAX's console | plain today; rich once PAX's font draws `docs/GLYPHS.md` | the installer row and the font row are #54's, with pack#26 |
 
 The terminal must be at least 80 columns by 24 rows; the field grows to fill a larger one.
 
