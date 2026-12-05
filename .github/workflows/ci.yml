@@ -206,7 +206,7 @@ jobs:
         run: .lair/tools/check-fmt
       - name: the unit tests
         run: .lair/tools/test
-      # RULES section 4's memory gate is nomad's (the maintainer's Mac); the
+      # RULES section 4's memory gate is a development Mac's; the
       # runner's free-memory figure means nothing for it (lair's lib-mem.sh).
       - name: build, both tiers
         env:
