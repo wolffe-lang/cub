@@ -26,7 +26,7 @@ saved. The pool is bounded to **128 pickups**; a full pool refuses Drop and
 a full-stack cache reward rather than destroying inventory. Lore appends
 stable ids once in discovery order, up to **32 lines**, and is read through
 the rest menu's Lore row. Lore ids are append-only: existing coals/frame/stump
-lines are 10/11/12 without wording changes; #80's lines are 13..31 (the five
+lines are10/11/12 without wording changes; #80's lines are 13..31 (the five
 areas', the Howe's five standing stones', the nine alcoves'), which fills the
 32 slots: the next line (#88's) needs a wider save, a format bump.
 Menus freeze effect/attack/lifetime clocks and
