@@ -8,7 +8,7 @@ use sim
 use terrain
 
 /// Path zero is the spine, one the shortcut, then cache branches; coast last is shore.
-/// An inland cache branch is sampled along its shaped centreline (cb05,
+/// An inland cache branch is sampled along its shaped centreline (#54,
 /// `forest.branch_point`); whether it runs along x there decides the
 /// transverse axis the width and the step are measured on.
 pub fn point(seed: int, field: int, area: int, path: int, at: int) -> (int, int, bool) {
@@ -83,8 +83,8 @@ pub fn census() -> int {
                                 d += 1
                             }
                         }
-                        // cb04d's transverse step on the spines, the shortcut
-                        // and the shore; a shaped branch (cb05) turns through
+                        // #38's transverse step on the spines, the shortcut
+                        // and the shore; a shaped branch (#54) turns through
                         // every axis and is measured by the bends audit instead.
                         let shaped = area != 0 && path >= 2
                         let delta = if at == start || shaped {

@@ -30,7 +30,7 @@ pub struct Menu {
     seed: int,
     saves: List[registry.Entry],
     recordings: List[Recording],
-    /// What the start did with an old save (cb19, cub#91 A): the line the
+    /// What the start did with an old save (#93, cub#91 A): the line the
     /// title shows, "" for none; `offer_new` when the old file was kept
     /// aside, so the title's key lands on New journey.
     notice: str,
@@ -286,7 +286,7 @@ fn clipped(text: str, width: int) -> str {
 }
 
 /// `text` in lines of at most `width` cells, broken at spaces; a word
-/// longer than a line is cut at the width (cb19: a refusal names a path).
+/// longer than a line is cut at the width (#93: a refusal names a path).
 pub fn wrap(text: str, width: int) -> List[str] {
     var lines = List[str]()
     if width < 1 { return lines }
@@ -311,7 +311,7 @@ pub fn wrap(text: str, width: int) -> List[str] {
     lines
 }
 
-/// The title's notice (cb19, cub#91 A): what the start did with an old
+/// The title's notice (#93, cub#91 A): what the start did with an old
 /// save, in the card's lower rows in place of its key line, both tiers.
 pub fn draw_notice(m: Menu, s: sim.Sim, t: int, mut g: grid.Grid) {
     if m.page != -1 || m.notice == "" { return }
@@ -429,7 +429,7 @@ pub fn render(m: Menu, s: sim.Sim, t: int, mut g: grid.Grid) {
             i += 1
         }
     }
-    // A refusal is a sentence (cb19): wrapped upward from the error row,
+    // A refusal is a sentence (#93): wrapped upward from the error row,
     // eight lines at most, over the list's last rows.
     let lines = wrap(m.error, width - 4)
     let shown = if lines.len < 8 then lines.len else 8

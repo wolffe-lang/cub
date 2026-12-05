@@ -3,7 +3,7 @@
 # `tools/check-linux` runs every Linux gate, the gameplay gates on both
 # backends included; `tools/check-linux --no-gameplay` is CI's Linux leg,
 # which leaves the gameplay gates to the parallel `gameplay` job
-# (`tools/check-gameplay native|release`, cb19's R-cb19-7 B: together the
+# (`tools/check-gameplay native|release`, as #93 adopted: together the
 # two outran the leg's sixty minutes).
 set -eu
 ROOT=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
@@ -27,6 +27,10 @@ stage() {
     echo "ci-stage $name END utc=$(date -u +%FT%TZ) elapsed_seconds=$(($(date +%s) - started)) status=$status"
     return "$status"
 }
+stage public-text-self-test python3 -I tools/check-public-text --self-test
+# The container may see the mounted checkout as another user's: trust it for this
+# check's own git calls only.
+stage public-text env GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory 'GIT_CONFIG_VALUE_0=*' python3 -I tools/check-public-text
 stage python-tests python3 -I -m unittest discover -s tests -p '*_test.py'
 stage pty-fixtures python3 -I tools/prepare-pty
 stage engine-check .lair/tools/check-linux

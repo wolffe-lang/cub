@@ -1,7 +1,7 @@
 #!/bin/sh
 # Run inside the engine container: one backend's build and its gameplay gate,
 # `tools/check-gameplay native|release`. CI's `gameplay` job runs each
-# backend in its own leg beside the Linux leg (cb19, R-cb19-7 B: the two
+# backend in its own leg beside the Linux leg (#93, adopted: the two
 # gameplay gates and the Linux leg together outran its sixty minutes);
 # `tools/check-linux` alone still runs both, for a lane's whole Linux gate.
 set -eu

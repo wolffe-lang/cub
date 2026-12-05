@@ -78,7 +78,7 @@ fn test_cb18_a_decode_counts_the_six_without_placing_them() {
 }
 
 fn test_cb18_no_new_foe_spawns_in_an_npc_talk_radius() {
-    // cb16's anchors: before the rule the Stand's last marten (row 192)
+    // #88's anchors: before the rule the Stand's last marten (row 192)
     // spawned within four clear cells of the Hermit's ruin in 94 of the
     // spawn census's 100 worlds, these among them; the census holds all.
     for w in [(0, 80), (2, 80), (0, 200)] {

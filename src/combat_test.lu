@@ -114,7 +114,7 @@ fn test_roll_edges_and_long_travel() {
 
 fn test_dodge_avoids_a_bite_not_a_body() {
     var s = arena()
-    // cb02c: the weasel on the contact ring dead ahead (its body touching
+    // #23: the weasel on the contact ring dead ahead (its body touching
     // the cub's east-facing one), not inside the cub's drawing.
     s.foes[0].x = s.x + 7 * sim.FP
     strike_at(mut s)
@@ -282,7 +282,7 @@ fn test_lunge_breaks_gate_and_rest_keeps_it_open() {
 
 fn test_ordinary_motion_cannot_cross_a_foe_body() {
     var s = arena()
-    // cb02c: a still weasel in the cub's row, a cell clear of its body.
+    // #23: a still weasel in the cub's row, a cell clear of its body.
     s.foes[0].x = s.x + 8 * sim.FP
     s.foes[0].phase = sim.STAGGER
     s.foes[0].since = 1000

@@ -1,5 +1,5 @@
 //! member: false
-//! cb06: timing, material separation, blinking and score synchronisation.
+//! #49: timing, material separation, blinking and score synchronisation.
 
 use art
 use controls

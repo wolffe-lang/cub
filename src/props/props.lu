@@ -50,35 +50,35 @@ pub const HOLLOW: int = 13
 /// burrow sprite identifier.
 pub const BURROW: int = 14
 
-/// The low embers (cb05): a ring of coals still warm in the grass.
+/// The low embers (#54): a ring of coals still warm in the grass.
 pub const COALS: int = 15
 
-/// The ash shelter (cb05): the charred frame of a hut.
+/// The ash shelter (#54): the charred frame of a hut.
 pub const FRAME: int = 16
 
-/// A burnt stump (cb05): the coal roots' stump-field.
+/// A burnt stump (#54): the coal roots' stump-field.
 pub const STUMP: int = 17
 
-/// The lightning-split oak (cb05): by the split roots.
+/// The lightning-split oak (#54): by the split roots.
 pub const OAK: int = 18
 
-/// The crack in the stone (cb05): by the ledge cleft.
+/// The crack in the stone (#54): by the ledge cleft.
 pub const CLEFT: int = 19
 
-/// The willow over the water (cb05): by the willow root.
+/// The willow over the water (#54): by the willow root.
 pub const WILLOW: int = 20
 
-/// Quill's first perch (cb05): a dead tree, the raven on it.
+/// Quill's first perch (#54): a dead tree, the raven on it.
 pub const PERCH: int = 21
 
-/// An old scent mark on a stump (cb05): the dead ends' reward.
+/// An old scent mark on a stump (#54): the dead ends' reward.
 pub const SCENT_MARK: int = 22
 
-/// A heap of ash in a yard with something under it (cb05): Cinderwick's
+/// A heap of ash in a yard with something under it (#54): Cinderwick's
 /// caches; dug, the hollow in the heap.
 pub const ASHHEAP: int = 23
 
-/// The lookout at the Stand's top (cb14): a railed ledge.
+/// The lookout at the Stand's top (#80): a railed ledge.
 pub const LOOKOUT: int = 24
 
 /// The cutters' ruin beside it: four walls and no roof.
@@ -243,7 +243,7 @@ pub fn draw_at(mut g: grid.Grid, t: int, row: int, col: int, kind: int, opened: 
     }
 }
 
-/// All landmarks and empty cache forms for the committed art atlas (cb14:
+/// All landmarks and empty cache forms for the committed art atlas (#80:
 /// forty kinds, eight rows of five; the opened forms on the ninth).
 pub fn sheet(t: int) -> grid.Grid {
     var g = grid.new(47, 80)

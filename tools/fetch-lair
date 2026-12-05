@@ -14,8 +14,8 @@
 # The engine's modules reach the compiler as symlinks src/<module> ->
 # ../.lair/src/<module>, because a wolf.pkg path dependency cannot import
 # its own sibling modules at wolf 0.2.35 (E0301; the reproducer is lair's
-# notes/cb00-evidence/probes/dep-sibling/, the wolf-lang issue cb00 asked to
-# be filed). When that is answered the pin stays and the symlinks go.
+# notes/cb00-evidence/probes/dep-sibling/, the wolf-lang issue that #2
+# asked to be filed). When that is answered the pin stays and the symlinks go.
 set -eu
 GAME_ROOT=$(cd "$(dirname "$0")" && pwd -L)
 GAME_ROOT=${GAME_ROOT%/*}
@@ -46,7 +46,7 @@ mkdir -p .lair
 git -C "$tmp/lair" archive FETCH_HEAD | tar -x -C .lair
 echo "$have" >.lair/LAIR-REV
 # `src/*`, never `src/*/`: a dangling symlink is no directory and the
-# slashed glob skipped exactly the links this looks for (cb00's pin plant
+# slashed glob skipped exactly the links this looks for (#2's pin plant
 # passed this check and died at the planner instead).
 for d in src/*; do
     if [ -L "$d" ] && [ ! -e "$d" ]; then

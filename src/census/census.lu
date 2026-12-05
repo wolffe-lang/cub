@@ -1,5 +1,5 @@
 //! census — what the frame shows of bodies, measured from the drawings
-//! (cb02c). A creature's footprint is the rectangle of cells its
+//! (#23). A creature's footprint is the rectangle of cells its
 //! silhouette covers where the frame draws it: the bitmap turned to the
 //! facing the frame uses, its anchor at the creature's own cell, the
 //! cub's at its presentation offset too (`sim.attack_offset`), widened by
@@ -42,7 +42,7 @@ pub fn quarter(heading: int) -> int {
     ((heading + 32) % sim.TURN + sim.TURN) % sim.TURN / 64
 }
 
-/// The facing the frame draws the cub in: its body's (cb02c, the aim's
+/// The facing the frame draws the cub in: its body's (#23, the aim's
 /// during an attack and the heading's eighth otherwise, held while a
 /// swing has no room).
 pub fn cub_facing(s: sim.Sim) -> int {
@@ -50,7 +50,7 @@ pub fn cub_facing(s: sim.Sim) -> int {
 }
 
 /// The drawing the frame uses for the cub: the cub's, or the wolf's after
-/// the end (cb04).
+/// the end (#30).
 fn cub_drawing(s: sim.Sim) -> silhouette.Bitmap {
     if s.end {
         silhouette.wolf_eighth(0, 0, s.body_facing)
@@ -97,7 +97,7 @@ pub fn cub_box(s: sim.Sim) -> Box {
 /// A ground foe's footprint where the frame draws it.
 pub fn foe_box(f: sim.Foe) -> Box {
     if sim.is_new_foe(f.kind) {
-        // cb18's six are drawn from art's own bitmaps, not the engine's
+        // #86's six are drawn from art's own bitmaps, not the engine's
         // silhouettes (`silhouette.foe` falls through to a boss's drawing
         // for any kind past the Ashen): the census reads those drawings.
         return placed(
@@ -134,7 +134,7 @@ pub fn overlap(a: Box, b: Box) -> bool {
 }
 
 /// Whether a bite aimed at foe `i` would reach it under the rule in force
-/// (cb02c: two cells counted from the bodies, `sim.in_reach`).
+/// (#23: two cells counted from the bodies, `sim.in_reach`).
 pub fn reachable(s: sim.Sim, i: int) -> bool {
     sim.in_reach(s, i, 2)
 }
@@ -188,7 +188,7 @@ pub fn observe(mut c: Counts, s: sim.Sim) {
     c.ticks += 1
     if s.scene != 0 || s.action == sim.FALL || s.den { return }
     // Each tick's drawings die with the tick: a census over hundreds of
-    // thousands of ticks stays flat in memory (cb02c's first run grew to
+    // thousands of ticks stays flat in memory (#23's first run grew to
     // 13 GB without this).
     var any = false
     region tick {

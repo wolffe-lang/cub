@@ -1,4 +1,4 @@
-//! digits — the HUD's big number (cb07): the scent the cub carries, drawn
+//! digits — the HUD's big number (#56): the scent the cub carries, drawn
 //! in a digit font taller than text so it reads from the corner of the
 //! eye. Each digit is an original three-by-five pixel drawing. On the
 //! rich tier the pixels are quadrants, two across and two down a cell,
@@ -72,7 +72,7 @@ pub const RICH_ROWS: int = 3
 /// The plain tier's width in cells: three a digit and a cell between.
 pub fn plain_width(n: int) -> int { pixel_width(decimal(n)) }
 
-/// R-cb07-4, recommendation A: the plain tier's digits are the same
+/// Adopted: the plain tier's digits are the same
 /// three-by-five font in `#` cells, five rows tall. The alternative (B)
 /// is a three-row font of `_` and `|` strokes (`plain_cells_of` with
 /// `false`); this one line switches it.
@@ -84,7 +84,7 @@ pub fn plain_rows() -> int { if PLAIN_DIGITS_TALL then PLAIN_ROWS_TALL else 3 }
 /// The plain tier's height in rows with the 3x5 font.
 pub const PLAIN_ROWS_TALL: int = 5
 
-/// The three rows of a digit in strokes (R-cb07-4 B): `_` and `|` on a
+/// The three rows of a digit in strokes: `_` and `|` on a
 /// three-wide cell, the seven-segment shapes a terminal shows.
 pub fn stroke_glyph(d: int) -> List[str] {
     match d {

@@ -1,4 +1,4 @@
-//! folk — the NPCs' drawings (cb16), in the house grammar (cb02b's
+//! folk — the NPCs' drawings (#88), in the house grammar (#22's
 //! silhouettes): on the rich tier a bitmap of braille pixels, two across
 //! and four down a cell, drawn facing north and turned by quarters, one
 //! drawing a creature; on the plain tier a few ASCII cells, the same for
@@ -144,7 +144,7 @@ pub fn plain(who: int, frame: int, feint: bool) -> List[str] {
     r
 }
 
-/// The NPC's colour on a tier (`docs/PALETTE.md`, cb16's rows).
+/// The NPC's colour on a tier (`docs/PALETTE.md`, #88's rows).
 pub fn colour(t: int, who: int) -> int {
     if t == tier.RICH {
         if who == npc.QUILL { return 61 }

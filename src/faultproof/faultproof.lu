@@ -1,4 +1,4 @@
-//! Explicit headless fixtures for the small-fault regressions, cb10.
+//! Explicit headless fixtures for the small-fault regressions, #68.
 //! The water fixture replays only ordinary keys through sim.step. Each
 //! disclosed round posts a fox at contact, lets its real strike land,
 //! then freezes its AI at gap zero for a real keyed bite. It is not an

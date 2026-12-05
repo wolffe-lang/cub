@@ -4,7 +4,7 @@
 //! it. Every answer is a pure function of the seed and a world cell, read
 //! through the engine's noise and hash (`world`), so the camera can ask
 //! for any cell at any time and the same seed is the same bank on every
-//! machine. The area graph and the other areas are cb02's; this is the one
+//! machine. The area graph and the other areas are #14's; this is the one
 //! screen the scaffold draws.
 //!
 //! The forest's cover is a two-dimensional value noise built from the
@@ -45,56 +45,56 @@ pub const REEDS: int = 6
 /// A rock jetty, or the crags' stone: solid on both tiers.
 pub const ROCK: int = 7
 
-/// Shallows: the Ashwater where it can be waded (the Shallows' ford, cb04):
+/// Shallows: the Ashwater where it can be waded (the Shallows' ford, #30):
 /// open ground, but the current halves the cub's pace in it.
 pub const SHALLOWS: int = 8
 
-/// Ash: the burn's ground and Cinderwick's (cb05): open, grey underfoot.
+/// Ash: the burn's ground and Cinderwick's (#54): open, grey underfoot.
 pub const ASH: int = 9
 
-/// A ruined wall in Cinderwick (cb05): solid on both tiers.
+/// A ruined wall in Cinderwick (#54): solid on both tiers.
 pub const WALL: int = 10
 
-/// An ember that never went out (cb05): open ground, a little heat
+/// An ember that never went out (#54): open ground, a little heat
 /// (contact costs health), light at night, the Ashen's gathering place.
 pub const EMBER: int = 11
 
-/// The Stand's needle floor (cb14): open, rust needles on the ridge.
+/// The Stand's needle floor (#80): open, rust needles on the ridge.
 pub const NEEDLES: int = 12
 
-/// A pine of the Stand (cb14): a straight trunk two cells tall; solid.
+/// A pine of the Stand (#80): a straight trunk two cells tall; solid.
 pub const PINE: int = 13
 
-/// A charred trunk of the Burn (cb14): still standing, every third
+/// A charred trunk of the Burn (#80): still standing, every third
 /// leaning; solid.
 pub const CHAR: int = 14
 
-/// An ash drift of the Burn (cb14): open, but the cub sinks into it (half
+/// An ash drift of the Burn (#80): open, but the cub sinks into it (half
 /// pace) and lays no trail in it.
 pub const DRIFT: int = 15
 
-/// A stepping stone of the Mere (cb14): open ground over the water that
+/// A stepping stone of the Mere (#80): open ground over the water that
 /// sinks a beat after the cub steps on it (`sim.stone_sunk`).
 pub const STONE: int = 16
 
-/// The Underteeth's wet stone wall (cb14): solid.
+/// The Underteeth's wet stone wall (#80): solid.
 pub const CAVE: int = 17
 
-/// A glow-worm cluster of the Underteeth (cb14): open floor with light
-/// three cells round it; cb18's foes stand on it.
+/// A glow-worm cluster of the Underteeth (#80): open floor with light
+/// three cells round it; #86's foes stand on it.
 pub const GLOW: int = 18
 
-/// The Underteeth's spring (cb14): a pool the cub refills its water at.
+/// The Underteeth's spring (#80): a pool the cub refills its water at.
 pub const SPRING: int = 19
 
-/// A barrow of the Howe (cb14): a three-cell hump; solid.
+/// A barrow of the Howe (#80): a three-cell hump; solid.
 pub const MOUND: int = 20
 
-/// A standing stone of the Howe (cb14): two cells tall; solid; a line of
+/// A standing stone of the Howe (#80): two cells tall; solid; a line of
 /// the old pack's lore on its face.
 pub const MENHIR: int = 21
 
-/// A gate's cells (cb14): the windthrown pine's squeeze at the Stand's
+/// A gate's cells (#80): the windthrown pine's squeeze at the Stand's
 /// top, the burnt oak across the Burn's way on, the sett's squeeze into the
 /// Underteeth, the stone mouth into Gravehollow. Open ground to the
 /// forest; the simulation holds each shut by its own rule (`sim.blocked`).
@@ -106,8 +106,8 @@ pub const KINDS: int = 23
 /// Whether a kind is solid for the forest's flood and every actor (the
 /// gates apart: the simulation's rule).
 pub fn solid(k: int) -> bool {
-    // The five kinds of cb02 first: the old areas' cells never pay for
-    // cb14's.
+    // The five kinds of #14 first: the old areas' cells never pay for
+    // #80's.
     if k < NEEDLES { return k == TRUNK || k == DARK || k == WATER || k == ROCK || k == WALL }
     k == PINE || k == CHAR || k == CAVE || k == MOUND || k == MENHIR
 }
@@ -225,7 +225,7 @@ pub fn start(seed: int) -> (int, int) {
 
 /// Seeded long-wave noise and broad sixteen-cell anchors keep curves
 /// natural while avoiding long equal-cell runs after quantisation: the
-/// meander in fixed-point units (cb05: a route that sums two curves rounds
+/// meander in fixed-point units (#54: a route that sums two curves rounds
 /// once, so the sum never steps against itself).
 pub fn meander_fp(seed: int, ch: int, at: int) -> int {
     var k = at / 16
@@ -251,7 +251,7 @@ pub fn smoothstep(t: int) -> int {
 }
 
 /// The meander of a route `l` rows long that must stand at zero at both
-/// ends (its portals), in fixed point (cb05): the anchors at and beyond
+/// ends (its portals), in fixed point (#54): the anchors at and beyond
 /// the ends are zero, so the way in and out is one smooth bend, and the
 /// noise fades over the first and last sixteen rows. A curve tapered by a
 /// factor instead bends one way and then the other wherever its slope

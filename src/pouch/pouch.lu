@@ -22,8 +22,8 @@ pub const KINDS: int = 5
 /// Maximum world pickups; a full pool refuses inventory drops.
 pub const PICKUPS: int = 128
 
-/// Maximum discovered lore lines, in discovery order (cb16: 48; cb15's
-/// 32 were exactly full at cb14's last line, and `journey 6` and earlier
+/// Maximum discovered lore lines, in discovery order (#88: 48; #73's
+/// 32 were exactly full at #80's last line, and `journey 6` and earlier
 /// snapshots carry 32, `LORE_SLOTS_V6`).
 pub const LORE_SLOTS: int = 48
 
@@ -211,7 +211,7 @@ pub fn from_values(v: List[int], at: int, areas: int) -> Pouch ! {invalid} {
     from_values_sized(v, at, areas, LORE_SLOTS)?
 }
 
-/// `from_values` over a snapshot whose lore takes `slots` slots (cb16:
+/// `from_values` over a snapshot whose lore takes `slots` slots (#88:
 /// `LORE_SLOTS`, or `LORE_SLOTS_V6` for a `journey 5` or `journey 6`).
 pub fn from_values_sized(v: List[int], at: int, areas: int, slots: int) -> Pouch ! {invalid} {
     if at < 0 || v.len < at + 7 + slots + PICKUPS { return invalid }

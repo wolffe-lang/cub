@@ -1,5 +1,5 @@
-//! ghost — the ghosts from replays (cb04, the campaign's innovation 1,
-//! R-CB-1's spot). Every death writes the run to a `.pk` file (the
+//! ghost — the ghosts from replays (#30, the campaign's innovation 1:
+//! a death's spot). Every death writes the run to a `.pk` file (the
 //! engine's format, `write_ghost` in the entry); this module adds to that
 //! file the ghost's **trailer**: the cub's position, facing, pose and area
 //! on each of the last `TICKS` ticks, as numeric events in cub's own
@@ -10,7 +10,7 @@
 //! silhouette there. The death's spot is the trailer's last frame.
 //!
 //! The game shows the last `SHOWN` deaths' spots in the cub's area as dim
-//! marks, fading by age (R-cb04-1 A), and when the cub comes within `NEAR`
+//! marks, fading by age, and when the cub comes within `NEAR`
 //! cells of one, that death's last seconds play as a ghost moving through
 //! the world, resting `REST` ticks between plays. Playback is a function
 //! of the simulation's tick, so the goldens pin it.
@@ -25,7 +25,7 @@ pub const TICKS: int = 90
 /// The pause between two plays of a ghost, ticks.
 pub const REST: int = 60
 
-/// The deaths shown, newest first (R-cb04-1 A).
+/// The deaths shown, newest first.
 pub const SHOWN: int = 5
 
 /// Cells within which a ghost's death plays.
@@ -124,14 +124,14 @@ fn ev(tick: int, i: int, value: int) -> replay.Event {
 }
 
 /// New trailers tag eighths as 8..15. Legacy 0..3 quarters keep their
-/// direction; no event id or replay schema changes (R-cb08-5 A).
+/// direction; no event id or replay schema changes.
 pub fn decode_facing(value: int) -> int {
     if value >= 8 && value <= 15 then value - 8 else (value % 4 + 4) % 4 * 2
 }
 
 /// The ghost a death's replay describes, read from its trailer with the
 /// engine's reader; `none` for a file without one (a death archived
-/// before cb04, or another game's).
+/// before #30, or another game's).
 pub fn from_replay(r: replay.Replay, name: str) -> Ghost ! {none} {
     var frames = List[Frame]()
     var last = -1

@@ -1,6 +1,6 @@
 # Terminal keys
 
-## Inventory and Lore (cb15)
+## Inventory and Lore (#73)
 
 `i` opens the pouch over the field and pauses the forest. All four arrows
 move among held items; Space opens the selected item's tooltip. Arrows
@@ -16,7 +16,7 @@ Discard destroys one item. Negotiated repeat `i` does not toggle.
 At rest, Up/Down now wrap over the five stats, Confirm and Lore. Space or
 Enter on Lore opens discovered lines; Up/Down scroll, Esc / `i` / `r`
 returns to the ledger, and Esc / `r` there leaves rest. Every item/menu
-key is recorded using ordinary replay keys; `inventory` is appended id37.
+key is recorded using ordinary replay keys; `inventory` is appended id 37.
 These are replay/decoder witnesses, not a claim of new physical-terminal
 measurements.
 
@@ -39,7 +39,7 @@ remain unmeasured. The decoder selftest checks every split of each sequence.
 | w | `77` | drink |
 | r | `72` | rest at a nearby den; interact with a shortcut or cache; pick up an item on the cub's cell |
 | i | `69` | open or close the paused inventory |
-| m | `6D` | the music off, on again (cb03; `--mute` and `CUB_SOUND=0` keep it off) |
+| m | `6D` | the music off, on again (#24; `--mute` and `CUB_SOUND=0` keep it off) |
 | Enter | `0D` | confirm pending growth when Confirm is selected at rest |
 | q | `71` | quit |
 
@@ -108,7 +108,7 @@ The first OS repeat after a 250/500-ms initial delay is also indistinguishable
 from a fresh press and can request one extra strike. This heuristic does
 not promise physical key-up detection or reject every held-key repeat.
 
-The reported play terminal is Ghostty on macOS. The `cb11-hand-reader` row
+The reported play terminal is Ghostty on macOS. The hand-reader pty row
 feeds Ghostty-compatible sequences through the real reader, checks the
 flags request, and compares live strike numbers with replay. Its gating
 cadence is paced by observed trace ticks: hand presses use cumulative30Hz
@@ -134,13 +134,13 @@ The wall-clock variant is measurement only, outside the default gate rows:
 `python3 -I tests/combo_pty.py --measure-wall-clock --bin target/native/cub`.
 It prints nominal/sent times, recorded bite ticks, delivered gaps and strike
 sequences without treating nominal milliseconds as a tick-policy assertion.
-The retained Mac failure included sends at602.493 and670.008ms for nominal
+The retained Mac failure included sends at 602.493 and 670.008ms for nominal
 600 and660ms, and a nominal100-ms sequence consumed at ticks3,7,9. The
 <=2/>=3 policy is unchanged; the two kinds of measurement are kept separate.
 
 ## Physical Shift+Space probe, 2026-10-25
 
-In the maintainer's play terminal, `TERM=xterm-256color`, the pinned engine
+In the playtest terminal, `TERM=xterm-256color`, the pinned engine
 keyprobe received `20  b' '` for Shift+Space, then `71  b'q'`. This is a
 physical-key measurement supplied from that session, not injected pty
 input; the terminal application name was not supplied, so it is not a
@@ -161,15 +161,15 @@ scene. `m` is the music's switch, recorded as `mute` and inert in the simulation
 play. The new pty save rows use `q` and the engine's typed byte `03` while
 a real save stage exists; neither row sends a signal from a script.
 
-## Death card (cb12)
+## Death card (#74)
 
 The death dissolve lasts30 ticks; only then does `FALLEN` appear. After the word
-has shown for20 ticks, any ordinary key skips the reversed closing-eye animation.
+has shown for 20 ticks, any ordinary key skips the reversed closing-eye animation.
 The key is consumed, not also a move. `q` likewise skips the card rather than
 quitting; Ctrl-C remains an immediate interrupt. Earlier keys do not skip. With
 no key the eyes finish closing before the cub wakes at its last den.
 
-## The title and the end (cb04, 2026-10-26)
+## The title and the end (#30, 2026-10-26)
 
 The game opens on the title: any decoded key opens the fire menu, without
 performing a gameplay move. Continue uses the most recently played registered
@@ -192,7 +192,7 @@ unchanged. Title and rest-scene replay goldens retain their old bytes; the
 live title row now expects the fire menu after dismissal. The menu and typed
 path pty rows inject bytes, not a physical-terminal measurement.
 
-The bars sit flush on the map since cb07: no panel, no fill, no margin; the
+The bars sit flush on the map since #56: no panel, no fill, no margin; the
 cell beside the stamina bar is the map's own, and what may never show there
 is lettering (the `c` of the former bones label once sat beside stamina).
 This is independent of the key's meaning. The `level-look-after-c` pty row
@@ -200,7 +200,7 @@ types byte `63`, checks that terminal echo is disabled, compares the live
 frame to its recorded replay at both sizes and tiers, and holds the edge
 free of lettering.
 
-## Den and water interaction (cb04a)
+## Den and water interaction (#34)
 
 Within three cells of a den centre the bottom line says `r rest`. Press
 `r` to enter its rest scene. Up/Down wrap over heart, wind, fang, paw, nose
@@ -213,13 +213,13 @@ den-only; the displayed Scent after subtracts only accepted pending levels.
 
 Water must first be found at the Shingle spring. The line on row 5 under
 the bars says `Water n/cap  w drink`, or `Water 0/0 - find a spring` before
-learning (cb07: the status row above it is gone). `w` spends one immediately and heals during the second half of
+learning (#56: the status row above it is gone). `w` spends one immediately and heals during the second half of
 its one-second animation; a hit interrupts it. Rests refill found capacity.
 Meat from ordinary kills is collected and heals immediately, without a key.
 `den-contact` injects real arrow/r/Esc bytes at the visible den edge;
 `den-checkpoint` plays the recorded den2 walk/rest/death/wake through a pty.
 
-## Cinderwick (cb05)
+## Cinderwick (#54)
 
 No new key. `r` beside an ash heap in a yard digs it as it digs a burrow
 (a guard stands by every one; the marrow or the herb goes to the pouch); `r`
@@ -235,19 +235,19 @@ headless one.
 
 `--pace N` is an off-title debug dial,25..300 percent of default player
 walk/sprint speed (and acceleration/braking); a recording carries it.
-It never changes a saved stat. Normal play defaults to100.
+It never changes a saved stat. Normal play defaults to 100.
 
 `--combat-witness` is an explicit test-only empty-arena setup for the live
 input rows. Its setup is recorded too; it is not a normal journey or an
-undisclosed gameplay teleport. `cb04b-*` pty rows report eight aims,
+undisclosed gameplay teleport. The aim pty rows report eight aims,
 no-arrow roll, long-held chords, releases, displacement and facing.
-`cb07-strikes` types Right, its release and three Space presses as
+The strikes pty row types Right, its release and three Space presses as
 negotiated events, replays the recording headless a frame a tick, and
 measures the cub's drawn pixels on every frame: a cell forward-left for
 four ticks, a cell forward-right, two cells forward with the head swung
 left and right twice, each hit back in place by its last tick.
 
-## cb10 — slow Ctrl repeats and water (2026-10-28)
+## #68 — slow Ctrl repeats and water (2026-10-28)
 
 Legacy Ctrl+arrow refreshes sprint on every decoded sequence. Its own
 17-tick grace covers the measured 500 ms initial delay and 60 ms repeat
@@ -284,17 +284,17 @@ may never reach Ghostty; check System Settings > Keyboard > Keyboard
 Shortcuts > Mission Control. This is a candidate, not a verified diagnosis
 of the reported play session.
 
-## The map overhaul (cb14)
+## The map overhaul (#80)
 
 No new key. The existing keys reach the new ground: Shift+arrows (sneak) is
 the only way under the Stand's windthrown pine; `x` (lunge) within four
 cells of the burnt oak or the stone mouth, facing it, pushes it open; `r`
-at a cb14 mouth (the scree, the dry streambed, the raft, the sett, the
+at a #80 mouth (the scree, the dry streambed, the raft, the sett, the
 roots) opens it from its own side and crosses it, as the log and the hedge
 are opened; `r` at an alcove's hollow or burrow digs it as a cache. The
 sett's squeeze needs paw 2 and says so on the bottom row.
 
-## The NPCs (cb16)
+## The NPCs (#88)
 
 No new key, no new replay word. Standing still beside an NPC (no arrow
 held) for twenty ticks opens its speech frame; while it is open the forest
@@ -303,7 +303,7 @@ closes the frame), Esc leaves. In the wares the arrows move the cursor,
 Space buys, Esc leaves. Every other key is recorded and inert there, as in
 the pouch. `q` and Ctrl-C quit and interrupt as everywhere.
 
-## An old save at the door (cb19)
+## An old save at the door (#93)
 
 No new key. When the start keeps an old `~/.cub/save` (or a `--save NAME`)
 aside as `save.cubN-old`, the title names the file, the version found, the
@@ -313,6 +313,6 @@ there, Enter on the seed and Enter on the difficulty start it, as always.
 A legacy save left where it is (corrupt, from a newer cub, or untouched by
 a `--save NAME` start) is named on the title and once on standard error.
 A refusal on the Load page wraps over up to eight lines above the hint.
-The `cb19-old-save-default` and `cb19-old-save-named` pty rows inject the
+The old-save pty rows (default and named) inject the
 keys, waiting on the menu's traced ticks; `feel-controls` waits on the
-game's own trace for every injection since cb19 (cub#90).
+game's own trace for every injection since #93 (cub#90).

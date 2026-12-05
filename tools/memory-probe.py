@@ -5,7 +5,7 @@ macOS ps reports KiB; Linux /proc reports pages (the pinned image needs no
 procps package). Trace supplies actual simulation ticks;
 its cost is deliberately included. All saves/ghosts are private disposable copies.
 
-The game runs muted unless --sound-backend names one (cb17): then every part
+The game runs muted unless --sound-backend names one (#84): then every part
 is rendered and written as a WAV before the loop, as a player's start does,
 and the schedule cues every tick; `oss` is the engine's stub, which refuses
 by name and starts no player, so the probe is silent on every host.

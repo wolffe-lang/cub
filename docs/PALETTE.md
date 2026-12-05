@@ -21,7 +21,7 @@ indices; the plain tier uses the sixteen console colours. These are proposed
 | weasel | 130 | 1 |
 | fox | 166 | 9 |
 
-**The path (cb02c, 2026-10-25).** The maintainer's word: "The branch paths should be the
+**The path (#23, 2026-10-25).** The playtest's word: "The branch paths should be the
 same color as the coastline/forest paths." Every path cell has one ground per area,
 `forest.path_kind`: on the coast the shore's gravel, for the shore, the thorn route, the
 four branches and their alcoves, the log's branch and the gate's exit alike (rich marks
@@ -31,7 +31,7 @@ under the area's dusk keyframe (the thicket's path grass 65 on 233, the meadow's
 `art.path_styles` is the one set of styles a path cell may draw in, so a new path cannot
 drift into the forest's colour: `--world-audit`'s `path_off` column counts, over fifty
 seeds, both fields and every area, the walkable path cells drawn outside the set (zero).
-Before cb02c the branches and the log's branch drew the forest's grass (64 on 234,
+Before #23 the branches and the log's branch drew the forest's grass (64 on 234,
 `⠖` `⠶`), the canopy's colours, and read as more forest.
 
 Foes have their own threat colours (proposed 2026-10-25), distinct from
@@ -57,10 +57,10 @@ presentation, not its collision body. Both tiers cover identical sim ticks.
 | opening sky ink / ground | 245 / 232 | 8 / 0 |
 | opening ice seam / field | 24 / 153 | 8 / 7 |
 | opening deep-water ripple / field | 25 / 17 | 6 / 4 |
-| opening wolf over ice / otherwise | 52 / gameplay fur180 | 0 / gameplay fur11 |
+| opening wolf over ice / otherwise | 52 / gameplay fur 180 | 0 / gameplay fur 11 |
 
 The thicket keeps distant foliage visible while sight still limits creatures;
-the meadow keeps long views. Each dusk area keeps two foliage tones (cb02b),
+the meadow keeps long views. Each dusk area keeps two foliage tones (#22),
 so its deep forest is textured like the Shingle's and never one green; the
 meadow's own ground stays gold while the woods closing round it are green. Exit mouths share one shadow band on both tiers. Thorn hazard
 ink is never label ink, and neither tier uses hash or slash as a gate.
@@ -70,7 +70,7 @@ interpretations. The hawk's stopping shadow and wings are posture, not
 colour alone. Its separate sheet covers circle, stop, stoop, recovery and
 three fade stages. Deer use antlers, a two-cell body and legs on both tiers.
 
-## The Teeth, the Shallows, Gravehollow and the bosses (cb04, 2026-10-26, proposed)
+## The Teeth, the Shallows, Gravehollow and the bosses (#30, 2026-10-26, proposed)
 
 | role | rich | plain |
 |---|---:|---:|
@@ -88,16 +88,16 @@ three fade stages. Deer use antlers, a two-cell body and legs on both tiers.
 The new areas' paths are gravel (the Teeth, the Shallows) or the thicket's grass (Gravehollow); the world
 audit's `path_off` holds them to `art.path_styles` as before.
 
-## Bars and meadow landmarks (cb03a)
+## Bars and meadow landmarks (#32)
 
-Health fill is red203, stamina fill green84, outline/labels grey250 on
+Health fill is red 203, stamina fill green84, outline/labels grey250 on
 235; plain uses12/10/7 on0. Both bars are directly labelled and separately
 outlined, so their meaning never relies on red/green discrimination.
 The labels use neutral ink, not status colour. These fixed status colours
 have contrast above3:1 on the dark field; the categorical palette checker
 also measured adjacent CVD separation18.1 (deutan),44.1 (tritan).
-Tree/stone/stump/crow/cairn ink is dark59 on235 (plain8 on0), bones180
-(plain7); warm den patches94 on52, embers208 (plain3/9 on0).
+Tree/stone/stump/crow/cairn ink is dark59 on 235 (plain8 on0), bones180
+(plain7); warm den patches94 on 52, embers208 (plain3/9 on0).
 
 ## Pickup light
 
@@ -114,7 +114,7 @@ spring's stone is 250 while available and 242 afterwards (plain 15/8),
 with cyan 117 water (plain 14) and a white glint. Availability is also
 shown by the spout/ripples versus the empty dotted basin.
 
-## Rest-scene light (cb04a)
+## Rest-scene light (#34)
 
 The regional rich backgrounds are Shingle17, Bramblehold233, Larkmeadow60,
 Teeth236, Shallows23 and Gravehollow232. Plain uses blue4 for coast/river,
@@ -122,18 +122,18 @@ black0 elsewhere. The cub's distance-shaded fur steps through95,137,180,223
 from dark rump to warm muzzle. Fire tips166, body214, heart229, ember208;
 plain red9/yellow11. Text250 (plain7) stays clear of the animation. These
 colours belong only to the rest scene; the existing bars are untouched.
-The charge display is117 (plain14) on235 (plain0).
+The charge display is 117 (plain14) on 235 (plain0).
 
-The allocation panel (cb04d) uses near-black232, muted-gold179 borders,
-and bone-white230 labels; pending increases use84 and refused totals203.
-Plain equivalents are black0, gold3, white15, green10 and red12. Arrows,
+The allocation panel (#38) uses near-black232, muted-gold179 borders,
+and bone-white230 labels; pending increases use 84 and refused totals203.
+Plain equivalents are black0, gold3, white15, green10 and red 12. Arrows,
 current/pending numbers and the refusal text duplicate the colour meaning.
 
 Opening fur is selected against each rendered background cell: dark on
 pale ice (rich contrast9.41:1), gameplay fur against deep water.
 Rendered witnesses check both states, not just palette constants.
 
-## Cinderwick, the burn and the Ashen (cb05, 2026-10-26, proposed)
+## Cinderwick, the burn and the Ashen (#54, 2026-10-26, proposed)
 
 | role | rich | plain |
 |---|---:|---:|
@@ -152,16 +152,16 @@ The lane's cobbles are the one style a path cell of the town draws in (`forest.p
 gravel under the night keyframe); the embers' light never touches them, so `--world-audit`'s `path_off`
 holds the town as it holds every area. The burn's ash inland stands on the area's own floor.
 
-## Regainable health (cb04b)
+## Regainable health (#55)
 
-The existing red203/plain12 health and green84/plain10 stamina stay.
+The existing red 203/plain12 health and green84/plain10 stamina stay.
 Regainable health is grey249/plain7, stippled on rich and dotted on plain,
 with the rally number below: no meaning relies on colour alone. Outlines
-and labels stay neutral250/plain7 on235/plain0. These status fills pass
+and labels stay neutral250/plain7 on 235/plain0. These status fills pass
 3:1 contrast on the rich HUD surface; grey is deliberately neutral, not
 a categorical-series hue. The water charge colour remains117/plain14.
 
-## The map overhaul (cb14, 2026-10-28, proposed)
+## The map overhaul (#80, 2026-10-28, proposed)
 
 | role | rich | plain |
 |---|---:|---:|
@@ -170,7 +170,7 @@ a categorical-series hue. The water charge colour remains117/plain14.
 | the Mere: water / ripple / reeds / turf (two tones) on its ground / stones / mist ink on its ground | 17 / 24 / 178 / 100, 142 on 22 / 250 / 250 on 24 | 4 / 6 / 3 / 2 on 0 / 7 / 7 on 4 |
 | the Underteeth: floor / walls (two tones) / gravel marks / glow-worms / the spring on water / drips / the dark | 234 / 60, 97 / 102 / 213 bold / 117 on 24 / 117 / 232 | 0 / 5 / 8 / 13 bold / 14 on 4 / 14 / 0 |
 | the Howe: floor / the track / turf (two tones) / barrows / standing stones / trunks / the stone mouth; canopy, light / deep | 235 / 101 / 65, 108 / 102 / 252 / 59 / 250; 23 / 17 | 0 / 3 / 2 / 8 / 15 / 3 / 7; 2 / 2 |
-| Gravehollow, the Hush | Gravehollow's night keyframe (cb04) | as cb04 |
+| Gravehollow, the Hush | Gravehollow's night keyframe (#30) | as #30 |
 | the reveal: ground / names / the dim stations | 236 / 254 / 243 | 0 / 15 / 8 |
 | the rest scenes: the root hollow / the kiln / the dry island / the bone cache | 236 / 232 / 17 / 234 | 0 / 0 / 4 / 0 |
 
@@ -178,7 +178,7 @@ The new areas' paths are needles (the Stand), ash (the Burn), reeds (the Mere's 
 Underteeth's floor, the Howe's worn track) and grass (Gravehollow); `--world-audit`'s `path_off` holds every area to
 `art.path_styles` as before. The Mere's stones and every gate's cells are not path: they draw as themselves.
 
-## The NPCs (cb16, 2026-10-29, proposed)
+## The NPCs (#88, 2026-10-29, proposed)
 
 | role | rich | plain |
 |---|---|---|

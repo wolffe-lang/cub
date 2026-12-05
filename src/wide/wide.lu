@@ -1,7 +1,7 @@
-//! wide — cb05's censuses of the wide forest, each an instrument the
+//! wide — #54's censuses of the wide forest, each an instrument the
 //! shipping binary runs over fifty seeds and both fields (`tools/gameplay.py`
-//! gates them): the dens' spacing in route cells (R-cb05-3), the foes an
-//! area starts with (R-cb05-4), the bends of every route and branch (no
+//! gates them): the dens' spacing in route cells, the foes an
+//! area starts with, the bends of every route and branch (no
 //! reversal within eight cells: the sawtooths' census), every spur's end
 //! at something named, and the time the terrain layer takes to classify
 //! an area. Every measure reads the real tiles or the real centrelines,
@@ -29,7 +29,7 @@ pub const BEND_TURN: int = 16
 /// field 200 (item 6).
 pub const GEN_MS: int = 50
 
-/// The foes a big area starts with, boss excluded (R-cb05-4 A).
+/// The foes a big area starts with, boss excluded.
 pub const FOES_BIG_MIN: int = 12
 
 /// ... and at most.
@@ -38,11 +38,11 @@ pub const FOES_BIG_MAX: int = 18
 /// The foes a later area starts with.
 pub const FOES_LATE_MIN: int = 8
 
-/// ... and at most (cb14: twelve and the alcove guards, R-cb14-5).
+/// ... and at most (#80: twelve and the alcove guards).
 pub const FOES_LATE_MAX: int = 14
 
-/// The fewest foes one of cb14's six areas starts with (R-cb14-5): its
-/// alcove guards (Gravehollow's two pairs, 4) and, where they stand, cb18's
+/// The fewest foes one of #80's six areas starts with: its
+/// alcove guards (Gravehollow's two pairs, 4) and, where they stand, #86's
 /// six on top (`sim.new_foe_count`: the Stand 8, the Burn 9, the Mere 6, the
 /// Underteeth 29, the Howe 7 in every seed); the bound below every one.
 pub const FOES_NEW_MIN: int = 3
@@ -50,7 +50,7 @@ pub const FOES_NEW_MIN: int = 3
 /// ... and at most.
 pub const FOES_NEW_MAX: int = 32
 
-/// An area's map as text (cb14's instrument): one character a cell over
+/// An area's map as text (#80's instrument): one character a cell over
 /// the whole width and length at a field, the route and every carved
 /// cell `.`, the dens `D`, the caches `C`, the portals `P`, the landmarks
 /// `L`, the arena's centre `A`, the foes `f` (a boss `B`), and the kinds
@@ -319,7 +319,7 @@ fn dens_of(seed: int, area: int) -> List[int] {
     out
 }
 
-/// The dens' spacing (R-cb05-3): per seed and field, every area's den
+/// The dens' spacing: per seed and field, every area's den
 /// count, the least route distance (a walk over the real tiles) between
 /// its dens, and the walk from its last den to the next area's first den
 /// along the way on (through both portals); shortcuts reported apart,
@@ -356,7 +356,7 @@ pub fn den_spacing() -> int {
                         k += 1
                     }
                     // Onward: the last den to the exit, then through any
-                    // area without a den (cb14: the Howe, Gravehollow) to
+                    // area without a den (#80: the Howe, Gravehollow) to
                     // the next den along the way on; 0 when none follows.
                     var onward = 0
                     let next = next_area(area)
@@ -519,7 +519,7 @@ pub fn den_spacing() -> int {
     0
 }
 
-/// The foes an area starts with (R-cb05-4): per seed, field and area the
+/// The foes an area starts with: per seed, field and area the
 /// ordinary foes (the boss excluded) and the count of each kind. Exit 1
 /// if a big area (the town, the thicket, the meadow) starts outside
 /// 12..18 or a later area outside 8..12; the Shingle is the tutorial's.
@@ -548,9 +548,9 @@ pub fn foe_census() -> int {
                 let big = area == forest.TOWN ||
                     area == forest.BRAMBLEHOLD ||
                     area == forest.LARKMEADOW
-                // cb14: the Teeth, the Shallows and the Hush carry their
-                // alcove guards on top of R-cb05-4's band (R-cb14-5); the
-                // new areas hold their guards alone until cb18's foes.
+                // #80: the Teeth, the Shallows and the Hush carry their
+                // alcove guards on top of the adopted band; the
+                // new areas hold their guards alone until #86's foes.
                 let fresh = area >= forest.STAND
                 let lo = if big then FOES_BIG_MIN else if fresh then FOES_NEW_MIN else FOES_LATE_MIN
                 let hi = if big then FOES_BIG_MAX else if fresh then FOES_NEW_MAX else FOES_LATE_MAX
@@ -599,7 +599,7 @@ fn abs(v: int) -> int {
 /// of the baseline four samples back and the one four ahead; a turn counts
 /// above `BEND_TURN`; a reversal is two counted turns of opposite sign
 /// within `BEND_WINDOW` samples. Exit 1 on any reversal on an inland route
-/// or branch (the coast's offshoots are cb02's, reported, not gated).
+/// or branch (the coast's offshoots are #14's, reported, not gated).
 pub fn bends() -> int {
     print("area routes samples turns reversals")
     var red = 0
@@ -786,13 +786,13 @@ pub fn gen_bench() -> int {
     0
 }
 
-/// The spacing census (cb19, cub#89 A): every foe `sim.area_foes` places,
-/// the boss, the route groups, the cache and yard guards and cb18's six,
+/// The spacing census (#93, cub#89 A): every foe `sim.area_foes` places,
+/// the boss, the route groups, the cache and yard guards and #86's six,
 /// each against every place and facing of every NPC that can stand in its
-/// area (`sim.folk`, `sim.folk_gap`: the rule cb18's six keep, more than
+/// area (`sim.folk`, `sim.folk_gap`: the rule #86's six keep, more than
 /// `npc.FACE_GAP` clear cells), fifty seeds at both fields, all thirteen
 /// areas. A row a foe inside the gap (`foe-near-npc seed field area kind x
-/// y gap`, cb18's probe's columns), a row a world with its nearest gap,
+/// y gap`, #86's probe's columns), a row a world with its nearest gap,
 /// and the verdict last. Exit 1 when any foe is inside.
 pub fn foe_npc_census() -> int {
     print("foe-npc-world seed field nearest")
@@ -820,7 +820,7 @@ pub fn foe_npc_census() -> int {
                         }
                         foes += 1
                     }
-                    // Every foe the rule moved (R-cb19-1 A), by its ordinal
+                    // Every foe the rule moved, by its ordinal
                     // in the area's list: from where the seed put it to where
                     // it spawns, with the gap before and after.
                     var i = 0
@@ -887,7 +887,7 @@ pub fn new_foe_distribution() -> int {
                 for f in fs {
                     if sim.is_new_foe(f.kind) {
                         counts[f.kind - sim.MARTEN] += 1
-                        // cb16's NPCs: none of the six spawns within an
+                        // #88's NPCs: none of the six spawns within an
                         // NPC's talk radius (`npc.FACE_GAP` clear cells).
                         let g = sim.folk_gap(f, folk)
                         if g < nearest { nearest = g }

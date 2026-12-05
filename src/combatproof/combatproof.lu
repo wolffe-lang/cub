@@ -70,7 +70,7 @@ pub fn generate(dir: str) -> () ! {io} {
                 write(s, t, dir, "rally-{stat}-{cols}x{rows}-{tier_name}")?
             }
         }
-        // The scent number in the corner (cb07): four values, both fields,
+        // The scent number in the corner (#56): four values, both fields,
         // by day over the Shingle's water and by night in Gravehollow.
         for scent in [0, 7, 42, 1234] {
             for cols in [80, 200] {
@@ -85,7 +85,7 @@ pub fn generate(dir: str) -> () ! {io} {
     }
 }
 
-/// One row of the strike census (cb07): the cub's drawing at `age` of a
+/// One row of the strike census (#56): the cub's drawing at `age` of a
 /// bite against the standing drawing at the commitment point. `changed`
 /// is the count of cells that differ; `forward` and `left` the centroid's
 /// move in hundredths of a cell along the aim and to its left (the cub's
@@ -330,7 +330,7 @@ pub fn strike_census() -> int {
     if n == 0 || broken > 0 then 1 else 0
 }
 
-/// The HUD census (cb07): the whole frame against the frame without the
+/// The HUD census (#56): the whole frame against the frame without the
 /// HUD. `painted` is the count of cells that differ; `stray` those the
 /// HUD's own plan does not claim (`art.hud_claims`), which must be zero.
 pub struct HudRow {
@@ -388,7 +388,7 @@ pub fn hud_fixture(
     var s = sim.new(1, cols, rows)
     sim.combat_witness(mut s)
     if night {
-        // The night keyframe's wood (cb14: Gravehollow, the old den's own
+        // The night keyframe's wood (#80: Gravehollow, the old den's own
         // area; the Hush between keeps the brush but gained the alcoves).
         // Below the alpha's clearing: the rows past its ring carry no
         // alcove branch, so a frame there stays within the checked

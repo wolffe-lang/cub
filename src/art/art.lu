@@ -29,7 +29,7 @@ use tier
 use town
 use world
 
-/// What a frame shows beyond the simulation (cb04): the ghosts of the
+/// What a frame shows beyond the simulation (#30): the ghosts of the
 /// journey's deaths, and on the title the demo's own world (a list of one
 /// simulation, or empty).
 pub struct Extra {
@@ -63,7 +63,7 @@ pub fn terrain_row(s: sim.Sim, t: int, row: int, mut g: grid.Grid) {
     }
 }
 
-/// What the frame adds to cb14's ground (the simulation's tick and state,
+/// What the frame adds to #80's ground (the simulation's tick and state,
 /// never the audit's): the Mere's ripple row moving a cell a second and
 /// its mist three cells off over the water, its stones dimming as they
 /// sink and gone while sunk; the Underteeth dark three cells off the cub
@@ -204,14 +204,14 @@ pub fn ground_cell(seed: int, field: int, area: int, t: int, x: int, y: int, k: 
     } else if k == terrain.CANOPY || k == terrain.DARK {
         foliage
     } else if k == terrain.ROCK || k == terrain.WALL {
-        // Stone alternates its two faces by parity too (cb04: the crags
+        // Stone alternates its two faces by parity too (#30: the crags
         // are stone, and stone is held to the no-flat-fill rule); a ruined
-        // wall likewise (cb05).
+        // wall likewise (#54).
         ((x + y) % 2 + 2) % 2
     } else if k == terrain.ASH {
         if terrain.variant(seed, x, y, 5) == 0 then 1 + v % 3 else 0
     } else if k == terrain.EMBER {
-        // The Burn's coal under the ash (cb14); the town's star.
+        // The Burn's coal under the ash (#80); the town's star.
         if area == forest.BURN {
             2
         } else {
@@ -247,7 +247,7 @@ pub fn ground_cell(seed: int, field: int, area: int, t: int, x: int, y: int, k: 
         v
     }
     var cell = kind_cell(area, t, k, variant, foliage)
-    // The embers' light at night (cb05): the ash and the walls near one
+    // The embers' light at night (#54): the ash and the walls near one
     // warm up; the lane's cobbles keep their one style (the path audit).
     if area == forest.TOWN && (k == terrain.ASH || k == terrain.WALL) {
         let light = town.light(seed, field, x, y - forest.origin(seed, area))
@@ -337,13 +337,13 @@ pub fn kind_cell(area: int, t: int, k: int, variant: int, foliage: int) -> grid.
     if area != forest.SHINGLE && !water {
         cell.bg = if t == tier.RICH then floor_of(area) else 0
         cell.fg = dusk_ink(area, t, k, foliage)
-        // An ember glows on its own dark red (cb05).
+        // An ember glows on its own dark red (#54).
         if k == terrain.EMBER {
             cell.bg = if t == tier.RICH then 52 else 0
             cell.fg = if t == tier.RICH then (if variant % 2 == 0 then 208 else 202) else 9
         }
         // The old den's open floor carries the pack's scent: a dim mark on
-        // every other grass cell (cb04; Gravehollow's too, cb14).
+        // every other grass cell (#30; Gravehollow's too, #80).
         if (area == forest.HUSH || area == forest.GRAVEHOLLOW) &&
             k == terrain.GRASS &&
             variant % 2 == 0 {
@@ -353,7 +353,7 @@ pub fn kind_cell(area: int, t: int, k: int, variant: int, foliage: int) -> grid.
     cell
 }
 
-/// The Mere's cell (cb14): ink-blue water with its ripple, reed gold on
+/// The Mere's cell (#80): ink-blue water with its ripple, reed gold on
 /// the water for the causeway and the islands' fringes, the islands' turf
 /// on a dark green, the stones pale on the water.
 fn mere_cell(t: int, k: int, foliage: int, cell0: grid.Cell) -> grid.Cell {
@@ -398,7 +398,7 @@ fn floor_of(area: int) -> int {
     }
 }
 
-/// Every style a path cell of an area draws on a tier (cb02c): the area's
+/// Every style a path cell of an area draws on a tier (#23): the area's
 /// one path kind (`forest.path_kind`) at each of its texture variants.
 /// A path cell in any other style is a path drawn in the wrong colour.
 pub fn path_styles(area: int, t: int) -> List[grid.Cell] {
@@ -418,7 +418,7 @@ pub fn is_path_style(area: int, t: int, c: grid.Cell) -> bool {
 
 /// Path cells of an area drawn outside its path styles, on either tier:
 /// every walkable cell `forest.on_path` names, the coast's rows from the
-/// river, the whole width of the field. Zero is the bar (cb02c).
+/// river, the whole width of the field. Zero is the bar (#23).
 pub fn path_audit(seed: int, field: int, area: int) -> int {
     let w = forest.bound(field, area)
     let o = forest.origin(seed, area)
@@ -466,7 +466,7 @@ fn dusk_ink(area: int, t: int, k: int, foliage: int) -> int {
         if area == forest.UNDERTEETH { return cave_ink(t, k, foliage) }
         if area == forest.HOWE { return howe_ink(t, k, foliage) }
     }
-    // The burn's ash (cb05): grey in two tones over the area's floor.
+    // The burn's ash (#54): grey in two tones over the area's floor.
     if k == terrain.ASH {
         return if t != tier.RICH then 8 else if foliage % 2 == 0 then 240 else 242
     }
@@ -489,7 +489,7 @@ fn dusk_ink(area: int, t: int, k: int, foliage: int) -> int {
     if thicket then 23 else 58
 }
 
-/// Cinderwick's keyframe (cb05): the night of the fire. Ash in two greys,
+/// Cinderwick's keyframe (#54): the night of the fire. Ash in two greys,
 /// the broken walls in two pale faces, the lane's cobbles pale on the dark
 /// floor, the wood beyond in Gravehollow's cold night greens; the embers
 /// have their own glow (`kind_cell`).
@@ -507,7 +507,7 @@ fn town_ink(t: int, k: int, foliage: int) -> int {
     night_ink(t, k, foliage)
 }
 
-/// The Teeth's keyframe (cb04): grey stone in two faces, pale gravel marks
+/// The Teeth's keyframe (#30): grey stone in two faces, pale gravel marks
 /// on the ledges, scree tufts in a dry green, dead pines.
 fn crag_ink(t: int, k: int, foliage: int) -> int {
     if t != tier.RICH {
@@ -526,7 +526,7 @@ fn crag_ink(t: int, k: int, foliage: int) -> int {
     240
 }
 
-/// The Stand's keyframe (cb14): rust needles on dark grey, the pines in
+/// The Stand's keyframe (#80): rust needles on dark grey, the pines in
 /// two greens, a pale sky's grey for the windthrown pine.
 fn stand_ink(t: int, k: int, foliage: int) -> int {
     if t != tier.RICH {
@@ -543,7 +543,7 @@ fn stand_ink(t: int, k: int, foliage: int) -> int {
     22
 }
 
-/// The Burn's keyframe (cb14): black and grey, the ash in two greys, the
+/// The Burn's keyframe (#80): black and grey, the ash in two greys, the
 /// charred trunks darker, the drifts pale; the embers' orange is the
 /// ember's own.
 fn burn_ink(t: int, k: int, foliage: int) -> int {
@@ -563,7 +563,7 @@ fn burn_ink(t: int, k: int, foliage: int) -> int {
     236
 }
 
-/// The Underteeth's keyframe (cb14): violet-black, the wet walls in two
+/// The Underteeth's keyframe (#80): violet-black, the wet walls in two
 /// violet greys, the floor's marks a wet grey, the glow-worms' pink.
 fn cave_ink(t: int, k: int, foliage: int) -> int {
     if t != tier.RICH {
@@ -580,7 +580,7 @@ fn cave_ink(t: int, k: int, foliage: int) -> int {
     60
 }
 
-/// The Howe's keyframe (cb14): grey-green turf in two tones, the barrows
+/// The Howe's keyframe (#80): grey-green turf in two tones, the barrows
 /// a darker grey-green, the standing stones white, the wood's night at
 /// the edges.
 fn howe_ink(t: int, k: int, foliage: int) -> int {
@@ -603,7 +603,7 @@ fn howe_ink(t: int, k: int, foliage: int) -> int {
     17
 }
 
-/// Gravehollow's keyframe (cb04): night in the deep wood, the brush in
+/// Gravehollow's keyframe (#30): night in the deep wood, the brush in
 /// two cold greens over a black floor, the pack's scent marks dim grey.
 fn night_ink(t: int, k: int, foliage: int) -> int {
     if t != tier.RICH {
@@ -617,7 +617,7 @@ fn night_ink(t: int, k: int, foliage: int) -> int {
     17
 }
 
-/// The Shallows' keyframe (cb04): willow greens over a dark floor, the
+/// The Shallows' keyframe (#30): willow greens over a dark floor, the
 /// bank's shingle in a cold grey; the water keeps the river's colours.
 fn river_ink(t: int, k: int, foliage: int) -> int {
     if t != tier.RICH {
@@ -647,15 +647,15 @@ fn fur(t: int, band: int) -> grid.Cell {
 /// west (the head leading, the tail trailing). The tail `,` sits on the
 /// side the rich tail swings to (`tail` the wag's offset; at the middle
 /// the side it swings toward next, `rising`), so the plain tail wags on
-/// the gait too, one cell each side. `hurt` is the health band (cb03).
+/// the gait too, one cell each side. `hurt` is the health band (#24).
 fn plain_cub(facing: int, pose: int, tail: int, rising: bool, hurt: int) -> List[str] {
     var rows = List[str]()
     // Hurt, the ears go back (the sneak's low row); badly hurt, the tail
-    // hangs still on the left (cb03, posture as HUD).
+    // hangs still on the left (#24, posture as HUD).
     let low = pose == 2 || pose == 3 || hurt >= 1
     // The tail's side seen from above, the cub's own right positive.
     let right = hurt < 2 && (tail > 0 || tail == 0 && rising)
-    // The snap (pose 5, cb07): the jaws open wide at the head, the tail
+    // The snap (pose 5, #56): the jaws open wide at the head, the tail
     // straight out behind, in the same footprint.
     if pose == 5 {
         if facing == 0 {
@@ -730,7 +730,7 @@ pub fn render(s: sim.Sim, t: int, mut g: grid.Grid) {
     render_with(s, extra_none(), t, mut g)
 }
 
-/// The frame without the HUD (cb07): the map, the marks, the cub, the
+/// The frame without the HUD (#56): the map, the marks, the cub, the
 /// boss bar and the lines, nothing of `draw_hud`. The HUD census draws
 /// this and the whole frame and reads the difference: every cell that
 /// differs is a cell the HUD painted.
@@ -740,7 +740,7 @@ pub fn render_bare(s: sim.Sim, t: int, mut g: grid.Grid) {
 
 /// The pose the frame draws the cub in: 0 standing, 1 walking, 2 sneaking
 /// (and an attack's windup), 3 panting, 4 fallen (the ghosts record it),
-/// 5 the snap (a strike at its peak, cb07).
+/// 5 the snap (a strike at its peak, #56).
 pub fn pose_of(s: sim.Sim) -> int {
     if s.action == sim.FALL {
         4
@@ -906,10 +906,10 @@ fn frame(s: sim.Sim, extra: Extra, t: int, mut g: grid.Grid, hud: bool, scent: i
     talk.render(s, t, mut g)
 }
 
-/// The lookout's reveal (cb14, the Stand): for sixty ticks the frame
+/// The lookout's reveal (#80, the Stand): for sixty ticks the frame
 /// pulls back to the whole of Thornmere, the areas' names fading in where
 /// they lie along the way home, the Underteeth beside the Teeth, the cub's
-/// own area marked. A schematic, not a zoomed render (R-cb14-4 A).
+/// own area marked. A schematic, not a zoomed render.
 fn draw_reveal(s: sim.Sim, t: int, mut g: grid.Grid) {
     let age = s.tick - s.reveal_at
     let bg = if t == tier.RICH then 236 else 0
@@ -986,21 +986,21 @@ fn draw_reveal(s: sim.Sim, t: int, mut g: grid.Grid) {
 
 /// The cub (or the wolf) as the frame draws it, nothing else: the roll's
 /// tuck, a bite's committed body (`draw_combo`), the third bite's head
-/// shake, or the posed silhouette at its cell. The strike census (cb07)
+/// shake, or the posed silhouette at its cell. The strike census (#56)
 /// draws this alone to measure what a person sees of a strike.
 pub fn draw_actor(s: sim.Sim, t: int, mut g: grid.Grid) {
     // The cub's own cell is the centre; the silhouette hangs about it.
     let (ox, oy) = sim.attack_offset(s)
     let r = sim.screen_row(s) + sim.floor_div(s.y + oy, sim.FP) - sim.camera_y(s)
     let c = sim.screen_col(s) + sim.floor_div(s.x + ox, sim.FP) - sim.camera_x(s)
-    // The body's facing (cb02c): the aim's during an attack, the heading's
+    // The body's facing (#23): the aim's during an attack, the heading's
     // eighth otherwise, held while a swing has no room for it.
     let facing = s.body_facing
     let pose = if pose_of(s) == 4 then 0 else pose_of(s)
     if s.end &&
         s.action != sim.BITE &&
         !(s.action == sim.DODGE && s.tick - s.started < sim.ROLL_TRAVEL) {
-        // The wolf (cb04): the cub grown one size, the same gait.
+        // The wolf (#30): the cub grown one size, the same gait.
         draw_wolf(
             mut g,
             t,
@@ -1172,7 +1172,7 @@ pub fn sheet(t: int) -> grid.Grid {
         )
         pose += 1
     }
-    // The wag's frames (cb02c): the walking cub facing north with its tail
+    // The wag's frames (#23): the walking cub facing north with its tail
     // at each offset the gait passes, -2 to 2 pixels; the paws' two frames.
     draw.put_text(mut g, 6, 51, "wag: -2  -1   0  +1  +2", ink(t, true))
     var tail = -2
@@ -1180,7 +1180,7 @@ pub fn sheet(t: int) -> grid.Grid {
         draw_pose(mut g, t, 13, 54 + (tail + 2) * 5, 0, 0, 1, (tail + 2) % 2, tail, true, 0, 0)
         tail += 1
     }
-    // The health bands (cb03, R-cb03-2 A): the walking cub facing north in
+    // The health bands (#24): the walking cub facing north in
     // each band, full to dying; and the breath's frames at rest: fresh out
     // and in, the pant's mouth closed and open.
     draw.put_text(mut g, 17, 51, "hurt: full hurt bad dying", ink(t, true))
@@ -1414,11 +1414,11 @@ fn draw_world_marks(s: sim.Sim, t: int, mut g: grid.Grid) {
         }
         cache += 1
     }
-    // A found lore line (cb05) holds the bottom row while it lasts.
+    // A found lore line (#54) holds the bottom row while it lasts.
     if s.lore >= 0 && s.tick < s.lore_until && !s.den {
         draw.put_text(mut g, s.rows - 2, 1, lore.line(s.lore), ink(t, true))
     }
-    // The landmarks (cb05): each a drawing where it stands, and a line
+    // The landmarks (#54): each a drawing where it stands, and a line
     // when the cub stands near one that has something to say.
     var lm = 0
     while lm < forest.landmark_count(s.area) {
@@ -1556,7 +1556,7 @@ fn draw_world_marks(s: sim.Sim, t: int, mut g: grid.Grid) {
         }
         edge += 1
     }
-    // The NPCs (cb16) stand over the landmarks they keep, under the foes.
+    // The NPCs (#88) stand over the landmarks they keep, under the foes.
     talk.draw_npcs(s, t, mut g)
     if s.mark &&
         s.mark_area == s.area &&
@@ -1606,7 +1606,7 @@ pub fn draw_foes(s: sim.Sim, t: int, mut g: grid.Grid) {
     }
 }
 
-/// R-cb19-2 A, how the cub can tell: a marten holding a stolen item has it
+/// Adopted, how the cub can tell: a marten holding a stolen item has it
 /// in its jaws, one cell ahead of its head along its facing, on both tiers
 /// (`inventory.carried`), up its trunk too.
 pub fn draw_marten_carry(s: sim.Sim, t: int, mut g: grid.Grid, f: sim.Foe) {
@@ -1632,7 +1632,7 @@ pub fn carry_cell(f: sim.Foe) -> (int, int) {
     (b.y0 + (b.y1 - b.y0) / 2, b.x0 - 1)
 }
 
-/// The carrying marten (cb19, R-cb19-2 A): its four facings with each of the
+/// The carrying marten (#93): its four facings with each of the
 /// five items in its jaws, on a plain ground, for both tiers' goldens.
 pub fn marten_carry_sheet(t: int) -> grid.Grid {
     var g = grid.new(24, 80)
@@ -1669,8 +1669,8 @@ fn draw_posture(s: sim.Sim, t: int, mut g: grid.Grid) {
     let (ox, oy) = sim.attack_offset(s)
     let r = sim.screen_row(s) + sim.floor_div(s.y + oy, sim.FP) - sim.camera_y(s)
     let c = sim.screen_col(s) + sim.floor_div(s.x + ox, sim.FP) - sim.camera_x(s)
-    // Health is the cub's gait, ears and tail (cb03, posture as HUD:
-    // `silhouette.cub_posed`); cb01's health tail mark left with the bars.
+    // Health is the cub's gait, ears and tail (#24, posture as HUD:
+    // `silhouette.cub_posed`); #7's health tail mark left with the bars.
     let posture = if s.action == sim.PARRY {
         "]"
     } else if s.action == sim.DODGE {
@@ -1733,7 +1733,7 @@ fn at_log_hint(s: sim.Sim) -> bool { sim.at_den(s) && !s.den && s.action != sim.
 /// offset and `rising` its direction through the middle (the gait's,
 /// `sim.legs` and `sim.tail_phase`). Every mark stays inside the rich
 /// footprint, so the plain cub never covers a cell the rich one leaves.
-/// `hurt` is the health band and `breath` the breath's frame (cb03,
+/// `hurt` is the health band and `breath` the breath's frame (#24,
 /// posture as HUD: `sim.hurt_band`, `sim.breath`).
 pub fn draw_pose(
     mut g: grid.Grid,
@@ -1752,7 +1752,7 @@ pub fn draw_pose(
     draw_pose_in(mut g, t, row, col, facing, fur(t, band), pose, legs, tail, rising, hurt, breath)
 }
 
-/// `draw_pose` in a given style (a ghost's grey, cb04).
+/// `draw_pose` in a given style (a ghost's grey, #30).
 pub fn draw_pose_in(
     mut g: grid.Grid,
     t: int,
@@ -1886,7 +1886,7 @@ pub fn draw_foe(
     let colour = if kind == sim.DEER {
         (if t == tier.RICH then 180 else 11)
     } else if kind == sim.ASHEN {
-        // Grey, the smoke's colour (cb05).
+        // Grey, the smoke's colour (#54).
         (
             if t == tier.RICH then 247 else 7
         )
@@ -2007,7 +2007,7 @@ fn plain_foe(kind: int, phase: int, fade: int, facing: int) -> List[str] {
     rows
 }
 
-/// The plain tier's Ashen (cb05): two cells by three, a head, a body and
+/// The plain tier's Ashen (#54): two cells by three, a head, a body and
 /// the legs; the windup raises the arms (`^^`), the blow puts one out
 /// (`|=`), a stagger lifts `!!`; turned, a strip of six.
 fn plain_ashen(phase: int, fade: int, facing: int) -> List[str] {
@@ -2035,10 +2035,10 @@ fn plain_ashen(phase: int, fade: int, facing: int) -> List[str] {
     rows
 }
 
-/// What the forest says at a landmark (cb05): the scent marks' lines, the
+/// What the forest says at a landmark (#54): the scent marks' lines, the
 /// raven's first words, the burn's three places.
 fn landmark_line(area: int, kind: int, k: int) -> str {
-    // cb14's places say their areas' lines (the-proposals.md section 3):
+    // #80's places say their areas' lines (the-proposals.md section 3):
     // the lookout the Stand's, the kiln the Burn's, the causeway's post
     // the Mere's, the bone heap the Underteeth's, the stone mouth the
     // Howe's, each standing stone an alpha's.
@@ -2065,7 +2065,7 @@ fn landmark_line(area: int, kind: int, k: int) -> str {
             },
         )
     }
-    // Quill speaks his own lines at his perch now (cb16), in the frame.
+    // Quill speaks his own lines at his perch now (#88), in the frame.
     if kind == forest.LM_PERCH { return "" }
     if kind == forest.LM_COALS {
         return lore.line(lore.LOW_EMBERS)
@@ -2127,7 +2127,7 @@ pub fn bar_cells(maximum: int) -> int {
     if cells > 30 then 30 else cells
 }
 
-/// A cell the HUD paints (cb07): where, what, and which of the three
+/// A cell the HUD paints (#56): where, what, and which of the three
 /// things it belongs to. The HUD is health, stamina and scent and nothing
 /// else: two bars with one-word labels flush on the map at the top left,
 /// the water charges in a line under them, and the scent as one big
@@ -2152,19 +2152,19 @@ pub const HUD_LABEL: int = 1
 pub const HUD_DIGIT: int = 2
 
 /// The row the bars' labels and cells start on, and the bar cells'
-/// first column (cb04b's columns, the bracket's column left empty).
+/// first column (#55's columns, the bracket's column left empty).
 pub const HUD_BAR_COL: int = 9
 
 /// The water line's row: straight under the stamina bar.
 pub const HUD_WATER_ROW: int = 5
 
-/// R-cb07-3, recommendation A: the water charges stay on the play HUD as
+/// Adopted: the water charges stay on the play HUD as
 /// a line under the bars. The alternative (B) keeps them in the `--hud`
 /// debug line only (`hud_text` carries them either way); this one line
 /// switches it.
 pub const HUD_WATER_LINE: bool = true
 
-/// R-cb07-5, recommendation A: the `scent` label stays beside the number
+/// Adopted: the `scent` label stays beside the number
 /// however many digits it has (the field grows leftward past twelve
 /// columns at four digits). The alternative (B) drops the label at four
 /// digits and more; this one line switches it.
@@ -2187,7 +2187,7 @@ fn text_cells(mut cells: List[HudCell], row: int, col: int, text: str, fg: int, 
     }
 }
 
-/// The water line's words (cb04a): the charges, or where to find them.
+/// The water line's words (#34): the charges, or where to find them.
 pub fn water_text(s: sim.Sim) -> str {
     if s.flask_max == 0 {
         "Water 0/0 - find a spring"
@@ -2300,7 +2300,7 @@ fn hud_plan_value(
 }
 
 /// Whether the HUD claims screen cell `(row, col)`: a cell of its plan.
-/// The HUD census holds every painted cell to this (cb07).
+/// The HUD census holds every painted cell to this (#56).
 pub fn hud_claims(s: sim.Sim, t: int, row: int, col: int) -> bool {
     for c in hud_plan(s, t) {
         if c.row == row && c.col == col { return true }
@@ -2310,7 +2310,7 @@ pub fn hud_claims(s: sim.Sim, t: int, row: int, col: int) -> bool {
 
 /// The HUD, flush on the map: each planned cell painted with the map
 /// cell's own background under it. `draw_water` keeps its place in the
-/// draw order (cb04b): the water line is painted last.
+/// draw order (#55): the water line is painted last.
 fn draw_hud(s: sim.Sim, t: int, scent: int, mut g: grid.Grid) {
     for c in hud_plan_value(s, t, HUD_WATER_LINE, SCENT_LABEL_ALWAYS, scent) {
         if c.row >= 0 && c.row < g.rows && c.col >= 0 && c.col < g.cols {
@@ -2434,7 +2434,7 @@ pub fn draw_hawk(mut g: grid.Grid, t: int, row: int, col: int, phase: int, fade:
         }
         // The complete shadow fits its unrotated four-by-one hit body.
         // The stopped, spread wings are the tell; the folded stoop and
-        // half-open recovery are the low, one-bite windows (cb10).
+        // half-open recovery are the low, one-bite windows (#68).
         silhouette.draw(mut g, row, col - 1, silhouette.hawk(posture, fade), style)
         return
     }
@@ -2877,7 +2877,7 @@ fn shortcut_hint(s: sim.Sim, edge: int) -> str {
     }
 }
 
-/// The lines at cb14's mouths: how each opens, or that it is open.
+/// The lines at #80's mouths: how each opens, or that it is open.
 fn later_hint(s: sim.Sim, edge: int) -> str {
     let open = sim.shortcut_open(s, edge)
     if edge == forest.EDGE_SCREE {
@@ -3127,7 +3127,7 @@ pub fn coast_sheet(t: int) -> grid.Grid {
     g
 }
 
-// The bosses, the ghosts, the title and the end (cb04).
+// The bosses, the ghosts, the title and the end (#30).
 
 /// A boss's colour on a tier: the boar's bristle brown, the lynx's tawny
 /// coat, the elk's grey, the alpha's smoke (`docs/PALETTE.md`).
@@ -3302,7 +3302,7 @@ fn plain_boss(kind: int, phase: int, fade: int, facing: int) -> List[str] {
     out
 }
 
-/// The wolf the cub becomes (cb04): rich, `silhouette.wolf` turned to the
+/// The wolf the cub becomes (#30): rich, `silhouette.wolf` turned to the
 /// facing; plain, a six-by-six ASCII body (twelve by three turned).
 pub fn draw_wolf(
     mut g: grid.Grid,
@@ -3381,7 +3381,7 @@ fn draw_wolf_quarter(
     }
 }
 
-/// The boss's health bar (R-cb04-2 A): a line under the boss's name while
+/// The boss's health bar: a line under the boss's name while
 /// the cub stands in the arena and the boss lives, the one number-like
 /// element the HUD allows beside the scent counter; `!` marks the second
 /// phase.
@@ -3389,7 +3389,7 @@ fn draw_boss_bar(s: sim.Sim, t: int, mut g: grid.Grid) {
     let i = sim.boss_index(s)
     if i < 0 { return }
     let f = copy s.foes[i]
-    // The bar is the boss's, shown while it is engaged (R-cb04-2 A): the
+    // The bar is the boss's, shown while it is engaged: the
     // cub at the arena's mouth under a charge sees it too.
     if !f.engaged || f.health <= 0 { return }
     let text = boss_bar_text(f)
@@ -3419,7 +3419,7 @@ pub fn boss_bar_text(f: sim.Foe) -> str {
 }
 
 /// A ghost's grey by rank (0 the newest), rich and plain: fading by age
-/// (R-cb04-1 A).
+///.
 fn ghost_style(t: int, rank: int) -> grid.Cell {
     if t == tier.RICH {
         let shade = match rank {
@@ -3490,7 +3490,7 @@ fn draw_ghosts(s: sim.Sim, set: ghost.Set, t: int, mut g: grid.Grid) {
     }
 }
 
-/// The title (cb04): over the demo's world when it plays (after ten idle
+/// The title (#30): over the demo's world when it plays (after ten idle
 /// seconds) or the opening's river, the game's name, the four bosses as
 /// silhouettes lit where the save says beaten, the keys, and the word that
 /// begins.
@@ -3590,10 +3590,10 @@ fn title_frame(s: sim.Sim, extra: Extra, t: int, mut g: grid.Grid) {
     )
 }
 
-/// The end (cb04): the ford at dawn seen from the far bank, the wolf that
+/// The end (#30): the ford at dawn seen from the far bank, the wolf that
 /// crosses (three frames of ninety ticks), then the card with the run's
 /// numbers (time, deaths, scent lost, bosses) and `r` to keep playing
-/// (R-cb04-4 A).
+///.
 fn end_frame(s: sim.Sim, t: int, mut g: grid.Grid) {
     let age = s.tick - s.scene_started
     let dawn = grid.cell(32, if t == tier.RICH then 180 else 7, if t == tier.RICH then 17 else 4, 0)
@@ -3785,7 +3785,7 @@ pub fn wolf_sheet(t: int) -> grid.Grid {
 }
 
 /// A warm hollow, its ember and a breathing smoke wisp; never a label alone.
-/// A den's own drawing (cb05: each den the place its name promises): the
+/// A den's own drawing (#54: each den the place its name promises): the
 /// hollow log's cut timber, the split roots under the struck oak, the
 /// briar hollow's bowl in the brambles, the grass nest's flattened ring,
 /// the ledge cleft's crack, the willow root over the water, the cold den
@@ -3996,9 +3996,9 @@ fn den_menu(s: sim.Sim, t: int, mut g: grid.Grid) {
     restscene.menu(s, t, mut g)
 }
 
-/// The water line (cb04a): under the bars at `HUD_WATER_ROW`, painted
+/// The water line (#34): under the bars at `HUD_WATER_ROW`, painted
 /// over the map with the map's background, the last thing the HUD paints
-/// (cb04b's ordering, re-proven with the fills gone: nothing clears it).
+/// (#55's ordering, re-proven with the fills gone: nothing clears it).
 pub fn draw_water(s: sim.Sim, t: int, mut g: grid.Grid) {
     if !HUD_WATER_LINE { return }
     put_over(
@@ -4013,7 +4013,7 @@ pub fn draw_water(s: sim.Sim, t: int, mut g: grid.Grid) {
 /// Persistent edge-zero thorns: intact across the throat, broken flanks
 /// after the lunge, visible from both areas without closing the opened gap.
 pub fn draw_thorn_boundary(s: sim.Sim, t: int, mut g: grid.Grid) {
-    // The gate's two faces: the Shingle's end and Cinderwick's entry (cb05).
+    // The gate's two faces: the Shingle's end and Cinderwick's entry (#54).
     if s.area != forest.SHINGLE && s.area != forest.TOWN { return }
     let row = forest.thorn_row(s.seed, s.area) - sim.camera_y(s) + sim.screen_row(s)
     var x = -4
@@ -4198,7 +4198,7 @@ pub fn diagonal_sheet(t: int, field: int) -> grid.Grid {
     g
 }
 
-// Plain follows cb07's marked-head swing. Diagonal head marks use their
+// Plain follows #56's marked-head swing. Diagonal head marks use their
 // own leading corner; cardinal marks retain the original placement.
 fn draw_plain_head_swing(
     mut g: grid.Grid,
@@ -4483,7 +4483,7 @@ pub fn new_foe_sheet(t: int, kind: int) -> grid.Grid {
     g
 }
 
-/// R-cb18-1 A: dim the palette, never the glyphs, on BOTH tiers.
+/// Adopted: dim the palette, never the glyphs, on BOTH tiers.
 /// Bold must be removed or terminals commonly ignore the dim request.
 pub fn dim_moth_palette(s: sim.Sim, mut g: grid.Grid) {
     if !sim.moths_near(s) { return }
@@ -4514,7 +4514,7 @@ pub fn new_foe_palette(s: sim.Sim, t: int, mut g: grid.Grid) {
 }
 
 /// The Underteeth light path is independently testable on an arena while
-/// its world-area hook awaits cb14. The cub sees three cells without a
+/// its world-area hook awaits #80. The cub sees three cells without a
 /// worm; surviving worms carry their own moving three-cell light pools.
 pub fn dim_glow_cave(s: sim.Sim, dark: bool, mut g: grid.Grid) {
     if !dark { return }

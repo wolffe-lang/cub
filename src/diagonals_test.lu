@@ -1,5 +1,5 @@
 //! member: false
-//! cb08 — eight-way bodies must use the diagonal drawing's own extent.
+//! #61 — eight-way bodies must use the diagonal drawing's own extent.
 
 use art
 use grid

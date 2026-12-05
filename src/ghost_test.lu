@@ -1,9 +1,9 @@
 //! member: false
 //!
-//! cb04, the ghosts: a death's trailer carries the last `TICKS` frames as
+//! #30, the ghosts: a death's trailer carries the last `TICKS` frames as
 //! game words in tick order, the reader rebuilds them frame for frame, a
 //! replay without a trailer is no ghost, and the set keeps the newest
-//! `SHOWN` by serial (R-cb04-1 A).
+//! `SHOWN` by serial.
 
 use controls
 use ghost

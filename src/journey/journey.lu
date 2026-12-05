@@ -30,17 +30,17 @@ pub error CommitErrors = {save_io, save_committed_unsynced}
 /// Schema six wraps schema five's ordinary-foe masks with name and played_ms,
 /// followed by bounded items, lore and ground pickups. Original CUB6 wrappers
 /// migrate with an empty extension; CUB5 also defaults metadata and CUB4 masks.
-/// Schema seven (cb14) carries thirteen masks (the map's thirteen areas) and a
+/// Schema seven (#80) carries thirteen masks (the map's thirteen areas) and a
 /// `gates` line (the burnt oak, the stone mouth) before the metadata; a CUB6,
 /// CUB5 or CUB4 file migrates with empty masks for the six new areas and no
 /// gate opened, its items, lore, name and time kept.
-/// Schema eight (cb16) appends an `npcs` line after the items: what each
+/// Schema eight (#88) appends an `npcs` line after the items: what each
 /// of the nine has said, the dead, Quill's perch and the NPCs' flags; a
 /// CUB 7 (or older) file migrates with nothing said, the sett's open
 /// shortcut as Dunmoss's dig and a seeded Bramblehold as Ember's tuft given
-/// (cb15's provisional tuft was that tuft), and up to 48 found lore lines
+/// (#73's provisional tuft was that tuft), and up to 48 found lore lines
 /// (32 before).
-/// Schema nine (cb19, R-cb18-3 B) appends a `thefts` line after the NPCs':
+/// Schema nine (#93) appends a `thefts` line after the NPCs':
 /// the item each of the Stand's three martens holds (by spawn, -1 none),
 /// kept across rest, death and reload until the cub bites it back; a CUB 8
 /// (or older) file migrates holding no theft.
@@ -98,32 +98,32 @@ pub fn load_metadata(path: str) -> Metadata ! LoadErrors {
     metadata(text)?
 }
 
-/// Thirty values, a slain mask an area (`forest.AREAS`, thirteen since cb14;
+/// Thirty values, a slain mask an area (`forest.AREAS`, thirteen since #80;
 /// a literal: the checked machine resolves no cross-module name at comptime),
-/// the gates (cb14), 183 bounded item/lore/ground slots (cb15's, the lore
-/// widened to 48 by cb16) and the NPCs' twelve (cb16: nine said-counts, the
-/// dead, the perch, the flags), then cb19's three kept thefts. Metadata
+/// the gates (#80), 183 bounded item/lore/ground slots (#73's, the lore
+/// widened to 48 by #88) and the NPCs' twelve (#88: nine said-counts, the
+/// dead, the perch, the flags), then #93's three kept thefts. Metadata
 /// stays outside deterministic numeric replay snapshots.
 pub const SNAPSHOT: int = 242
 
-/// A `journey 7` snapshot (cb16): no kept thefts.
+/// A `journey 7` snapshot (#88): no kept thefts.
 pub const SNAPSHOT_V7: int = 239
 
-/// A `journey 6` snapshot (cb14): thirty values, thirteen masks, the gates
-/// and cb15's 167 slots (32 lore).
+/// A `journey 6` snapshot (#80): thirty values, thirteen masks, the gates
+/// and #73's 167 slots (32 lore).
 pub const SNAPSHOT_V6: int = 211
 
 /// The NPC values a `journey 7` snapshot ends with.
 pub const NPC_SLOTS: int = 12
 
-/// A `journey 5` snapshot (cb15): thirty values, seven masks, the 167 slots.
+/// A `journey 5` snapshot (#73): thirty values, seven masks, the 167 slots.
 pub const SNAPSHOT_V5: int = 204
 
 /// A `journey 4` snapshot: thirty values and seven masks.
 pub const SNAPSHOT_V4: int = 37
 
 /// The replay's journey event version this build writes and reads; journey
-/// 7, 6, 5, 4 and 3 snapshots are still read (cb19: journey 8 adds the
+/// 7, 6, 5, 4 and 3 snapshots are still read (#93: journey 8 adds the
 /// kept thefts).
 pub const JOURNEY: int = 8
 
@@ -139,7 +139,7 @@ pub fn payload(s: sim.Sim) -> str {
         thefts_payload(s)
 }
 
-/// The kept thefts' line (cb19): the Stand's martens in spawn order, each
+/// The kept thefts' line (#93): the Stand's martens in spawn order, each
 /// the pouch kind it holds or -1.
 fn thefts_payload(s: sim.Sim) -> str {
     var text = "thefts"
@@ -147,7 +147,7 @@ fn thefts_payload(s: sim.Sim) -> str {
     text + "\n"
 }
 
-/// The NPCs' line (cb16): the said-counts, the dead mask, Quill's perch
+/// The NPCs' line (#88): the said-counts, the dead mask, Quill's perch
 /// (-1 for Larkmeadow's), the flags.
 fn npcs_payload(s: sim.Sim) -> str {
     var text = "npcs"
@@ -224,7 +224,7 @@ pub fn decode(text: str, cols: int, rows: int) -> sim.Sim ! DecodeErrors {
     let meta = metadata(text)?
     var lines = List[str]()
     for line in text.lines() { (mut lines).push(line) }
-    // cb13's original fifteen-line wrapper migrates with an empty extension.
+    // #72's original fifteen-line wrapper migrates with an empty extension.
     if lines.len != 15 && lines.len != 16 { return save_corrupt }
     let extended = lines.len == 16
     var core = "CUB 6\n"
@@ -256,7 +256,7 @@ fn decode_seven(text: str, cols: int, rows: int) -> sim.Sim ! DecodeErrors {
     s
 }
 
-/// CUB8 (cb16): CUB7's lines with the `npcs` line between the items and
+/// CUB8 (#88): CUB7's lines with the `npcs` line between the items and
 /// the check. The core is read as CUB7's (its checksum re-made), the NPCs'
 /// values validated, then the whole re-encoded must be the text.
 fn decode_eight(text: str, cols: int, rows: int) -> sim.Sim ! DecodeErrors {
@@ -301,7 +301,7 @@ fn decode_eight(text: str, cols: int, rows: int) -> sim.Sim ! DecodeErrors {
     s
 }
 
-/// CUB9 (cb19): CUB8's lines with the `thefts` line between the NPCs' and
+/// CUB9 (#93): CUB8's lines with the `thefts` line between the NPCs' and
 /// the check. The rest is read as CUB8's (its checksum re-made), the
 /// thefts validated and given back to the Stand's martens, then the text's
 /// own lines re-made must be the text (as CUB8's are: a decode may move
@@ -336,7 +336,7 @@ fn decode_nine(text: str, cols: int, rows: int) -> sim.Sim ! DecodeErrors {
     s
 }
 
-/// The NPCs' values a journey may hold (cb16): each said-count within its
+/// The NPCs' values a journey may hold (#88): each said-count within its
 /// lines, the dead and the flags within their bits, Quill's perch -1 or a
 /// den he perches at that the journey has lit, after his first line; the
 /// sett's shortcut open only once Dunmoss has dug it; Ember's mouthful
@@ -365,11 +365,11 @@ pub fn npcs_valid(s: sim.Sim, said: List[int], dead: int, perch: int, flags: int
     true
 }
 
-/// A journey from before cb16 meets the NPCs (CUB 7 and older, `journey 6`
+/// A journey from before #88 meets the NPCs (CUB 7 and older, `journey 6`
 /// and older): nothing said, none dead, Quill at Larkmeadow; the sett's
 /// open shortcut was dug (the squeeze was its only gate then); a seeded
-/// Bramblehold already holds or held cb15's provisional tuft, which is
-/// Ember's (R-cb16-3 A), so she gives no second.
+/// Bramblehold already holds or held #73's provisional tuft, which is
+/// Ember's, so she gives no second.
 pub fn migrate_npcs(mut s: sim.Sim) {
     let sett = forest.shortcut_bit(forest.EDGE_SETT)
     if s.shortcuts / sett % 2 == 1 && s.npc_flags / npc.DUG % 2 == 0 { s.npc_flags += npc.DUG }
@@ -495,7 +495,7 @@ fn decode_core(text: str, cols: int, rows: int, lore_max: int) -> sim.Sim ! Deco
         s.lit_dens > 65535 ||
         s.shortcuts < 0 ||
         s.shortcuts > forest.SHORTCUTS_ALL ||
-        // The sett's squeeze is a growth gate (cb14, R-cb14-2 A): a journey
+        // The sett's squeeze is a growth gate (#80): a journey
         // that went through it has the paw for it.
         s.shortcuts / 128 % 2 == 1 && s.paw < sim.UNDERTEETH_PAW ||
         values[13] < 0 ||
@@ -517,7 +517,7 @@ fn decode_core(text: str, cols: int, rows: int, lore_max: int) -> sim.Sim ! Deco
         return save_corrupt
     }
     // Reserved ids may not appear as found until their locations exist; a
-    // retired den (cb05) may, from before its retirement.
+    // retired den (#54) may, from before its retirement.
     var den = 0
     while den < forest.DEN_LIMIT {
         if !forest.den_exists(den) &&
@@ -548,7 +548,7 @@ fn decode_core(text: str, cols: int, rows: int, lore_max: int) -> sim.Sim ! Deco
         var area = 0
         while area < areas {
             let mask = words[54 + area].to_int() else |_| { return save_corrupt }
-            // The count alone (cb18: placing the six in every area of
+            // The count alone (#86: placing the six in every area of
             // every decode ran the checked machine's budget out).
             var n = sim.area_foe_count(s.seed, s.field, area, 15)
             var limit = 1
@@ -650,7 +650,7 @@ pub fn version_at(path: str) -> int {
     version_of(text)
 }
 
-/// A path as a sentence shows it (cb19): under the home directory as
+/// A path as a sentence shows it (#93): under the home directory as
 /// `~/...` (the home's resolved form too), anything else whole.
 pub fn shown(path: str) -> str {
     let home = env.get("HOME") else ""
@@ -669,7 +669,7 @@ pub fn found(version: int) -> str {
 /// The versions this cub reads, for a sentence.
 pub fn wanted() -> str { "this cub reads CUB {OLDEST} to CUB {VERSION}" }
 
-/// The sentence a refused save gets (cb19, cub#91 A (c), cub#50): the file,
+/// The sentence a refused save gets (#93, cub#91 A (c), cub#50): the file,
 /// the version found, the versions this cub reads and what to do, never a
 /// bare error name; the name stays in brackets at the end for a search.
 /// `error` is the refusal's name (`save_version`, `save_corrupt`,
@@ -699,7 +699,7 @@ pub fn refusal_of(file: str, v: int, error: str) -> str {
     "{what}. It was not changed. [{error}]"
 }
 
-/// The sentence a failed save write gets (cb19): the file, what happened
+/// The sentence a failed save write gets (#93): the file, what happened
 /// and what to do; the previous journey on disk is named as kept when it is.
 pub fn write_failure(path: str, error: str) -> str {
     let what = if error == "save_busy" {
@@ -929,7 +929,7 @@ pub fn from_snapshot(v: List[int], cols: int, rows: int) -> sim.Sim ! DecodeErro
         s.npc_dead = v[at + npc.COUNT]
         s.npc_perch = v[at + npc.COUNT + 1]
         s.npc_flags = v[at + npc.COUNT + 2]
-        // A journey 8 snapshot ends with the kept thefts (cb19); a journey
+        // A journey 8 snapshot ends with the kept thefts (#93); a journey
         // 7 one holds none.
         if v.len == SNAPSHOT {
             var thefts = List[int]()

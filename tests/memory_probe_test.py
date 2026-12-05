@@ -59,7 +59,7 @@ class MemoryProbeTests(unittest.TestCase):
 
 
 class GameCommandTests(unittest.TestCase):
-    """cb17: the probe's command, muted by default, music on through a named backend."""
+    """#84: the probe's command, muted by default, music on through a named backend."""
 
     def args(self, **kw):
         import argparse

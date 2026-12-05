@@ -1,4 +1,4 @@
-//! walker — the real-key walker (cb02's witness, cb02c's bodies, cb04's
+//! walker — the real-key walker (#14's witness, #23's bodies, #30's
 //! fighter's legs): a breadth-first plan over the area's real tiles,
 //! followed by ordinary directional keys, with combat keys when a foe is
 //! in reach. No teleport, collision override, heal or state mutation: what
@@ -38,7 +38,7 @@ pub fn aim(mut keys: List[int], x: int, y: int) {
     if x > sim.FP / 4 { (mut keys).push(controls.KEY_RIGHT) }
 }
 
-/// The arrows of the eight-way direction nearest `heading` (cb07): a
+/// The arrows of the eight-way direction nearest `heading` (#56): a
 /// strike at a foe in reach aims at its bearing, not at the per-axis
 /// quarter-cell arrows of `aim`, which press a diagonal at a foe a
 /// little to one side and put hit 1's slanted cone past it.
@@ -284,7 +284,7 @@ pub fn drive_as(mut s: sim.Sim, mut r: replay.Replay, x: int, y: int, passive: b
                 break
             }
             // An Ashen's windup in reach is parried two ticks before the
-            // blow (cb05: Book-II play, one parry, no roll), on a passive
+            // blow (#54: Book-II play, one parry, no roll), on a passive
             // walk too: a parry is no bite.
             if foe.kind == sim.ASHEN && foe.phase == sim.CROUCH && sim.in_reach(s, i, 2) {
                 fighting = true
@@ -293,7 +293,7 @@ pub fn drive_as(mut s: sim.Sim, mut r: replay.Replay, x: int, y: int, passive: b
                 }
                 break
             }
-            // A foe in reach (two cells from the bodies, cb02c) is fought;
+            // A foe in reach (two cells from the bodies, #23) is fought;
             // one behind a trunk is walked round (the planned path avoids
             // its body).
             if foe.kind != sim.HAWK && sim.in_reach(s, i, 2) && !passive {
@@ -336,7 +336,7 @@ pub fn walk(mut s: sim.Sim, mut r: replay.Replay, tx: int, ty: int) -> bool {
     walk_stop(mut s, mut r, tx, ty, -1, false)
 }
 
-/// `walk`, narrated (cb07: `cub --crossing-trace`): a line a tick while
+/// `walk`, narrated (#56: `cub --crossing-trace`): a line a tick while
 /// a live ground foe is within two cells of the body, with the cub's
 /// action, its aim and whether each strike reaches the foe.
 pub fn walk_narrated(mut s: sim.Sim, mut r: replay.Replay, tx: int, ty: int) -> bool {
@@ -345,7 +345,7 @@ pub fn walk_narrated(mut s: sim.Sim, mut r: replay.Replay, tx: int, ty: int) -> 
 
 /// Whether the cub standing on a cell, facing as it faces, would share a
 /// cell with a live ground foe's body: the walker routes round bodies as
-/// it routes round trunks (cb02c: bodies are the drawings' footprints).
+/// it routes round trunks (#23: bodies are the drawings' footprints).
 pub fn body_on(s: sim.Sim, x: int, y: int) -> bool {
     let b = sim.cub_body_at(s, x * sim.FP + sim.FP / 2, y * sim.FP + sim.FP / 2, s.body_facing)
     for f in s.foes {
@@ -515,7 +515,7 @@ fn walk_once_as(
     let start = (sy - top) * width + sx + w
     let goal = (gy - top) * width + gx + w
     // Round the bodies where there is room; where a body closes the way
-    // (a foe as wide as the path, cb02c), plan through it and fight it.
+    // (a foe as wide as the path, #23), plan through it and fight it.
     var parent = plan(s, w, top, origin, start, goal, true)
     if parent[goal] < 0 { parent = plan(s, w, top, origin, start, goal, false) }
     if parent[goal] < 0 { return 0 }
@@ -526,7 +526,7 @@ fn walk_once_as(
     i = path.len - 1
     let until = s.tick + 18000
     // Ticks left of following the plan rather than closing straight on the
-    // foe (cb02c: a trunk between two bodies can stop the straight line).
+    // foe (#23: a trunk between two bodies can stop the straight line).
     var detour = 0
     var stalled = 0
     while i >= 0 {
@@ -560,9 +560,9 @@ fn walk_once_as(
                 return 1
             }
             if s.area != area { return 1 }
-            // A tick spent fighting in place is not a still tick (cb07: a
+            // A tick spent fighting in place is not a still tick (#56: a
             // strike blocked on both axes by a foe ahead and a wall beside
-            // leaves the cub exactly where it stood; cb04b's bites always
+            // leaves the cub exactly where it stood; #55's bites always
             // moved it a quarter cell, which hid this).
             // A passive walk (never biting) against a foe is stuck, not
             // fighting: it must replan round the body as before.

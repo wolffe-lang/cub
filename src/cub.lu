@@ -8,10 +8,9 @@
 //! runner and the art study need (`--apply`, `--art-study`,
 //! `--probe-glyphs`, `--selftest`).
 //!
-//! Track 19 of the wolffe-lang planning repo, the cub track (ruling #130).
-//! cb00 is the scaffold on the lair engine (M-CB0): the Shingle, a cub
+//! #2 is the scaffold on the lair engine (M-CB0): the Shingle, a cub
 //! that walks and turns, the camera on it. The moves, the foes, the dens
-//! and the areas are cb01's and cb02's.
+//! and the areas are #7's and #14's.
 
 use art
 use census
@@ -637,7 +636,7 @@ fn run_art_study(o: Options) -> int {
         ) else |_| { return 2 }
         new_kind += 1
     }
-    // cb19 (R-cb19-2 A): the carrying marten, both tiers.
+    // #93: the carrying marten, both tiers.
     headless.write_frame(o.dump, "marten-carry-rich", art.marten_carry_sheet(tier.RICH)) else |_| {
         return 2
     }
@@ -726,7 +725,7 @@ fn describe(seq: str) -> str {
 
 /// `--selftest`: cub's controls through the engine's decoder (every
 /// control, whole and split at every byte) and the diff property, on THIS
-/// binary, the tier that ships (pack's pk00 found the release tier's
+/// binary, the tier that ships (pack#4 found the release tier's
 /// mid-end miscompiling the decoder while the unit tests passed). Exit 1
 /// on any mismatch.
 fn run_selftest() -> int {
@@ -781,7 +780,7 @@ fn run_selftest() -> int {
     1
 }
 
-/// The sentence a failed save write gets (cb19): the saves list's own
+/// The sentence a failed save write gets (#93): the saves list's own
 /// failures by `registry.failure`, the rest by `journey.write_failure`.
 fn save_failure(path: str, error: str) -> str {
     if error.starts_with("registry_") {
@@ -790,7 +789,7 @@ fn save_failure(path: str, error: str) -> str {
     journey.write_failure(path, error)
 }
 
-/// The sentence a replay's refused journey snapshot gets (cb19): the file,
+/// The sentence a replay's refused journey snapshot gets (#93): the file,
 /// the journey version it carries, the versions this cub reads.
 fn replay_refusal(path: str, error: str) -> str {
     "{journey.shown(path)} is a recording whose starting journey this cub cannot read: this cub reads journey 3 to journey {journey.JOURNEY} snapshots. Record it again with this cub. [{error}]"
@@ -824,7 +823,7 @@ fn run_startup(o: Options, args: List[str]) -> int {
         )
         return 2
     }
-    // cb19 (cub#91 A): the legacy ~/.cub/save never stops a start, whatever
+    // #93 (cub#91 A): the legacy ~/.cub/save never stops a start, whatever
     // it holds; one line names what was done with it. A `--save NAME` save
     // too old for this build is kept as NAME.cubN-old, as the default is,
     // and the journey starts new at its name.
@@ -1120,7 +1119,7 @@ fn run_live(o: Options, args: List[str]) -> int {
             replay.push_arg(mut rec, 0, controls.saved_event(part), initial[part])
             part += 1
         }
-        // The title first (cb04), unless `--no-title`; the opening follows
+        // The title first (#30), unless `--no-title`; the opening follows
         // it for a new journey (the title's end starts it). Either is a
         // recorded event, so a replay shows the same.
         if o.no_title { sim.opening(mut s) } else { sim.title(mut s) }
@@ -1137,7 +1136,7 @@ fn run_live(o: Options, args: List[str]) -> int {
             return 2
         }
     }
-    // The score (cb03): the parts rendered to WAVs and the backend probed
+    // The score (#24): the parts rendered to WAVs and the backend probed
     // before the terminal is entered, so every refusal names itself on a
     // plain stderr. Off for a replay, under --mute and under CUB_SOUND=0.
     let sound_on = !replaying && !o.mute && (env.get("CUB_SOUND") else "1") != "0"
@@ -1612,8 +1611,8 @@ fn main() -> int {
         return measure.body_audit(paths)
     }
     if (args.len == 3 || args.len == 4) && args[0] == "--fight-trace" {
-        // The fighter's instrument (cb04): one boss, one seed, narrated;
-        // cb07: the census's own loop, at 80 or 200 columns.
+        // The fighter's instrument (#30): one boss, one seed, narrated;
+        // #56: the census's own loop, at 80 or 200 columns.
         let kind = args[1].to_int() else 4
         let seed = args[2].to_int() else 1
         let cols = if args.len == 4 then (args[3].to_int() else 80) else 80
@@ -1624,7 +1623,7 @@ fn main() -> int {
     if args.len > 0 && args[0] == "--foes-audit" { return look.foe_census() }
     if args.len > 0 && args[0] == "--look-audit" { return look.census() }
     if args.len > 0 && args[0] == "--boss-census" {
-        // The fairness census (cb04): every boss, fifty seeds, both sizes.
+        // The fairness census (#30): every boss, fifty seeds, both sizes.
         return fight.census()
     }
     if args.len > 0 && args[0] == "--measure" {
@@ -1675,11 +1674,11 @@ fn main() -> int {
     run_startup(o, args)
 }
 
-/// The score's evidence paths (cb03): `--score-list` every part's name
+/// The score's evidence paths (#24): `--score-list` every part's name
 /// and length; `--score-render NAME OUT` and `--score-wav NAME OUT` one
 /// part at its own length, deterministic bytes; `--score-replay OUT` the
 /// cue schedule through the engine's mixer; `--score-scene NAME OUT` a
-/// scene script's (cb17), its cues on stdout. Exit 2 names a part that
+/// scene script's (#84), its cues on stdout. Exit 2 names a part that
 /// does not parse (the engine's reader says where) or a scene there is
 /// not.
 fn run_score(o: Options) -> int {
@@ -1744,7 +1743,7 @@ fn replay_numbers(mut s: sim.Sim, health: int, scent: int) {
     if s.scent < 0 { s.scent = 0 }
 }
 
-/// The scene and test events at `tick`: `opening 1`, `title 1` (cb04) and
+/// The scene and test events at `tick`: `opening 1`, `title 1` (#30) and
 /// `bosses N` (a debug delta setting the beaten bits, as `health` moves
 /// the cub's).
 fn replay_events(mut s: sim.Sim, r: replay.Replay, tick: int) {
@@ -1762,7 +1761,7 @@ fn frame_of(s: sim.Sim) -> ghost.Frame {
     ghost.Frame { x: s.x, y: s.y, facing: s.body_facing, pose: art.pose_of(s), area: s.area }
 }
 
-/// The title's demo (cb04): after `TITLE_IDLE` idle ticks on the title the
+/// The title's demo (#30): after `TITLE_IDLE` idle ticks on the title the
 /// committed replay's world runs behind the card, its keys by tick, round
 /// again at its end; the demo's size is the replay's (the field it was
 /// made for), the camera the terminal's.
@@ -1834,7 +1833,7 @@ fn write_ghost(r: replay.Replay, s: sim.Sim, history: ghost.History, dir: str) -
     }
     // A zero health event pins the exact last tick even when no key was pressed.
     replay.push_arg(mut death, s.tick - 1, 0, 0)
-    // The ghost's trailer (cb04): the last seconds' positions, in tick order.
+    // The ghost's trailer (#30): the last seconds' positions, in tick order.
     ghost.trailer(mut death, history, s.tick, s.deaths)
     var bytes = List[byte]()
     replay.format(death, controls.vocab(), mut bytes)
@@ -1919,9 +1918,9 @@ fn replay_initial(r: replay.Replay, fallback: sim.Sim) -> sim.Sim ! {
 } {
     let version = replay.args_at(r, 0, controls.EV_JOURNEY)
     if version == 0 { return copy fallback }
-    // `journey 8` (cb19: 242 values, the kept thefts), `journey 7` (cb16:
-    // 239), `journey 6` (cb14: 211), `journey 5` (cb15: 204), `journey 4`
-    // (cb05: 37) and `journey 3` (30) are all read: a committed case keeps
+    // `journey 8` (#93: 242 values, the kept thefts), `journey 7` (#88:
+    // 239), `journey 6` (#80: 211), `journey 5` (#73: 204), `journey 4`
+    // (#54: 37) and `journey 3` (30) are all read: a committed case keeps
     // replaying.
     if version != journey.JOURNEY &&
         version != 7 &&
