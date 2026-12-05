@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""cb12: every integer is a real rendered HUD, and replay is deterministic."""
+"""#74: every integer is a real rendered HUD, and replay is deterministic."""
 from pathlib import Path
 import argparse
 import re

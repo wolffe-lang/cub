@@ -1,6 +1,6 @@
 //! sim — the cub on the Shingle: a position, a heading, a speed and the
 //! held keys that steer them, over `terrain`'s ground, with the camera on
-//! the cub (ruling #130, R-CB-3: a scrolling world, not screens). Pure and
+//! the cub (a scrolling world, not screens). Pure and
 //! deterministic: a run is a function of the seed and the keys by tick
 //! (the track's rule 3), which is what the goldens pin.
 //!
@@ -10,7 +10,7 @@
 //! a key is held by the engine's model from its autorepeat ticks alone.
 //! Trunks, deep forest and the Ashwater stop it. The stats of section 3 are
 //! here as the first constants (every number `docs/DESIGN.md`'s, proposed;
-//! R-CB-7: the maintainer's by play): the scaffold moves a fresh cub with
+//! open to change by play): the scaffold moves a fresh cub with
 //! heart, wind, fang, paw and nose at 1; the fight, den and scent loop follows below.
 
 use controls
@@ -37,60 +37,60 @@ pub const TURN: int = 256
 /// bible's section 3), before the pace dial: the stat base.
 pub const TROT_V: int = 36
 
-/// The pace dial (R-cb02c-1 A): the trot, the sneak, the turn rate, the
+/// The pace dial: the trot, the sneak, the turn rate, the
 /// acceleration, the braking and the foes' speeds are its products. 110
-/// was cb01b's ("Bump cub speed by 10 %"); the maintainer's word on
-/// cb02b's build, 2026-10-25: "The cub moves much too slowly", so 165,
-/// half as fast again; the maintainer's standing word on that build, 2026-10-26:
+/// was #10's ("Bump cub speed by 10 %"); the playtest's word on
+/// #22's build, 2026-10-25: "The cub moves much too slowly", so 165,
+/// half as fast again; the playtest's standing word on that build, 2026-10-26:
 /// "The cub moves much too slowly … Bump the cub speed by 20 %", so 198
-/// (cb03). The one constant to move: everything below
+/// (#24). The one constant to move: everything below
 /// follows it, rounded to the nearest unit.
 pub const WALK_PERCENT: int = 211
 
-/// cb01b's pace, the base the dial's products are scaled from.
+/// #10's pace, the base the dial's products are scaled from.
 pub const PACE_BASE_PERCENT: int = 110
 
 /// A sneak's speed: half the trot (section 4), the ratio the dial keeps.
 pub const SNEAK_V: int = ((TROT_V + 2) * WALK_PERCENT + 50) / 100 / 2
 
-/// Acceleration, FP units a tick each tick: 4 at cb01b's pace, scaled
+/// Acceleration, FP units a tick each tick: 4 at #10's pace, scaled
 /// with it, so the trot from a stop still takes 11 ticks.
 pub const ACCEL: int = (4 * WALK_PERCENT + PACE_BASE_PERCENT / 2) / PACE_BASE_PERCENT
 
-/// Braking: 8 at cb01b's pace, scaled with it; a stop from the trot in
+/// Braking: 8 at #10's pace, scaled with it; a stop from the trot in
 /// 6 ticks, a cub stops faster than it starts.
 pub const BRAKE: int = (8 * WALK_PERCENT + PACE_BASE_PERCENT / 2) / PACE_BASE_PERCENT
 
-/// The cub's turn rate, heading units a tick: 16 at cb01b's pace, scaled
-/// with it so the turning circle (speed over turn rate) is the one cb01b's
+/// The cub's turn rate, heading units a tick: 16 at #10's pace, scaled
+/// with it so the turning circle (speed over turn rate) is the one #10's
 /// play accepted: a quarter turn in 3 ticks, about in 6. The cub turns,
 /// never pivots.
 pub const TURN_RATE: int = (16 * WALK_PERCENT + PACE_BASE_PERCENT / 2) / PACE_BASE_PERCENT
 
 /// A ground foe's pace through a turn it cannot make in one tick: half
-/// its pursuit (R-cb02c-6 A).
+/// its pursuit.
 pub const FOE_TURN_V: int = FOE_STALK_V / 2
 
-/// The ground foes' turn rate: cb01b's 16, not scaled with the pace. A
+/// The ground foes' turn rate: #10's 16, not scaled with the pace. A
 /// foe as fast as the cub on the straight turns wider, so the fox keeps
 /// up on the straight and loses in the turns.
 pub const FOE_TURN_RATE: int = 16
 
-/// The dial at which cb02c set the stride and the standing sway (the
-/// maintainer's "Make it natural" on cb02b's build): the gait's base. The
-/// stride and the sway scale with the dial from here (R-cb03-5 A), so a
+/// The dial at which #23 set the stride and the standing sway (the
+/// playtest's "Make it natural" on #22's build): the gait's base. The
+/// stride and the sway scale with the dial from here, so a
 /// faster cub strides longer, not quicker: the wag and the paws keep the
-/// cadence in seconds that cb02c's play set, and a tail frame still holds
+/// cadence in seconds that #23's play set, and a tail frame still holds
 /// three ticks or more at the trot.
 pub const GAIT_BASE_PERCENT: int = 165
 
-/// A stride, fixed-point units of travel: both paws' frames once (cb02c).
+/// A stride, fixed-point units of travel: both paws' frames once (#23).
 /// 832 at the dial's 165 (998 at 198): at the trot a stride takes 13
 /// ticks, a trot's cadence of about two strides a second; the cub's body
 /// is four cells, a stride a little under it.
 pub const STRIDE: int = (832 * WALK_PERCENT + GAIT_BASE_PERCENT / 2) / GAIT_BASE_PERCENT
 
-/// One wag of the tail: two strides (R-cb02c-2 A, the maintainer's word,
+/// One wag of the tail: two strides (the playtest's word,
 /// 2026-10-25: "its tail oscillates too quickly. Make it natural."). The
 /// tail is tied to the gait, never to the tick: 26 ticks (0.9 s) at the
 /// trot, 18 at half as fast again.
@@ -99,7 +99,7 @@ pub const GAIT_CYCLE: int = 2 * STRIDE
 /// The gait's floor, units a tick: below it (standing, the windups, the
 /// first ticks of a start) the tail still sways, one wag in 59 ticks
 /// (2 s), so a standing cub's tail is slow, never still. 28 at the dial's
-/// 165, scaled with the stride (R-cb03-5 A).
+/// 165, scaled with the stride.
 pub const SWAY_V: int = (28 * WALK_PERCENT + GAIT_BASE_PERCENT / 2) / GAIT_BASE_PERCENT
 
 /// Advance the gait by the ground covered this tick, never less than
@@ -121,10 +121,10 @@ pub fn tail_phase(s: Sim) -> int {
     s.gait * 8 / GAIT_CYCLE
 }
 
-/// The health band the posture draws (cb03, R-cb03-2 A): 0 full (three
+/// The health band the posture draws (#24): 0 full (three
 /// quarters and above), 1 hurt (half and above), 2 badly hurt (a quarter
 /// and above), 3 dying. The numbers themselves show only at a den and on
-/// the death card (R-cb03-3 A).
+/// the death card.
 pub fn hurt_band(s: Sim) -> int {
     let max = health_max(s.heart)
     if s.health * 4 >= max * 3 {
@@ -138,7 +138,7 @@ pub fn hurt_band(s: Sim) -> int {
     }
 }
 
-/// The breath's frame, 0 or 1 (cb03): standing still, the body widens a
+/// The breath's frame, 0 or 1 (#24): standing still, the body widens a
 /// pixel on the in-breath every two seconds fresh (`BREATH_TICKS`), faster
 /// when tired; spent, the pant's mouth opens and closes every eight ticks.
 /// Moving, 0: the gait carries the body.
@@ -153,15 +153,15 @@ pub fn breath(s: Sim) -> int {
     s.tick / half % 2
 }
 
-/// One breath at rest, ticks: two seconds fresh, 1.2 s tired (cb03).
+/// One breath at rest, ticks: two seconds fresh, 1.2 s tired (#24).
 pub const BREATH_TICKS: int = 60
 
-/// Half a pant, ticks: the mouth open four ticks, closed four (cb03).
+/// Half a pant, ticks: the mouth open four ticks, closed four (#24).
 pub const PANT_TICKS: int = 4
 
 /// The boss whose theme the score sounds, 0..3 (the boar, the lynx, the
-/// elk, the shadow alpha; `score.boss_part`), or -1 for none. cb03 leaves
-/// the slot (`s.boss`); cb04's fights set it.
+/// elk, the shadow alpha; `score.boss_part`), or -1 for none. #24 leaves
+/// the slot (`s.boss`); #30's fights set it.
 pub fn boss_theme(s: Sim) -> int {
     s.boss
 }
@@ -406,7 +406,7 @@ pub struct Sim {
     flare_y: int,
     flare_at: int,
     reveal_at: int,
-    // cb16, the NPCs (`npc`): what each has said, the dead (a bit an NPC),
+    // #88, the NPCs (`npc`): what each has said, the dead (a bit an NPC),
     // Quill's perch (-1 Larkmeadow's, else a den), the flags (`npc.DUG`
     // ...): the journey's, saved. The rest is transient: the speech frame
     // (`talk` the NPC speaking, -1 none, `talk_line` its line), the trade
@@ -435,14 +435,14 @@ pub struct Sim {
     npc_here: List[int],
     npc_bodies: List[Body],
     npc_box: Body,
-    // cb19 (R-cb18-3 B): a theft the journey keeps, a slot a marten of the
+    // #93: a theft the journey keeps, a slot a marten of the
     // Stand by its spawn (`MARTEN_SLOTS`, the area's martens in list order),
     // the stolen pouch kind or -1: saved (CUB 9), re-given to the marten at
     // every reset of the area, cleared when it is bitten back.
     thefts: List[int],
 }
 
-/// A stepping stone of the Mere the cub has stepped on (cb14): the
+/// A stepping stone of the Mere the cub has stepped on (#80): the
 /// segment (four rows of the route over open water) and the tick of the
 /// first step. The stone sinks `STONE_BEAT` ticks after that and rises
 /// again `STONE_RISE` ticks after it; a cub on a sunk stone is in the
@@ -459,15 +459,15 @@ pub const STONE_BEAT: int = 30
 /// Ticks from the first step to the stone's rising again.
 pub const STONE_RISE: int = 150
 
-/// The gates' bits in the journey's `gates` (cb14): the burnt oak across
+/// The gates' bits in the journey's `gates` (#80): the burnt oak across
 /// the Burn's way on (pushed over by a lunge) and the stone mouth into
-/// Gravehollow (opened by a lunge; its sentries are cb18's).
+/// Gravehollow (opened by a lunge; its sentries are #86's).
 pub const GATE_OAK: int = 1
 
 /// The stone mouth.
 pub const GATE_MOUTH: int = 2
 
-/// The paw the Underteeth's squeeze asks for (R-cb14-2 A): the first
+/// The paw the Underteeth's squeeze asks for: the first
 /// level of paw.
 pub const UNDERTEETH_PAW: int = 2
 
@@ -479,8 +479,8 @@ pub const REVEAL_TICKS: int = 60
 pub const FLARE_TICKS: int = 4
 
 /// The pouch's kind for a cache's reward (`lore`'s kinds), or -1 for a
-/// lore line: marrow and yarrow as before cb14, and cb14's alcoves' pine,
-/// shard and tuft as cb15's pine, ice and tuft (R-cb14-6 A).
+/// lore line: marrow and yarrow as before #80, and #80's alcoves' pine,
+/// shard and tuft as #73's pine, ice and tuft.
 pub fn reward_item(reward: int) -> int {
     if reward == lore.MARROW { return pouch.MARROW }
     if reward == lore.YARROW { return pouch.YARROW }
@@ -643,7 +643,7 @@ pub fn new(seed: int, cols: int, rows: int) -> Sim {
 }
 
 /// The ticks the journey has been played, across sessions: the saved
-/// count plus this session's since it was last folded in (cb04: the end
+/// count plus this session's since it was last folded in (#30: the end
 /// card's time).
 pub fn played_ticks(s: Sim) -> int {
     s.played + s.tick - s.played_at
@@ -663,7 +663,7 @@ pub fn resize(mut s: Sim, cols: int, rows: int) {
     s.rows = rows
 }
 
-/// The cub's screen row: the centre (R-CB-3, the camera on the cub).
+/// The cub's screen row: the centre (the camera on the cub).
 pub fn screen_row(s: Sim) -> int {
     s.rows / 2
 }
@@ -783,9 +783,9 @@ fn locomotion(mut s: Sim) {
         s.stamina > 0 &&
         sprint_held(s)
     var pace = if s.health * 3 < health_max(s.heart) then trot_at(s.paw) / 2 else trot_at(s.paw)
-    // The Shallows' current (cb04): the cub wades at half its pace, the
+    // The Shallows' current (#30): the cub wades at half its pace, the
     // elk's second phase's ground; the Burn's ash drifts and the Mere's
-    // sunk stones the same (cb14).
+    // sunk stones the same (#80).
     if slowed(s, s.x, s.y) { pace = pace / 2 }
     let want_v = if !s.moving || s.action != IDLE {
         0
@@ -1007,7 +1007,7 @@ pub struct Foe {
     poise: int,
     poise_at: int,
     engaged: bool,
-    /// An Ashen on the cub's trail (cb05, R-cb05-5): at most `ASHEN_PURSUERS`
+    /// An Ashen on the cub's trail (#54): at most `ASHEN_PURSUERS`
     /// at once; cleared when it is parried, loses the cub or dies.
     chasing: bool,
     slow_until: int,
@@ -1078,12 +1078,12 @@ pub fn gate_y(s: Sim) -> int {
     floor_div(y, FP) + forest.LENGTH - 3
 }
 
-/// Whether fixed-point `(x, y)` stands in the Shallows' water (cb04).
+/// Whether fixed-point `(x, y)` stands in the Shallows' water (#30).
 pub fn in_shallows(s: Sim, x: int, y: int) -> bool {
     forest.kind(s.seed, s.field, s.area, floor_div(x, FP), floor_div(y, FP)) == terrain.SHALLOWS
 }
 
-/// Terrain and unopened thorns block a world cell; cb14's gates while they
+/// Terrain and unopened thorns block a world cell; #80's gates while they
 /// are shut (`gate_shut`).
 pub fn blocked(s: Sim, x: int, y: int) -> bool {
     (s.area == forest.SHINGLE || s.area == forest.TOWN) &&
@@ -1095,10 +1095,10 @@ pub fn blocked(s: Sim, x: int, y: int) -> bool {
         gate_shut(s, x, y)
 }
 
-/// Whether a gate of the journey's area lets the cub through (cb14): the
+/// Whether a gate of the journey's area lets the cub through (#80): the
 /// Stand's windthrown pine only a sneaking cub; the Burn's burnt oak once
 /// pushed over (`GATE_OAK`); the sett's squeeze into the Underteeth a cub
-/// of paw `UNDERTEETH_PAW` (R-cb14-2 A); the stone mouth once opened
+/// of paw `UNDERTEETH_PAW`; the stone mouth once opened
 /// (`GATE_MOUTH`).
 pub fn gate_passable(s: Sim) -> bool {
     if s.area == forest.STAND { return s.sneaking }
@@ -1119,7 +1119,7 @@ pub fn gate_shut(s: Sim, x: int, y: int) -> bool {
     !gate_passable(s) && forest.gate_cell(s.seed, s.area, x, y - forest.origin(s.seed, s.area))
 }
 
-/// The world cell a lunge opens a gate at (cb14): the middle of the burnt
+/// The world cell a lunge opens a gate at (#80): the middle of the burnt
 /// oak or the stone mouth, fixed point; (0, 0) in an area without one.
 pub fn gate_centre(s: Sim) -> (int, int) {
     if s.area != forest.BURN && s.area != forest.HOWE { return (0, 0) }
@@ -1154,26 +1154,26 @@ pub fn stone_segment_at(s: Sim, y: int) -> int {
 }
 
 /// Whether the ground under fixed-point `(x, y)` slows the cub to half
-/// its pace: the Shallows' current (cb04), an ash drift of the Burn, a
-/// sunk stepping stone of the Mere (cb14).
+/// its pace: the Shallows' current (#30), an ash drift of the Burn, a
+/// sunk stepping stone of the Mere (#80).
 pub fn slowed(s: Sim, x: int, y: int) -> bool {
     let k = forest.kind(s.seed, s.field, s.area, floor_div(x, FP), floor_div(y, FP))
     if k == terrain.SHALLOWS || k == terrain.DRIFT { return true }
     k == terrain.STONE && stone_sunk(s, stone_segment_at(s, floor_div(y, FP)))
 }
 
-/// Whether the lookout's reveal is showing (the Stand, cb14): the sixty
+/// Whether the lookout's reveal is showing (the Stand, #80): the sixty
 /// ticks from the cub's arrival at the lookout.
 pub fn revealing(s: Sim) -> bool {
     s.reveal_at >= 0 && s.tick - s.reveal_at < REVEAL_TICKS
 }
 
-/// Whether the ember at world cell `(x, y)` is flaring (the Burn, cb14).
+/// Whether the ember at world cell `(x, y)` is flaring (the Burn, #80).
 pub fn flaring(s: Sim, x: int, y: int) -> bool {
     s.flare_x == x && s.flare_y == y && s.tick - s.flare_at < FLARE_TICKS
 }
 
-/// cb14's ground rules, a tick: the Mere's stones remember the cub's
+/// #80's ground rules, a tick: the Mere's stones remember the cub's
 /// steps and sink; a sunk stone's cold drains stamina; the Underteeth's
 /// spring refills the water; an ember of the Burn flares underfoot; the
 /// lookout reveals the forest.
@@ -1260,7 +1260,7 @@ pub fn heading_to(x: int, y: int, tx: int, ty: int) -> int {
 }
 
 /// Whether `(tx, ty)` lies in the ninety-degree cone ahead of `(x, y)`
-/// facing `heading` (pub for the hitbox audit, cb05).
+/// facing `heading` (pub for the hitbox audit, #54).
 pub fn in_front(x: int, y: int, heading: int, tx: int, ty: int) -> bool {
     let dx = tx - x
     let dy = ty - y
@@ -1313,7 +1313,7 @@ fn hurt_damage(mut s: Sim, damage: int, status: bool) {
         s.deaths += 1
         mark_time(mut s)
         // Replace, never accumulate: a second death destroys the first mark;
-        // the scent it held is lost for good (R-CB-1), and counted (cb04).
+        // the scent it held is lost for good, and counted (#30).
         if s.mark { s.lost += s.mark_scent }
         if s.pouch.tuft > 0 {
             s.pouch.tuft -= 1
@@ -1574,7 +1574,7 @@ pub fn strike_foes(mut s: Sim) {
         in_front(s.x, s.y, attack_direction(s), gate_x, gate_target_y) {
         s.gate_hint_until = s.tick + ENTRY_TICKS
     }
-    // cb14's gates: a lunge within four cells of the burnt oak or the
+    // #80's gates: a lunge within four cells of the burnt oak or the
     // stone mouth, facing it, opens it for the journey; a bite there
     // shows the hint.
     let bit = gate_bit(s.area)
@@ -1605,7 +1605,7 @@ pub fn strike_foes(mut s: Sim) {
                 continue
             }
             var damage = bite_damage(s.fang)
-            // The Ashen's weakness (cb05): a bite from behind, out of the
+            // The Ashen's weakness (#54): a bite from behind, out of the
             // cone it faces, lands twice.
             if f.kind == ASHEN && !in_front(f.x, f.y, f.heading, s.x, s.y) { damage *= 2 }
             if s.action == LUNGE { damage *= 3 }
@@ -1615,7 +1615,7 @@ pub fn strike_foes(mut s: Sim) {
                 damage *= 2
                 s.riposte = 0
             }
-            // The alpha's guard turns a bite (cb04): no damage, the cub's
+            // The alpha's guard turns a bite (#30): no damage, the cub's
             // bite ends, and the alpha ripostes with a bite of its own
             // whose windup is the parry window's floor.
             if f.kind == ALPHA && f.phase == FOE_PARRY && s.action == BITE {
@@ -1716,7 +1716,7 @@ fn move_foe(mut s: Sim, i: int, away: bool) {
             TURN
     ) %
         TURN
-    // A turn it cannot make this tick checks a foe's run (R-cb02c-6 A): it
+    // A turn it cannot make this tick checks a foe's run: it
     // brakes toward its turning pace until the heading is nearly round,
     // then runs on. So the fox keeps up on the straight and loses in turns.
     let sharp = d > FOE_TURN_RATE || d < 0 - FOE_TURN_RATE
@@ -1724,7 +1724,7 @@ fn move_foe(mut s: Sim, i: int, away: bool) {
     let want_v = if sharp && f.speed > FOE_TURN_V then FOE_TURN_V else top
     let speed = toward(f.speed, want_v, if want_v < f.speed then BRAKE else ACCEL)
     // The turn first: a body swung round into another is the mover's to
-    // clear (R-cb02c-3 A): it steps out along the line between them, or
+    // clear: it steps out along the line between them, or
     // keeps its old heading this tick when it has no room.
     turn_foe(mut s, i, heading)
     let g = copy s.foes[i]
@@ -1801,7 +1801,7 @@ fn foes_step(mut s: Sim) {
         let age = s.tick - f.since
         if f.phase == HUNT {
             // A foe whose body touches the cub's knows where it is, whatever
-            // stands between their middles (cb02c: bodies have extent now).
+            // stands between their middles (#23: bodies have extent now).
             var tracks = can_see(s, f) || gap(cub_body(s), foe_body(f)) == 0
             var tx = s.x
             var ty = s.y
@@ -1892,7 +1892,7 @@ fn foes_step(mut s: Sim) {
             } else if !invulnerable(s) {
                 hurt(mut s, if f.kind == FOX then 16 else 10)
                 // Only w spends water. Ember's feint instead steals a small
-                // amount of carried scent (R-cb10-3 A), never below zero.
+                // amount of carried scent, never below zero.
                 if f.kind == FOX { s.scent -= if s.scent < 5 then s.scent else 5 }
             }
         }
@@ -1966,7 +1966,7 @@ fn trail_step(mut s: Sim, ox: int, oy: int) {
     var kept = List[Trail]()
     for tr in s.trail { if tr.until > s.tick { (mut kept).push(tr) } }
     s.trail = kept
-    // No trail is laid in an ash drift (cb14: the Burn hides the cub from
+    // No trail is laid in an ash drift (#80: the Burn hides the cub from
     // what follows its scent).
     let in_drift = s.area == forest.BURN &&
         forest.kind(s.seed, s.field, s.area, cell_x(s), cell_y(s)) == terrain.DRIFT
@@ -2036,20 +2036,20 @@ fn step_tick(mut s: Sim, keys: List[int]) {
         }
         return
     }
-    // The roll owns ages0..13. Input at age14 is already outside recovery,
+    // The roll owns ages0..13. Input at age 14 is already outside recovery,
     // not discarded for an extra tick by the usual action-update ordering.
     if s.action == DODGE && s.tick - s.started >= ROLL_TRAVEL + ROLL_RECOVERY {
         s.action = IDLE
         s.sprinting = false
     }
-    // The Ferryman's crossing (cb16) carries the cub; nothing else moves.
+    // The Ferryman's crossing (#88) carries the cub; nothing else moves.
     if s.ferry_at >= 0 { ferry_step(mut s); return }
     let was_menu = s.pouch.open || s.pouch.lore_open || talking(s)
     action_keys(mut s, keys)
     if s.den || was_menu || s.pouch.open || s.pouch.lore_open || talking(s) { return }
     seed_items(mut s)
     consumables_step(mut s)
-    // A bleed tick can kill (cb18 wires the lynx's bleeding): the fall ends
+    // A bleed tick can kill (#86 wires the lynx's bleeding): the fall ends
     // the tick, as a foe's blow does below, or the action step would stand
     // the fallen cub up and the next bleed tick kill it again.
     if s.action == FALL { return }
@@ -2124,7 +2124,7 @@ fn step_tick(mut s: Sim, keys: List[int]) {
 /// One tick of a scene: the opening (1) ends on a key or after its timed
 /// sequence; the title (2) on a key, then the opening for a new journey; the
 /// end (3) shows its three frames (a key skips to the card) and the card
-/// until a key (`r` keeps playing, R-cb04-4 A).
+/// until a key (`r` keeps playing).
 fn scene_step(mut s: Sim, key: bool) {
     let age = s.tick - s.scene_started
     if s.scene == 1 {
@@ -2148,7 +2148,7 @@ fn scene_step(mut s: Sim, key: bool) {
 }
 
 /// The end begins when the alpha's fade is done: the ford, the wolf, the
-/// pack's howl, the card (cb04).
+/// pack's howl, the card (#30).
 fn end_due(mut s: Sim) {
     var i = 0
     while i < s.foes.len {
@@ -2177,7 +2177,7 @@ pub fn title(mut s: Sim) {
 /// Idle ticks on the title before the demo plays (ten seconds).
 pub const TITLE_IDLE: int = 300
 
-// Bodies (cb02c; the maintainer's word, 2026-10-25: "Enemies should never
+// Bodies (#23; the playtest's word, 2026-10-25: "Enemies should never
 // overlap with the cub. They should have collision to prevent weird attack
 // moments where the enemy is behind the cub and can't be hit."). A body is
 // the rectangle of cells a creature's drawing covers (`silhouette`'s sizes,
@@ -2186,7 +2186,7 @@ pub const TITLE_IDLE: int = 300
 // another (a turn) is the swinger's to clear unless it is the cub's, when
 // the foe steps aside; the start of every tick settles whatever a reset or
 // a fixture left overlapping. The envelopes count from the bodies: a reach
-// of n cells is n - 1 clear cells between two bodies (R-cb02c-4 A), so a
+// of n cells is n - 1 clear cells between two bodies, so a
 // foe in contact is always in a bite's reach, never behind the cub out of it.
 
 /// A footprint: world cells, both corners inclusive.
@@ -2212,7 +2212,7 @@ pub fn quarter(heading: int) -> int {
     ((heading + 32) % TURN + TURN) % TURN / 64
 }
 
-// R-cb08-6 A keeps cb04b's locked-roll target-facing rule. A one-line
+// The adopted rule keeps #55's locked-roll target-facing rule. A one-line
 // switch to false selects reading B: the body faces travel while locked.
 const LOCKED_ROLL_FACES_TARGET: bool = true
 
@@ -2226,7 +2226,7 @@ pub fn wanted_facing(s: Sim) -> int {
 }
 
 /// The cub's drawing's size in pixels: the cub's, or the wolf's after the
-/// end (cb04: the silhouette grows one size, and so does the body).
+/// end (#30: the silhouette grows one size, and so does the body).
 pub fn cub_size(s: Sim) -> (int, int) {
     if s.end then silhouette.wolf_size() else silhouette.cub_size()
 }
@@ -2301,7 +2301,7 @@ pub fn solid(f: Foe) -> bool {
 
 /// Whether foe `i` is within a reach of `reach` cells of the cub: at most
 /// `reach - 1` clear cells between their bodies, and in sight unless the
-/// bodies touch (R-cb02c-4 A). A bite's reach is 2, a lunge's and a
+/// bodies touch. A bite's reach is 2, a lunge's and a
 /// heavy's 4, a foe's own strike 2; the cone is the caller's.
 pub fn in_reach(s: Sim, i: int, reach: int) -> bool {
     let f = copy s.foes[i]
@@ -2336,7 +2336,7 @@ fn clear_between_from(s: Sim, x: int, y: int, a: Body, b: Body, tx: int, ty: int
 }
 
 /// Whether a strike reaches foe `i`: within `reach` and in the cone from
-/// the body as drawn, or (a bite, cb07) from the body at the commitment
+/// the body as drawn, or (a bite, #56) from the body at the commitment
 /// point. A strike sweeps from where it was committed to where the jaws
 /// are, so a foe the cub is touching is bitten although the lunge
 /// carries the body a cell across the aim, and a foe a cell further on
@@ -2375,7 +2375,7 @@ pub fn jaws(body: Body, facing: int) -> (int, int) {
 /// the game's cell metric (at most reach cells on either axis); combo
 /// slant remains attack_direction's, and each qualifying ray must be clear
 /// outside both bodies. The rectangles may be the present or committed
-/// position, so cb07's bite sweep can use this same test at both endpoints.
+/// position, so #56's bite sweep can use this same test at both endpoints.
 pub fn jaws_reach_body(s: Sim, cb: Body, fb: Body, reach: int) -> bool {
     if overlap(cb, fb) { return false }
     let (jx, jy) = jaws(cb, s.body_facing)
@@ -2449,7 +2449,7 @@ fn push_out(mut s: Sim, i: int, from: Body) -> bool {
         while n <= 32 {
             let x = f.x + sin(dir) * n * FP / 4 / FP
             let y = f.y - cos(dir) * n * FP / 4 / FP
-            // A boss yields only within its arena (cb04: it never leaves).
+            // A boss yields only within its arena (#30: it never leaves).
             let kept = !is_boss(f.kind) || in_arena_at(s, x, y)
             if kept &&
                 !blocked(s, floor_div(x, FP), floor_div(y, FP)) &&
@@ -2483,7 +2483,7 @@ fn turn_foe(mut s: Sim, i: int, heading: int) {
 }
 
 /// The cub's body takes the facing it wants (a turn's eighth, an
-/// attack's aim). A foe in the way of the swing steps aside (R-cb02c-5 A:
+/// attack's aim). A foe in the way of the swing steps aside (adopted:
 /// the body that did not attack yields to the cub's turn, as a tie goes
 /// against the foe); with no room the cub's body keeps its facing this
 /// tick, so a turn never swings the cub into a foe.
@@ -2536,14 +2536,14 @@ pub fn settle_bodies(mut s: Sim) {
     }
 }
 
-/// Foe pursuit: 44 at cb01b's pace, scaled with the dial (R-cb02c-1 A),
+/// Foe pursuit: 44 at #10's pace, scaled with the dial,
 /// so a weasel still outruns a starting cub and a sneak stays under it.
 pub const FOE_STALK_V: int = (44 * WALK_PERCENT + PACE_BASE_PERCENT / 2) / PACE_BASE_PERCENT
 
-/// Retreat: 48 at cb01b's pace, scaled; faster than a fresh cub's trot.
+/// Retreat: 48 at #10's pace, scaled; faster than a fresh cub's trot.
 pub const FOE_RETREAT_V: int = (48 * WALK_PERCENT + PACE_BASE_PERCENT / 2) / PACE_BASE_PERCENT
 
-/// Arrow aim memory shared in name and duration with pack pk06b (500 ms).
+/// Arrow aim memory shared in name and duration with pack#33 (500 ms).
 pub const AIM_WINDOW_TICKS: int = 15
 
 fn aim_axis_order(s: Sim, axis: int) -> int {
@@ -2652,14 +2652,14 @@ pub fn landing_point(s: Sim) -> (int, int) {
     (s.x + dx, s.y + dy)
 }
 
-/// The first and second strikes' lunge across the aim (cb07: a whole
-/// cell, where cb04b leaned half a cell for one tick).
+/// The first and second strikes' lunge across the aim (#56: a whole
+/// cell, where #55 leaned half a cell for one tick).
 pub const COMBO_LEAN: int = FP
 
 /// The third strike's leap along the aim: two cells, held six ticks.
 pub const COMBO_FINISH_ARC: int = 2 * FP
 
-/// The third bite's head shake (cb07): two full swings across the aim,
+/// The third bite's head shake (#56): two full swings across the aim,
 /// the head a cell to the aim's left at ages 5-6, right at 7-8, left at
 /// 9-10 and right at 11-12, each side held two ticks so a person sees it
 /// at thirty ticks a second. The sprint snap keeps its three-tick shake.
@@ -2675,7 +2675,7 @@ pub fn head_shake(s: Sim) -> int {
     }
     if shake == 0 { return 0 }
     // The head moves a cell across the aim; it never moves into a body
-    // (cb02c): with a foe against that side the head holds still.
+    // (#23): with a foe against that side the head holds still.
     let (ox, oy) = attack_offset(s)
     var b = cub_body_at(s, s.x + ox, s.y + oy, s.body_facing)
     let (dr, dc) = shake_cells_of(s, shake)
@@ -2685,9 +2685,9 @@ pub fn head_shake(s: Sim) -> int {
 }
 
 /// The cells the shaken head moves by, `(rows, columns)`: a cell across
-/// the aim (cb07: across the committed aim itself, so a diagonal aim
+/// the aim (#56: across the committed aim itself, so a diagonal aim
 /// swings the head a cell on both axes and never back along the aim;
-/// the sprint snap keeps cb04b's swing across the body's facing), or
+/// the sprint snap keeps #55's swing across the body's facing), or
 /// `(0, 0)` with no shake this tick.
 pub fn shake_cells(s: Sim) -> (int, int) {
     shake_cells_of(s, head_shake(s))
@@ -2857,21 +2857,21 @@ pub fn restore_foes(mut s: Sim) {
 /// Initial encounters for one seeded area: the ordinary foes by group
 /// (`group_plan`), the cache guards, and the area's boss at its arena's
 /// centre unless the journey has beaten it (`bosses`, the save's bits).
-/// The list's order is the seed's alone (cb04f's slain-set rule indexes
+/// The list's order is the seed's alone (#46's slain-set rule indexes
 /// it): the boss first, then the groups in row order, then the guards
-/// cache by cache, then cb18's six appended (`append_new_area_foes`).
+/// cache by cache, then #86's six appended (`append_new_area_foes`).
 pub fn area_foes(seed: int, field: int, area: int, bosses: int) -> List[Foe] {
     var foes = inherited_area_foes(seed, field, area, bosses)
     append_new_area_foes(seed, field, area, mut foes)
     foes
 }
 
-/// How many foes `area_foes` starts an area with, without placing cb18's
+/// How many foes `area_foes` starts an area with, without placing #86's
 /// six (a constant an area, `new_foe_count`): a save's slain masks are
 /// held to it on every decode, all thirteen areas (the checked machine's
 /// budget; the spawn census holds it to `area_foes` in fifty seeds).
 pub fn area_foe_count(seed: int, field: int, area: int, bosses: int) -> int {
-    // The spacing rule moves foes, never adds or removes one (cb19), so the
+    // The spacing rule moves foes, never adds or removes one (#93), so the
     // count is the unspaced placement's, at its old cost.
     inherited_area_foes_as(seed, field, area, bosses, false).len + new_foe_count(area)
 }
@@ -2888,14 +2888,14 @@ pub fn new_foe_count(area: int) -> int {
     0
 }
 
-/// The foes the areas had before cb18: the boss, the groups, the guards,
-/// every spawn out of every NPC's talk radius (cb19, cub#89 A: the gap
-/// `folk_gap` keeps for cb18's six, applied to every foe).
+/// The foes the areas had before #86: the boss, the groups, the guards,
+/// every spawn out of every NPC's talk radius (#93, cub#89 A: the gap
+/// `folk_gap` keeps for #86's six, applied to every foe).
 fn inherited_area_foes(seed: int, field: int, area: int, bosses: int) -> List[Foe] {
     inherited_area_foes_as(seed, field, area, bosses, true)
 }
 
-/// The inherited placement; `spaced` false is the placement before cb19,
+/// The inherited placement; `spaced` false is the placement before #93,
 /// every foe where the seed put it (the spacing census's before column and
 /// the decode's count, which the rule never changes).
 pub fn inherited_area_foes_as(
@@ -2907,7 +2907,7 @@ pub fn inherited_area_foes_as(
 ) -> List[Foe] {
     // The NPCs who can stand here, every place and facing (`folk`); the
     // bosses are not moved: every NPC stands 27 and more cells outside
-    // every arena (cb16's npc audit) and the census measures them too.
+    // every arena (#88's npc audit) and the census measures them too.
     let near = if spaced then folk(seed, field, area) else no_folk()
     var foes = List[Foe]()
     if forest.has_arena(area) {
@@ -2924,7 +2924,7 @@ pub fn inherited_area_foes_as(
     var group = 0
     while group < group_count(area) {
         let (row, count, first, rest) = group_plan(seed, area, group)
-        // R-cb19-1 A: a group inside an NPC's talk radius moves along its
+        // Adopted: a group inside an NPC's talk radius moves along its
         // route, together, by the fewest rows the den rule allows.
         let at = spaced_row(
             seed,
@@ -2973,21 +2973,21 @@ pub fn inherited_area_foes_as(
             cache += 1
             continue
         }
-        // Guards stand shoulder to shoulder, a body's width apart (cb02c:
+        // Guards stand shoulder to shoulder, a body's width apart (#23:
         // never one inside another's drawing), back along the branch's
         // centreline from the cache toward the route, so every guard
         // stands on the branch's ground: a weasel trio at the first cache,
         // a fox pair at the second, one fox at the third. From the Teeth
-        // on (cb14's alcoves, item 10: a guard one tier above the area's)
+        // on (#80's alcoves, item 10: a guard one tier above the area's)
         // the guards are foxes with half again their health, a pair, a
-        // pair and one; cb18's foes replace them by area.
+        // pair and one; #86's foes replace them by area.
         let late = area >= forest.CRAGS && area != forest.TOWN
         let kind = if cache == 0 && !late then WEASEL else FOX
         let (w, _) = silhouette.foe_size(kind)
         let (_, _, wide, _) = silhouette.footprint(w, 12, 0)
         let len = forest.branch_len(seed, field, area, cache)
         let guards = if cache == 0 && !late then 3 else if cache <= 1 then 2 else 1
-        // R-cb19-1 A: guards inside an NPC's talk radius step back along
+        // Adopted: guards inside an NPC's talk radius step back along
         // their branch together, the fewest cells that clear it.
         let shift = spaced_shift(seed, field, area, cache, kind, len, wide, guards, near)
         var guard = 0
@@ -3020,18 +3020,18 @@ fn home_at_ember(seed: int, field: int, mut foes: List[Foe], member: int) {
         floor_div(foes[i].y, FP),
     )
     // A group shares an ember: the first stands on it, the rest a body's
-    // length down the verge from it (cb02c: never one inside another's
+    // length down the verge from it (#23: never one inside another's
     // drawing).
     foes[i].home_x = ex * FP + FP / 2
     foes[i].home_y = (ey + 3 * member) * FP + FP / 2
 }
 
-/// How many foe groups an area's route holds (cb05, R-cb05-4 A: twelve to
+/// How many foe groups an area's route holds (#54, adopted: twelve to
 /// eighteen foes in each big area with the guards; eight to twelve in the
 /// later three; the Shingle's three tutorial groups unchanged).
 pub fn group_count(area: int) -> int {
-    // cb14's areas (the Stand, the Burn, the Mere, the Underteeth, the
-    // Howe, Gravehollow) hold no route groups: their foes are cb18's (the
+    // #80's areas (the Stand, the Burn, the Mere, the Underteeth, the
+    // Howe, Gravehollow) hold no route groups: their foes are #86's (the
     // marten, the ash adder and the cinder moths, the heron, the
     // glow-worms, the wisps and the sentries); their alcove guards stand.
     if area >= forest.STAND { return 0 }
@@ -3063,7 +3063,7 @@ pub fn group_plan(seed: int, area: int, g: int) -> (int, int, int, int) {
     }
     if area == forest.TOWN {
         let row = (
-            // R-cb05-5: one pair in the lane's first third (row 40 of
+            // Adopted: one pair in the lane's first third (row 40 of
             // 240); the rest beyond the first cross street.
             if g == 0 {
                 40
@@ -3106,7 +3106,7 @@ pub fn group_plan(seed: int, area: int, g: int) -> (int, int, int, int) {
         if g == 1 || g == 4 { return (row, 1, HAWK, HAWK) }
         return if g == 2 then (row, 2, WEASEL, WEASEL) else (row, 2, FOX, FOX)
     }
-    // The Hush's last group at 136 (cb14: the wood ends at 160 now, the
+    // The Hush's last group at 136 (#80: the wood ends at 160 now, the
     // arena's rows are Gravehollow's).
     let last = if area == forest.HUSH then 136 else 190
     let row = (if g == 0 then 40 else if g == 1 then 72 else if g == 2 then 104 else last) + jitter
@@ -3116,8 +3116,8 @@ pub fn group_plan(seed: int, area: int, g: int) -> (int, int, int, int) {
 
 // A route foe never starts inside a den's quiet radius: advance its
 // seeded group along the same carved route until both spawn slots keep
-// `FIRST_FOE_CELLS` from every den of the area (cb04d's rule for the
-// rounded switchbacks, every area's since cb05).
+// `FIRST_FOE_CELLS` from every den of the area (#38's rule for the
+// rounded switchbacks, every area's since #54).
 fn encounter_row(seed: int, area: int, at: int) -> int {
     var row = at
     let l = forest.length(area)
@@ -3156,7 +3156,7 @@ fn no_folk() -> Folk { Folk { bodies: List[Body](), near: Body { x0: 0, y0: 0, x
 
 /// Whether a foe of `kind` standing at fixed-point `(x, y)` keeps more
 /// than `npc.FACE_GAP` clear cells from every NPC in `near`, at any facing
-/// of either body (`folk_gap`, cb18's rule for its six).
+/// of either body (`folk_gap`, #86's rule for its six).
 pub fn spawn_keeps_gap(kind: int, x: int, y: int, near: Folk) -> bool {
     if near.bodies.len == 0 { return true }
     // `folk_gap`'s own far test, before a foe is made (the checked
@@ -3195,7 +3195,7 @@ fn group_clear(
     true
 }
 
-/// R-cb19-1 A, a route group: the row the den rule gave (`at`) when every
+/// Adopted, a route group: the row the den rule gave (`at`) when every
 /// member keeps the gap there; otherwise the nearest row along the same
 /// route, forward on a tie, where every member keeps it and the den rule
 /// holds. The group moves together; it keeps its area, kinds and count.
@@ -3210,7 +3210,7 @@ fn spaced_row(
     near: Folk,
 ) -> int {
     // A group that keeps the gap where the den rule left it does not move
-    // by a cell (its row is the seed's, arena or none, as before cb19).
+    // by a cell (its row is the seed's, arena or none, as before #93).
     if near.bodies.len == 0 || group_clear(seed, field, area, at, count, first, rest, near, false) {
         return at
     }
@@ -3231,7 +3231,7 @@ fn spaced_row(
     at
 }
 
-/// R-cb19-1 A, a branch's guards: 0 when every guard keeps the gap where
+/// Adopted, a branch's guards: 0 when every guard keeps the gap where
 /// the seed put it; otherwise the fewest cells (back toward the route
 /// first) the whole set steps along its branch so every guard keeps it,
 /// still on the branch (0..len).
@@ -3275,7 +3275,7 @@ fn spaced_shift(
     0
 }
 
-/// R-cb19-1 A, a guard with no route of its own (the coast's alcove fox, a
+/// Adopted, a guard with no route of its own (the coast's alcove fox, a
 /// yard's Ashen): the fixed-point point where the seed put it when it keeps
 /// the gap; otherwise the nearest open cell (Manhattan rings, the cell's
 /// own corner kept) that does.
@@ -3305,7 +3305,7 @@ pub fn spaced_cell(seed: int, field: int, area: int, kind: int, x: int, y: int, 
     (x, y)
 }
 
-/// What a cache holds when dug (cb05): a lore line or a consumable, by
+/// What a cache holds when dug (#54): a lore line or a consumable, by
 /// area and cache (`lore`): the Shingle's bundles are counted apart.
 pub fn cache_reward(area: int, cache: int) -> (int, int) {
     if area >= forest.CRAGS && area != forest.TOWN { return lore.alcove_slot(area, cache) }
@@ -3334,7 +3334,7 @@ pub fn cache_reward(area: int, cache: int) -> (int, int) {
     (lore.MARROW, -1)
 }
 
-/// The Ashen (cb05, R-cb05-1 A): the people of Cinderwick who did not
+/// The Ashen (#54): the people of Cinderwick who did not
 /// leave. Grey, slow, smelling of smoke, they walk the lanes between the
 /// broken houses toward any sound, with a long slow windup (the arms rise)
 /// and a heavy blow; they do not chase past the town's edge; they gather
@@ -3354,14 +3354,14 @@ pub const ASHEN_DAMAGE: int = 14
 /// A parry's stagger, ticks: twice an ordinary foe's.
 pub const ASHEN_STAGGER: int = 60
 
-/// How far an Ashen hears a trotting cub, cells (R-cb05-5: sixteen was a
+/// How far an Ashen hears a trotting cub, cells (adopted: sixteen was a
 /// swarm's reach on the second area; ten lets a cub pick its fights).
 pub const ASHEN_HEARING: int = 10
 
 /// How far an Ashen hears a sneaking cub, cells.
 pub const ASHEN_HEARING_SNEAK: int = 2
 
-/// How many Ashen pursue the cub at once (R-cb05-5): a third that hears it
+/// How many Ashen pursue the cub at once: a third that hears it
 /// keeps its post until one of the two is parried or loses the cub.
 pub const ASHEN_PURSUERS: int = 2
 
@@ -3507,7 +3507,7 @@ fn ashen_step(mut s: Sim, i: int) {
     }
 }
 
-/// The world's hazards (cb05): an ember underfoot burns a little every
+/// The world's hazards (#54): an ember underfoot burns a little every
 /// `EMBER_TICKS`; a found lore line lapses.
 fn hazards_step(mut s: Sim) {
     var lm = 0
@@ -3529,8 +3529,8 @@ fn hazards_step(mut s: Sim) {
                 } else if kind == forest.LM_STUMPS {
                     lore.COAL_ROOTS
                 } else if kind == forest.LM_LOOKOUT {
-                    // cb14's places register their areas' lines here, the
-                    // path cb15 opened (ids from 13): the lookout, the kiln,
+                    // #80's places register their areas' lines here, the
+                    // path #73 opened (ids from 13): the lookout, the kiln,
                     // the causeway's post, the bone heap, the stone mouth,
                     // and each of the Howe's standing stones (`lm` 0..4).
                     lore.STAND_LINE
@@ -3561,7 +3561,7 @@ fn hazards_step(mut s: Sim) {
     if s.tick % EMBER_TICKS == 0 && on_ember(s) { hurt(mut s, EMBER_HURT) }
 }
 
-/// Whether the cub's body, as the frame draws it, covers an ember (cb05:
+/// Whether the cub's body, as the frame draws it, covers an ember (#54:
 /// a fire is touched by any part of the cub, not only the cell it stands
 /// on).
 pub fn on_ember(s: Sim) -> bool {
@@ -3675,7 +3675,7 @@ pub fn cross_edge(mut s: Sim, edge: int) -> bool {
     true
 }
 
-/// Whether a cb14 shortcut opens from the side the cub stands on when `r`
+/// Whether a #80 shortcut opens from the side the cub stands on when `r`
 /// is pressed at its mouth: the scree slides down from the Stand, the
 /// streambed runs back from the Burn, the raft is poled from the Mere, the
 /// sett is squeezed through from the Teeth (paw `UNDERTEETH_PAW`), the
@@ -3829,7 +3829,7 @@ fn hawk_step(mut s: Sim, i: int) {
 /// Resume and death share the same den and reset rules.
 pub fn wake(mut s: Sim) {
     s.scent_count = counter.new(s.scent)
-    // A journey whose last den was retired (cb05) wakes at the nearest
+    // A journey whose last den was retired (#54) wakes at the nearest
     // kept den of that area, and lights it.
     if forest.den_retired(s.last_den) {
         s.last_den = forest.nearest_kept_den(s.seed, s.last_den)
@@ -3981,8 +3981,8 @@ fn cache_key(mut s: Sim) {
             pickup_flash(mut s, x, y)
             s.caches += cache_mask(s.area, cache)
             // A consumable goes in the pouch, or on the ground at the cache
-            // when its stack is full (cb15); cb14's alcoves' pine, shard and
-            // tuft are cb15's items since its merge (R-cb14-6 A).
+            // when its stack is full (#73); #80's alcoves' pine, shard and
+            // tuft are #73's items since its merge.
             if item >= 0 && !give_item(mut s, item) {
                 let _ = pouch.leave(mut s.pouch, s.area, floor_div(x, FP), floor_div(y, FP), item)
             }
@@ -4014,14 +4014,14 @@ pub fn cue_hook(cue: int) -> str {
     }
 }
 
-// The bosses (cb04, M-CB4): four big bodies on cb02c's rules (never
+// The bosses (#30, M-CB4): four big bodies on #23's rules (never
 // overlapping, the contact ring inside the attack envelope), each holding
 // an arena it never leaves, with two or three telegraphed attacks whose
 // windups are readable at the cub's pace (every parryable telegraph at
 // least the parry window; the one unparryable attack beaten by a dodge),
 // a second phase at half health, poise instead of a stagger on every bite,
 // and a beaten state the save keeps that opens the boss's shortcut home.
-// Every number is `docs/DESIGN.md`'s, proposed (R-CB-7).
+// Every number is `docs/DESIGN.md`'s, proposed.
 
 /// Old Snag, the boar of the thicket.
 pub const BOAR: int = 4
@@ -4036,7 +4036,7 @@ pub const ELK: int = 6
 pub const ALPHA: int = 7
 
 /// The alpha's guard: its parry, a phase of nine ticks in which a bite is
-/// turned and answered (cb04).
+/// turned and answered (#30).
 pub const FOE_PARRY: int = 7
 
 /// The alpha's hop: its dodge, six ticks of invulnerable sideways travel.
@@ -4152,7 +4152,7 @@ fn boss_speed(kind: int) -> int {
 }
 
 /// A boss's turn rate, heading units a tick: the boar turns slowly (the
-/// maintainer's flank), the lynx quickly.
+/// playtest's flank), the lynx quickly.
 fn boss_turn(kind: int) -> int {
     match kind {
         4 => 8,
@@ -4164,7 +4164,7 @@ fn boss_turn(kind: int) -> int {
 
 /// One telegraphed attack: its windup (the tell, ticks), its active ticks,
 /// its recovery, its damage, its reach in cells (counted from the bodies,
-/// R-cb02c-4 A), whether a parry turns it, how fast it travels (FP units a
+/// adopted), whether a parry turns it, how fast it travels (FP units a
 /// tick along the committed line; 0 for a standing attack), and whether it
 /// hits all round (the stamp) rather than in the cone ahead.
 pub struct Move {
@@ -4262,7 +4262,7 @@ pub fn in_arena_at(s: Sim, x: int, y: int) -> bool {
     )
 }
 
-/// Whether the cub stands in the area's arena (the bar's rule, R-cb04-2 A).
+/// Whether the cub stands in the area's arena (the bar's rule).
 pub fn cub_in_arena(s: Sim) -> bool {
     in_arena_at(s, s.x, s.y)
 }
@@ -4434,11 +4434,11 @@ fn boss_step(mut s: Sim, i: int) {
         let engaged = cub_in_arena(s) || body_gap(s, i) <= 4
         if engaged && !f.engaged { s.cue = CUE_BOSS + f.kind - BOAR }
         s.foes[i].engaged = engaged
-        // The score's slot (cb03's `boss_theme`): the theme while engaged.
+        // The score's slot (#24's `boss_theme`): the theme while engaged.
         s.boss = if engaged then f.kind - BOAR else -1
         if !engaged {
             // The cub has left: the boss trots home and waits, its damage
-            // kept until a rest (R-cb04-3 A).
+            // kept until a rest.
             if !near(f.x, f.y, f.home_x, f.home_y, FP) {
                 boss_run(mut s, i, f.home_x, f.home_y, boss_speed(f.kind))
             } else {
@@ -4579,7 +4579,7 @@ fn end_strike(mut s: Sim, i: int, p2: bool) {
     s.foes[i].since = s.tick
 }
 
-/// The alpha mirrors the cub (cb04): a bite begun within its reach meets
+/// The alpha mirrors the cub (#30): a bite begun within its reach meets
 /// its guard half the time (three quarters in phase 2); a lunge or a heavy
 /// begun within six cells meets its hop as often. The seed's hash of the
 /// tick decides, never a stream.
@@ -4612,7 +4612,7 @@ fn alpha_reacts(mut s: Sim, action: int) {
 
 /// A boss is beaten: the save remembers it, its shortcut home opens, its
 /// scent lies where it fell (a drop, as any foe's), the cue sounds; the
-/// alpha's fall is the end (cb04's scene 3).
+/// alpha's fall is the end (#30's scene 3).
 fn beat_boss(mut s: Sim, kind: int, x: int, y: int) {
     s.boss = -1
     s.bosses += (if s.bosses / boss_bit(kind) % 2 == 0 then boss_bit(kind) else 0)
@@ -4627,7 +4627,7 @@ fn beat_boss(mut s: Sim, kind: int, x: int, y: int) {
 }
 
 /// The cue a boss fight begins with: `CUE_BOSS + kind - BOAR`, one slot a
-/// boss (cb03's theme slots, named in `cue_hook`).
+/// boss (#24's theme slots, named in `cue_hook`).
 pub const CUE_BOSS: int = 4
 
 /// A boss falls.
@@ -4639,10 +4639,10 @@ pub const CUE_HOWL: int = 9
 /// The title's own part begins.
 pub const CUE_TITLE: int = 10
 
-/// The end's scene (cb04): the ford, the wolf crossing, the end card.
+/// The end's scene (#30): the ford, the wolf crossing, the end card.
 pub const SCENE_END: int = 3
 
-/// The title's scene (cb04).
+/// The title's scene (#30).
 pub const SCENE_TITLE: int = 2
 
 /// Sprint cap at a paw level, always above the meadow's 86 FP/tick flee.
@@ -4729,7 +4729,7 @@ pub fn spring_available(s: Sim, id: int) -> bool {
         (if id == 0 then s.flask_max == 0 else s.flask_max == 2)
 }
 
-// One collection seam, using cb04c's body/contact-ring rule unchanged.
+// One collection seam, using #33's body/contact-ring rule unchanged.
 fn cb04a_pickup_near(s: Sim, x: int, y: int) -> bool { pickup_near(s, x, y) }
 
 /// The one collection path for meat and springs; drawing owns no effects.
@@ -4783,7 +4783,7 @@ pub fn rest_levels(s: Sim) -> int {
     n
 }
 
-/// Sum cb04a's shared curve at each intervening level.
+/// Sum #34's shared curve at each intervening level.
 pub fn rest_cost(s: Sim) -> int {
     var cost = 0
     var n = 0
@@ -4958,11 +4958,11 @@ pub fn combo_duration(hit: int) -> int { if hit == 3 then 17 else if hit == 2 th
 pub fn combo_cost(hit: int) -> int { if hit == 3 then 18 else if hit == 2 then 14 else 12 }
 
 /// The last age of a strike's peak: the first and second hits hold their
-/// lunge through age 6, the third its leap through age 8 (cb07).
+/// lunge through age 6, the third its leap through age 8 (#56).
 pub fn strike_hold(hit: int) -> int { if hit == 3 then 8 else 6 }
 
 /// A strike's displacement from the commitment point at `age` of hit
-/// `hit` (cb07), in fixed point along the aim (`forward`) and across it
+/// `hit` (#56), in fixed point along the aim (`forward`) and across it
 /// (`side`, the aim's right positive). The first hit lunges a whole cell
 /// forward and a cell to the aim's left from age 3 through 6, the second
 /// the mirror, the third two cells straight forward through age 8; each
@@ -5197,9 +5197,9 @@ pub fn pickup_item(mut s: Sim) -> bool {
     found
 }
 
-/// Deterministic species rolls; the six cb18 kinds have no unproposed bonus item rate.
+/// Deterministic species rolls; the six #86 kinds have no unproposed bonus item rate.
 pub fn foe_item_drop(mut s: Sim, spawn_id: int, kind: int, x: int, y: int) {
-    // cb18: their rewards are scent; the marten returns its real stolen
+    // #86: their rewards are scent; the marten returns its real stolen
     // item separately. No unproposed bonus consumable rate is invented.
     if is_new_foe(kind) { return }
     let item = if kind == WEASEL || kind == HAWK then pouch.YARROW else pouch.MARROW
@@ -5217,7 +5217,7 @@ pub fn foe_item_drop(mut s: Sim, spawn_id: int, kind: int, x: int, y: int) {
     }
 }
 
-/// Before cb14, seed current meadow verges, Bramblehold carcasses, river banks
+/// Before #80, seed current meadow verges, Bramblehold carcasses, river banks
 /// and Ember's den. Future areas call seed_alcove with their assigned kind.
 pub fn seed_alcove(mut s: Sim, area: int, x: int, y: int, kind: int) -> bool {
     pouch.leave(mut s.pouch, area, x, y, kind)
@@ -5255,8 +5255,8 @@ fn seed_items(mut s: Sim) {
         }
         i += 1
     }
-    // cb15's provisional tuft at Bramblehold's first den is Ember's now
-    // (R-cb16-3 A): her den holds the first tuft (`ember_gives`).
+    // #73's provisional tuft at Bramblehold's first den is Ember's now
+    //: her den holds the first tuft (`ember_gives`).
 }
 
 fn clear_menu_holds(mut s: Sim) {
@@ -5275,8 +5275,8 @@ fn inventory_close(mut s: Sim) {
     clear_menu_holds(mut s)
 }
 
-/// Every clock the world keeps moves on by the ticks a pause took (cb15's
-/// inventory; cb16's speech frame, trade list and crossing share it).
+/// Every clock the world keeps moves on by the ticks a pause took (#73's
+/// inventory; #88's speech frame, trade list and crossing share it).
 fn resume_after_pause(mut s: Sim) {
     // Opening and closing both return before a world update; include both.
     let elapsed = s.tick - s.pouch.paused_at + 1
@@ -5397,7 +5397,7 @@ pub fn combat_witness(mut s: Sim) {
     s.stamina = stamina_max(s.wind)
 }
 
-// ---- cb16: the NPCs (`npc`; the-proposals.md section 5) ----------------
+// ---- #88: the NPCs (`npc`; the-proposals.md section 5) ----------------
 
 fn npc_zeros(n: int) -> List[int] {
     var v = List[int]()
@@ -5430,8 +5430,8 @@ fn set_npc_flag(mut s: Sim, flag: int) {
     if !npc_flag(s, flag) { s.npc_flags += flag }
 }
 
-/// Whether Dunmoss has dug the sett (cb16, R-cb16-4 A: the dig opens it;
-/// the squeeze still wants the paw, R-cb14-2 A).
+/// Whether Dunmoss has dug the sett (#88, adopted: the dig opens it;
+/// the squeeze still wants the paw).
 pub fn sett_dug(s: Sim) -> bool { npc_flag(s, npc.DUG) }
 
 /// Whether an NPC lives (a boss led to it kills it; a bite kills one of
@@ -5541,7 +5541,7 @@ fn npc_cache(mut s: Sim) {
     s.npc_cached = s.area
 }
 
-/// A tick of the NPCs (cb16), after the world's: Ember's feint runs on;
+/// A tick of the NPCs (#88), after the world's: Ember's feint runs on;
 /// a boss within `npc.BOSS_GAP` of an NPC kills it; a visit ends when the
 /// cub is more than `npc.FACE_GAP` clear cells away (or in another area);
 /// standing still (no speed, no action, no arrow held) beside one that
@@ -5638,14 +5638,14 @@ fn boss_beside(s: Sim, nb: Body) -> bool {
     false
 }
 
-/// Ember's mouthful (R-cb16-2 A): one charge of water, once, the line
+/// Ember's mouthful: one charge of water, once, the line
 /// that follows naming it; nothing when the cub carries none.
 fn ember_takes(mut s: Sim) {
     if s.flasks > 0 { s.flasks -= 1 }
     set_npc_flag(mut s, npc.STOLEN)
 }
 
-/// Ember's den holds the first tuft (R-cb16-3 A): her third line gives it,
+/// Ember's den holds the first tuft: her third line gives it,
 /// into the pouch, or onto the cub's cell when the stack is full.
 fn ember_gives(mut s: Sim) {
     if !give_item(mut s, pouch.TUFT) {
@@ -5679,7 +5679,7 @@ fn close_talk(mut s: Sim) {
     clear_menu_holds(mut s)
 }
 
-/// The speech frame's keys (cb02's frame): Space advances (to the wares,
+/// The speech frame's keys (#14's frame): Space advances (to the wares,
 /// for a trader), Esc leaves; nothing else acts.
 fn talk_key(mut s: Sim, key: int) {
     if s.trade { trade_key(mut s, key); return }
@@ -5817,7 +5817,7 @@ fn ferry_step(mut s: Sim) {
 }
 
 /// Quill's perch follows the cub's rests after the meeting (section 5),
-/// never into the Hush or the Underteeth (R-cb16-7 A).
+/// never into the Hush or the Underteeth.
 fn perch_quill(mut s: Sim) {
     if s.npc_said[npc.QUILL] > 0 && npc.perch_den(s.last_den) && npc_alive(s, npc.QUILL) {
         s.npc_perch = s.last_den
@@ -5825,7 +5825,7 @@ fn perch_quill(mut s: Sim) {
     }
 }
 
-/// A strike on the lost (cb16): they never attack; a bite, a lunge or a
+/// A strike on the lost (#88): they never attack; a bite, a lunge or a
 /// heavy that reaches one's body (as a foe's is reached) hurts it, and the
 /// killing one leaves `npc.LOST_SCENT` and makes the journey *Alone*.
 fn strike_lost(mut s: Sim, reach: int) {
@@ -5852,7 +5852,7 @@ fn strike_lost(mut s: Sim, reach: int) {
     }
 }
 
-/// The Stand's trunk-thief (cb18); new kinds are append-only after ASHEN.
+/// The Stand's trunk-thief (#86); new kinds are append-only after ASHEN.
 pub const MARTEN: int = 9
 
 /// The Burn's coiled, straight-line striker.
@@ -5876,7 +5876,7 @@ pub const PERCHED: int = 9
 /// A bitten wisp stays alive but absent for three hundred ticks.
 pub const SNUFFED: int = 10
 
-/// Whether a kind belongs to cb18's six.
+/// Whether a kind belongs to #86's six.
 pub fn is_new_foe(kind: int) -> bool { kind >= MARTEN && kind <= WISP }
 
 /// North-facing pixel envelopes shared with the six original drawings.
@@ -6258,7 +6258,7 @@ pub fn new_foe_step(mut s: Sim, i: int) {
         }
         if f.kind == CINDER_MOTHS {
             // The swarm rises from its ember, then circles the cub.
-            // This lets the cub lead it into ash drifts after cb14's
+            // This lets the cub lead it into ash drifts after #80's
             // terrain hook is live, rather than merely leaving an ember.
             let h = (age * 8 + s.seed * 17) % TURN
             drift_foe(mut s, i, s.x + 2 * sin(h), s.y - 2 * cos(h), 24)
@@ -6271,8 +6271,8 @@ pub fn new_foe_step(mut s: Sim, i: int) {
     }
 }
 
-/// The Stand's martens (cb18's three), the slots of a journey's kept
-/// thefts (cb19, R-cb18-3 B).
+/// The Stand's martens (#86's three), the slots of a journey's kept
+/// thefts (#93).
 pub const MARTEN_SLOTS: int = 3
 
 /// No theft kept: every slot -1.
@@ -6300,7 +6300,7 @@ pub fn marten_slot(s: Sim, i: int) -> int {
 }
 
 /// Every marten of the Stand, respawned by an entry, a rest, a death or a
-/// load, holds again what the journey keeps for its spawn (R-cb18-3 B):
+/// load, holds again what the journey keeps for its spawn:
 /// it carries it until the cub bites it, then drops it at the trunk's foot.
 pub fn apply_thefts(mut s: Sim) {
     if s.area != forest.STAND { return }
@@ -6323,7 +6323,7 @@ pub fn thefts_valid(v: List[int]) -> bool {
     true
 }
 
-// Public pouch APIs only. R-cb19-3 A: a marten holding an item cannot
+// Public pouch APIs only. Adopted: a marten holding an item cannot
 // steal a second; its bite does its plain damage.
 fn marten_steal(mut s: Sim, i: int) {
     if s.foes[i].stolen_item >= 0 { return }
@@ -6332,7 +6332,7 @@ fn marten_steal(mut s: Sim, i: int) {
         let taken = take_one(mut s, kind)
         if taken >= 0 {
             s.foes[i].stolen_item = taken
-            // R-cb18-3 B: the journey keeps it for this marten's spawn.
+            // Adopted: the journey keeps it for this marten's spawn.
             let k = marten_slot(s, i)
             if k >= 0 { s.thefts[k] = taken }
             return
@@ -6414,7 +6414,7 @@ fn marten_lands(mut s: Sim, i: int) -> bool {
 /// The existing pouch pause clock also freezes the six-frame flash.
 pub fn blinded(s: Sim) -> bool { s.blind_until > 0 && item_tick(s) < s.blind_until }
 
-// cb18 placements append after the inherited guards, preserving their
+// #86 placements append after the inherited guards, preserving their
 // saved slain ordinals. Every new anchor keeps the existing den margin.
 /// Where a search's den refuge is: the den of the four new den-bearing
 /// areas (these public den ids), read once per search, not per cell.
@@ -6430,10 +6430,10 @@ fn refuge(seed: int, area: int) -> Refuge {
     Refuge { has: true, x: x, y: y }
 }
 
-/// The NPCs who can stand in an area (cb16's anchors, `npc.place`), at
+/// The NPCs who can stand in an area (#88's anchors, `npc.place`), at
 /// every place and facing, read once per search, and a box round them all
 /// grown by the talk radius and a body: no new foe spawns within
-/// `npc.FACE_GAP` clear cells of one (the orchestrator's rule after cb16:
+/// `npc.FACE_GAP` clear cells of one (the orchestrator's rule after #88:
 /// the six move, the NPCs never).
 pub struct Folk {
     bodies: List[Body],
@@ -6629,7 +6629,7 @@ fn new_slot(
 }
 
 fn append_new_area_foes(seed: int, field: int, area: int, mut foes: List[Foe]) {
-    // cb16's NPCs stand where they stand; the six's spawns keep out of
+    // #88's NPCs stand where they stand; the six's spawns keep out of
     // their talk radius (the Stand's last marten from the Hermit's ruin).
     // Read only where the six are placed: an area without them (the
     // Shingle of every `sim.new`) pays nothing.

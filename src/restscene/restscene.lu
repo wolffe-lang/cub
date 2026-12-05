@@ -142,7 +142,7 @@ fn surroundings(s: sim.Sim, t: int, mut g: grid.Grid, floor: int) {
                     fg = if t == tier.PLAIN then 9 else 208
                 }
             } else if s.area == 7 {
-                // The root hollow (cb14): pine columns either side, the
+                // The root hollow (#80): pine columns either side, the
                 // needle floor, the crowns above.
                 if (x < 14 || x > 66) && x % 4 == 1 && y > 1 {
                     cp = if t == tier.PLAIN then 124 else 0x28FF
@@ -157,7 +157,7 @@ fn surroundings(s: sim.Sim, t: int, mut g: grid.Grid, floor: int) {
                     fg = if t == tier.PLAIN then 3 else 130
                 }
             } else if s.area == 8 {
-                // The kiln (cb14): a dome of brick round the fire, ash on
+                // The kiln (#80): a dome of brick round the fire, ash on
                 // the floor, charred trunks beyond its mouth.
                 if ellipse(x, y, 40, 9, 30, 8) && !ellipse(x, y, 40, 9, 26, 6) {
                     cp = if t == tier.PLAIN then 35 else 0x2593
@@ -172,7 +172,7 @@ fn surroundings(s: sim.Sim, t: int, mut g: grid.Grid, floor: int) {
                     fg = if t == tier.PLAIN then 7 else 238
                 }
             } else if s.area == 9 {
-                // The dry island (cb14): the Mere's black water either
+                // The dry island (#80): the Mere's black water either
                 // side, the reeds at its edge, the mist beyond.
                 if x < 16 || x > 64 {
                     cp = if (x + 2 * y) % 8 < 2 {
@@ -191,7 +191,7 @@ fn surroundings(s: sim.Sim, t: int, mut g: grid.Grid, floor: int) {
                     fg = if t == tier.PLAIN then 7 else 250
                 }
             } else if s.area == 10 {
-                // The bone cache (cb14): the cavern's wet walls, the
+                // The bone cache (#80): the cavern's wet walls, the
                 // glow-worms' pink in the dark, bones in rows.
                 if x < 12 || x > 68 || y < 2 {
                     cp = if t == tier.PLAIN then 35 else if (x + y) % 3 == 0 then 0x2593 else 0x2592

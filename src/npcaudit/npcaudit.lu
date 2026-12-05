@@ -1,4 +1,4 @@
-//! npcaudit — the NPCs' census (cb16, `cub --npc-audit`): every place an
+//! npcaudit — the NPCs' census (#88, `cub --npc-audit`): every place an
 //! NPC can stand (Ember's three, Quill's Larkmeadow perch and his perch at
 //! each den he perches at, the rest at their anchors) over seeds 0..49 at
 //! both fields, held to open ground the area's own flood reaches from its

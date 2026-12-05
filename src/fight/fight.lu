@@ -1,4 +1,4 @@
-//! fight — the scripted real-key fighter and the fairness census (cb04,
+//! fight — the scripted real-key fighter and the fairness census (#30,
 //! the contract's item 5). The fighter reads what the frame shows a
 //! player: the boss's posture (its phase and attack) and the bodies' gap,
 //! and presses what a hand would: a parry timed to meet a parryable
@@ -51,7 +51,7 @@ pub fn den_of(kind: int) -> int {
     }
 }
 
-/// The area a boss's arena lies in (cb14: the alpha's is Gravehollow,
+/// The area a boss's arena lies in (#80: the alpha's is Gravehollow,
 /// two areas on from the cold den; the fighter walks the way there).
 pub fn area_of(kind: int) -> int {
     match kind {
@@ -62,7 +62,7 @@ pub fn area_of(kind: int) -> int {
     }
 }
 
-/// Walk the way on from the area the cub stands in to `target` (cb14): to
+/// Walk the way on from the area the cub stands in to `target` (#80): to
 /// each area's far portal and through it, a shut gate on the way (the
 /// burnt oak, the stone mouth) opened by a lunge from three cells north of
 /// it. False when a walk fails or a gate stays shut; every key is recorded
@@ -156,7 +156,7 @@ pub fn journey_at(seed: int, cols: int, rows: int, kind: int) -> sim.Sim {
         k += 1
     }
     if s.shortcuts % 2 == 0 && kind > sim.BOAR { s.shortcuts += 1 }
-    // cb14: a journey past Larkmeadow pushed the burnt oak over on its
+    // #80: a journey past Larkmeadow pushed the burnt oak over on its
     // way through the Burn; the stone mouth is the alpha fight's to open.
     s.gates = if kind > sim.BOAR then sim.GATE_OAK else 0
     let text = journey.encode(s)
@@ -167,9 +167,9 @@ pub fn journey_at(seed: int, cols: int, rows: int, kind: int) -> sim.Sim {
 }
 
 /// The journey a boss's fight starts from: `journey_at`'s, and for the
-/// lynx a full stack of yarrow (R-cb18-5 A: the bible's answer to its
+/// lynx a full stack of yarrow (adopted: the bible's answer to its
 /// bleeding, §9; the cub comes to the Teeth through the meadow, where it
-/// grows, cb15). The dens' journeys (`proof`) keep `journey_at`'s pouch.
+/// grows, #73). The dens' journeys (`proof`) keep `journey_at`'s pouch.
 pub fn fight_journey(seed: int, cols: int, rows: int, kind: int) -> sim.Sim {
     var s = journey_at(seed, cols, rows, kind)
     if kind != sim.LYNX { return s }
@@ -269,7 +269,7 @@ fn side_of(s: sim.Sim, i: int, mut st: Fighter) -> int {
 pub fn fight_keys(s: sim.Sim, i: int, mut st: Fighter) -> List[int] {
     var keys = List[int]()
     if s.action == sim.FALL || s.den { return keys }
-    // R-cb18-5 A: bleeding with yarrow in the pouch, the paused pouch, the
+    // Adopted: bleeding with yarrow in the pouch, the paused pouch, the
     // yarrow, its Consume (the walker's own keys for a new foe's bleeding).
     if s.pouch.open {
         if s.pouch.bleeding > 0 && sim.item_count(s, pouch.YARROW) > 0 {
@@ -454,7 +454,7 @@ pub fn fight_world(seed: int, cols: int, rows: int, kind: int, mut r: replay.Rep
     fight_world_narrated(seed, cols, rows, kind, mut r, false)
 }
 
-/// `fight_world`, narrated when `narrate` (cb07: `--fight-trace` runs this
+/// `fight_world`, narrated when `narrate` (#56: `--fight-trace` runs this
 /// very loop, so what it shows is what the census fought): a line whenever
 /// the boss's phase or either health changes, the attempts and the end.
 pub fn fight_world_narrated(
@@ -483,7 +483,7 @@ pub fn fight_world_narrated(
     while attempt < MAX_ATTEMPTS {
         attempt += 1
         if s.den { walker.press(mut s, mut r, walker.key(controls.KEY_RELEASE)) }
-        // The alpha's den is two areas back (cb14): the Hush's cold den,
+        // The alpha's den is two areas back (#80): the Hush's cold den,
         // the Howe, the stone mouth. Walked every attempt, as a player
         // walks it after every death.
         if s.area != area_of(kind) && !walk_on(mut s, mut r, area_of(kind)) {
@@ -521,7 +521,7 @@ pub fn fight_world_narrated(
                 }
             }
             let obstructed = s.blocked >= blocked_at_plan + 3 && sim.body_gap(s, i) > 1
-            // cb07: a stagger too, not only a retreat: with the strikes
+            // #56: a stagger too, not only a retreat: with the strikes
             // easing back, a cub stuck against the ground between it and a
             // staggered boss walked straight at it for the whole budget
             // (elk seed 35); the walker's plan goes round what blocks it.
@@ -623,7 +623,7 @@ fn approach_point(s: sim.Sim, i: int) -> (int, int) {
 }
 
 /// A strike landed this step, by the boss's attack; a step the health fell
-/// for any cause; and a boss standing outside its arena (never, by cb04's
+/// for any cause; and a boss standing outside its arena (never, by #30's
 /// contract: the census counts it). `bleeding` is the bleed left before
 /// these `ticks`: a bleed tick takes one health, so a fall no larger than
 /// the ticks that could have bled is bleeding alone, and a strike (thirteen
@@ -645,7 +645,7 @@ fn count_hit(s: sim.Sim, before: int, bleeding: int, ticks: int, mut out: Outcom
     if s.health >= before { return }
     out.damage += 1
     let g = copy s.foes[i]
-    // R-cb18-4 B: a bleed tick is a damage event, never a strike of the
+    // Adopted: a bleed tick is a damage event, never a strike of the
     // attack the boss happens to be in.
     let bled = if bleeding < ticks then bleeding else ticks
     if before - s.health <= bled { return }
@@ -805,7 +805,7 @@ pub fn new_foe_world(seed: int, cols: int, kind: int, mut r: replay.Replay) -> F
     o
 }
 
-/// cb18's six foes, fifty seeds and both sizes; separate from the boss
+/// #86's six foes, fifty seeds and both sizes; separate from the boss
 /// census so pre/post bleeding rows remain directly comparable.
 pub fn new_foe_census() -> int {
     print(

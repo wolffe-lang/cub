@@ -1,4 +1,4 @@
-"""cb11 real-reader proof paced by observed ticks; optional wall-clock measurement."""
+"""#71 real-reader proof paced by observed ticks; optional wall-clock measurement."""
 from pathlib import Path
 import runpy
 import subprocess

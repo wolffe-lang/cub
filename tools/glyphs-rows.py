@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""cb02c, kept by cb04: bring docs/GLYPHS.md's table to the code points `cub --measure`
+"""#23, kept by #30: bring docs/GLYPHS.md's table to the code points `cub --measure`
 prints on its `glyphs` line (sprites.rich_code_points()). New braille rows
 take the existing silhouette rows' wording; a row whose code point the tier
 no longer draws is removed. Usage: glyphs-rows.py GLYPHS.md MEASURE.txt"""
@@ -31,7 +31,7 @@ for cp in want:
         if 0x2800 <= cp <= 0x28FF:
             rows[cp] = f'| U+{cp:04X} | {ch} | {name} | Braille Patterns | {utf8} | a silhouette cell (braille of its lit pixels) |'
         else:
-            # cb05's ground: the town's walls and embers.
+            # #54's ground: the town's walls and embers.
             known = {0x25CF: ('Geometric Shapes', "the shadow alpha's eye"),
                      0x2592: ('Block Elements', "a ruined wall's face (Cinderwick)"),
                      0x2593: ('Block Elements', "a ruined wall's face (Cinderwick)"),

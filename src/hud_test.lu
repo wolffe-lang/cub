@@ -1,6 +1,6 @@
 //! member: false
 //!
-//! The HUD (cb07): health, stamina, scent and nothing else. The bars sit
+//! The HUD (#56): health, stamina, scent and nothing else. The bars sit
 //! flush on the map with their one-word labels, no fill and no rail; the
 //! scent is one big number in the bottom right corner. The frame census
 //! holds every painted cell to the HUD's plan.
@@ -40,7 +40,7 @@ fn test_cb07_the_fills_and_rails_are_gone() {
         art.render(s, t, mut full)
         var bare = grid.new(24, 80)
         art.render_bare(s, t, mut bare)
-        // Rows 0, 2 and 4 (cb04b's rails) and row 6 are the map's own.
+        // Rows 0, 2 and 4 (#55's rails) and row 6 are the map's own.
         for row in [0, 2, 4, 6] {
             var col = 0
             while col < 80 {
@@ -291,7 +291,7 @@ fn test_cb07_the_water_line_sits_under_the_bars_flush_on_the_map() {
 }
 
 fn test_cb07_the_three_rulings_switch_on_one_line_each() {
-    // R-cb07-3 A: the water line is on the play HUD; B keeps it in the
+    // Adopted: the water line is on the play HUD; B keeps it in the
     // debug line alone.
     assert(art.HUD_WATER_LINE && art.SCENT_LABEL_ALWAYS && digits.PLAIN_DIGITS_TALL, "A, A, A")
     let s = combatproof.hud_fixture(80, 24, 1, 1234, false, false)
@@ -310,7 +310,7 @@ fn test_cb07_the_three_rulings_switch_on_one_line_each() {
     }
     assert(water == 0 && label == 0, "B: no water line, no label at four digits")
     assert(art.hud_text(s).contains("water 2/2"), "the debug line carries the charges either way")
-    // R-cb07-4 B: the three-row stroke font on the plain tier.
+    // Adopted: the three-row stroke font on the plain tier.
     let short = digits.plain_cells_of(8, false)
     var rows = 0
     for d in short { if d.row + 1 > rows { rows = d.row + 1 } }

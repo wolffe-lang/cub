@@ -1,4 +1,4 @@
-//! lands — the ground of cb14's areas (the-proposals.md section 3): the
+//! lands — the ground of #80's areas (the-proposals.md section 3): the
 //! Stand, the Burn, the Mere, the Underteeth, the Howe and Gravehollow.
 //! `forest` owns the graph, the routes, the branches, the dens and the
 //! arenas and asks here, after its own carving, what kind a cell of one of

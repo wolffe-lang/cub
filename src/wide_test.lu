@@ -1,6 +1,6 @@
 //! member: false
 //!
-//! cb05, the wide forest: the dens' spacing, the branches' shapes without
+//! #54, the wide forest: the dens' spacing, the branches' shapes without
 //! a sawtooth, the Ashen's bound and its fight, the embers, the retired
 //! dens' migration, the lore, the town's yards. Each test samples a few
 //! seeds at field 80 (the checked machine's budget); the fifty-seed,
@@ -66,7 +66,7 @@ fn den_cell(seed: int, den: int) -> (int, int) {
 }
 
 fn test_cb05_two_dens_an_area_at_least_a_den_spacing_apart() {
-    // R-cb05-3 A: at most two dens an area, one at least; the thicket's
+    // Adopted: at most two dens an area, one at least; the thicket's
     // and the meadow's pairs sit ninety rows and more apart on their
     // spines in every seed (the route between them winds further: the
     // walk over the real tiles is `cub --den-spacing`, fifty seeds, both
@@ -74,7 +74,7 @@ fn test_cb05_two_dens_an_area_at_least_a_den_spacing_apart() {
     var area = 0
     while area < forest.AREAS {
         assert(forest.den_count(area) <= forest.DENS_PER_AREA, "at most two dens in area {area}")
-        // cb14: the Howe and Gravehollow have none (R-cb14-1 A).
+        // #80: the Howe and Gravehollow have none.
         if area != forest.HOWE && area != forest.GRAVEHOLLOW {
             assert(forest.den_count(area) >= 1, "a den in area {area}")
         }
@@ -387,7 +387,7 @@ fn test_cb05_the_ashen_winds_up_slowly_is_parried_long_and_bitten_from_behind() 
     sim.step(mut u, bite)
     m = 0
     while m < 6 { sim.step(mut u, List[int]()); m += 1 }
-    // cb07 (R-cb07-1): the Ashen's health is `foe_health`, 20 now; the
+    // #56: the Ashen's health is `foe_health`, 20 now; the
     // doubling is the claim, not the number.
     assert(
         u.foes[0].health == sim.foe_health(sim.ASHEN) - 2 * sim.bite_damage(1),
@@ -521,7 +521,7 @@ fn test_cb05_the_landmarks_stand_on_open_ground_within_sight_of_their_dens() {
             var k = 0
             while k < forest.landmark_count(area) {
                 let (kind, lx, ly) = forest.landmark(seed, 80, area, k)
-                // cb14: a standing stone is its own solid terrain.
+                // #80: a standing stone is its own solid terrain.
                 if kind != forest.LM_MENHIR {
                     assert(
                         !forest.blocked(seed, 80, area, lx, forest.origin(seed, area) + ly),
@@ -555,7 +555,7 @@ fn test_cb05_the_landmarks_stand_on_open_ground_within_sight_of_their_dens() {
 }
 
 fn test_cb05_two_ashen_pursue_and_a_third_keeps_its_post() {
-    // R-cb05-5: three Ashen within hearing of a trotting cub; two take its
+    // Adopted: three Ashen within hearing of a trotting cub; two take its
     // trail, the third stands turned toward it; when one of the two is
     // beaten the third comes.
     var s = town_cub(2)

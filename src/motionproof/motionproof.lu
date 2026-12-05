@@ -1,4 +1,4 @@
-//! Movement census: the same instrument before and after cb04b's tuning.
+//! Movement census: the same instrument before and after #55's tuning.
 //! Each terrain row samples actual generated cells. A steady-state sixty-tick
 //! probe resets position, not its integrator, to separate gait from walls,
 //! turning and acceleration. The 14-tick trials below are continuous travel.
@@ -68,7 +68,7 @@ pub fn sample(seed: int, field: int, area: int, x: int, y: int, h: int, gait: in
         sim.trot_at(1)
     }
     s.speed = if sim.in_shallows(s, s.x, s.y) && gait != 1 then cap / 2 else cap
-    // A sprint may exceed half a cell (129 units since cb10). Bias the
+    // A sprint may exceed half a cell (129 units since #68). Bias the
     // reanchor against travel so one whole stride stays in this genuine
     // sample cell, even where the next cell is water. Keep fractional
     // integration intact and never omit narrow terrain classes.
@@ -120,7 +120,7 @@ pub fn terrain_window(seed: int, field: int, area: int, first: int, last: int) -
                 let (previous, _, _) = prior
                 if previous == kind { seen = true }
             }
-            // A gate's cell is the simulation's to hold (cb14), not ground
+            // A gate's cell is the simulation's to hold (#80), not ground
             // a steady probe stands on.
             if !seen && kind != terrain.GATE && !forest.blocked(seed, field, area, x, y) {
                 (mut samples).push((kind, x, y))

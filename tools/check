@@ -7,6 +7,8 @@ cd "$ROOT"
 require_memory
 mkdir -p target/test-home
 export HOME="$ROOT/target/test-home"
+python3 -I tools/check-public-text --self-test
+python3 -I tools/check-public-text
 python3 -I -m unittest discover -s tests -p '*_test.py'
 python3 -I tools/prepare-pty
 .lair/tools/check

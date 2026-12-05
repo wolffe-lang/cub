@@ -21,7 +21,7 @@ fn live(s: sim.Sim) -> int {
 fn test_cb04f_slain_survive_path_and_log() {
     var s = sim.new(1, 80, 24)
     // The first Shingle foe bitten dead by the test walker's ordinary keys
-    // (cb05 moved the Shingle's curve under cb04f's hand-recorded keys; the
+    // (#54 moved the Shingle's curve under #46's hand-recorded keys; the
     // walker presses the same keys, no health or foe mutation).
     var r = replay.new(1, 1, 80, 24)
     var t = 0

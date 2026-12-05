@@ -1,16 +1,16 @@
-//! lore — what the forest says when the cub finds a thing (cb05). Every
+//! lore — what the forest says when the cub finds a thing (#54). Every
 //! line is original and in the bible's register: plain, old-forest, what a
 //! cub smells and sees. A cache that holds a lore line shows it on the
 //! bottom row for `LINE_TICKS` when it is dug; a landmark's line shows
 //! while the cub stands near it. The ids are stable: a replay that dug a
-//! cache shows the same words. Ids are append-only: cb15 registers the
-//! existing coals/frame/stump words at10/11/12; cb14's run 13..31 and
-//! cb16's Hermit's story is 32 (the found-lore list widened to 48 slots).
+//! cache shows the same words. Ids are append-only: #73 registers the
+//! existing coals/frame/stump words at 10/11/12; #80's run 13..31 and
+//! #88's Hermit's story is 32 (the found-lore list widened to 48 slots).
 
 /// How long a found line stays on the bottom row.
 pub const LINE_TICKS: int = 240
 
-/// The hollow in Bramblehold (cb02's line, kept).
+/// The hollow in Bramblehold (#14's line, kept).
 pub const OLD_BONES: int = 0
 
 /// Cinderwick: the doorway.
@@ -49,8 +49,8 @@ pub const ASH_SHELTER: int = 11
 /// The existing black stump field at the fire's edge.
 pub const COAL_ROOTS: int = 12
 
-/// The Stand's line (cb14; the-proposals.md section 3), at the lookout;
-/// cb14's ids append at 13 after cb15's three.
+/// The Stand's line (#80; the-proposals.md section 3), at the lookout;
+/// #80's ids append at 13 after #73's three.
 pub const STAND_LINE: int = 13
 
 /// The Burn's line, at the kiln.
@@ -69,12 +69,12 @@ pub const HOWE_LINE: int = 17
 /// stone (`MENHIR_FIRST + k`).
 pub const MENHIR_FIRST: int = 18
 
-/// The alcoves' lines (cb14, item 10), one an area from the Teeth on:
+/// The alcoves' lines (#80, item 10), one an area from the Teeth on:
 /// `ALCOVE_FIRST + (area - 3)` for the Teeth, the Shallows and the Hush,
 /// then the Stand's through Gravehollow's.
 pub const ALCOVE_FIRST: int = 23
 
-/// The Hermit's story (cb16), told for a marrow at the cutters' ruin.
+/// The Hermit's story (#88), told for a marrow at the cutters' ruin.
 pub const HERMIT_STORY: int = 32
 
 /// The number of lines; future ids append at 33.
@@ -110,7 +110,7 @@ pub fn line(id: int) -> str {
     }
 }
 
-/// cb14's lines: the five areas', the standing stones', the alcoves'.
+/// #80's lines: the five areas', the standing stones', the alcoves'.
 fn later_line(id: int) -> str {
     match id {
         13 =>
@@ -152,9 +152,9 @@ fn later_line(id: int) -> str {
 }
 
 /// What a cache holds when dug: a lore line (`LORE`), a marrow bone or a
-/// sprig of yarrow; cb14's alcoves also a bundle of pine, a shard of ice
-/// or the mother's tuft (the-proposals.md section 4's kinds; since cb15's
-/// merge cb15's pine, ice and tuft, `sim.reward_item`, R-cb14-6 A).
+/// sprig of yarrow; #80's alcoves also a bundle of pine, a shard of ice
+/// or the mother's tuft (the-proposals.md section 4's kinds; since #73's
+/// merge #73's pine, ice and tuft, `sim.reward_item`).
 pub const LORE: int = 0
 
 /// The reward: marrow (the bible's section 7).
@@ -163,13 +163,13 @@ pub const MARROW: int = 1
 /// The reward: yarrow.
 pub const YARROW: int = 2
 
-/// The reward: a bundle of pine (the trail hidden; cb15).
+/// The reward: a bundle of pine (the trail hidden; #73).
 pub const PINE: int = 3
 
-/// The reward: a shard of ice (thrown; cb15).
+/// The reward: a shard of ice (thrown; #73).
 pub const SHARD: int = 4
 
-/// The reward: the mother's tuft (the next death keeps its scent; cb15).
+/// The reward: the mother's tuft (the next death keeps its scent; #73).
 pub const TUFT: int = 5
 
 /// The number of reward kinds.
@@ -187,7 +187,7 @@ pub fn kind_name(reward: int) -> str {
     }
 }
 
-/// What an alcove of cb14's holds (item 10): from the Teeth on, each
+/// What an alcove of #80's holds (item 10): from the Teeth on, each
 /// area's three (Gravehollow's two) by cache: a lore line in the middle
 /// one (`ALCOVE_FIRST + ...`), a consumable's slot in the others.
 pub fn alcove_slot(area: int, cache: int) -> (int, int) {

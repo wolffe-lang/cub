@@ -1,6 +1,6 @@
 # Design constants
 
-## The pouch (cb15, 2026-10-28)
+## The pouch (#73, 2026-10-28)
 
 The second playtest's consumable design supplies these numbers. `i` pauses
 combat and opens the pouch over the field; no new running-HUD strip is drawn.
@@ -26,9 +26,9 @@ saved. The pool is bounded to **128 pickups**; a full pool refuses Drop and
 a full-stack cache reward rather than destroying inventory. Lore appends
 stable ids once in discovery order, up to **32 lines**, and is read through
 the rest menu's Lore row. Lore ids are append-only: existing coals/frame/stump
-lines are10/11/12 without wording changes; cb14's lines are 13..31 (the five
+lines are10/11/12 without wording changes; #80's lines are 13..31 (the five
 areas', the Howe's five standing stones', the nine alcoves'), which fills the
-32 slots: the next line (cb16's) needs a wider save, a format bump.
+32 slots: the next line (#88's) needs a wider save, a format bump.
 Menus freeze effect/attack/lifetime clocks and
 clear held movement on exit; marrow never catches up for paused ticks.
 The opening and closing ticks are both paused, including queued bite links,
@@ -52,20 +52,20 @@ forest generation or enemy damage envelope changes here.
 
 
 Tuning values in `src/sim/sim.lu`, `src/terrain/terrain.lu` and `src/forest/forest.lu` are mirrored
-here with the date they were set and their source; named constants hold the gameplay bars. The design bible (`sprints/lair/cub/design.md` in the planning
-repo) is the oracle; a number is **proposed** until the maintainer's play says otherwise (R-CB-7), and new proposals here are submitted for review; the private bible is not edited by this lane.
+here with the date they were set and their source; named constants hold the gameplay bars. The design bible, which is not
+published, is the oracle; a number is **proposed** until play says otherwise, and new proposals here are submitted for review; the bible is not edited from here.
 
 The connected Shingle, Bramblehold and Larkmeadow share one fight, rest, death and persistent-journey loop.
 
-## Death card and scent count (cb12, 2026-10-27)
+## Death card and scent count (#74, 2026-10-27)
 
 Death still writes the scent mark and archive at the fatal tick. Only the wake moves:
 `DEATH_FADE=30` ticks dissolve to black, then the original seven-row red `FALLEN`
-letterform, doubled to70×14 cells so closing eyes visibly crop it, holds
-for `DEATH_HOLD=20` ticks. Any ordinary key from age50 skips, consumed without a
+letterform, doubled to 70×14 cells so closing eyes visibly crop it, holds
+for `DEATH_HOLD=20` ticks. Any ordinary key from age 50 skips, consumed without a
 move; `q` skips too, while Ctrl-C remains an interrupt. The opening's rounded eyelids
 and `opening_aperture(840..510)` run backwards, one original frame per tick. The
-fully closed frame is age380; without a skip the den wake is age381 (`DEATH_TICKS`).
+fully closed frame is age 380; without a skip the den wake is age 381 (`DEATH_TICKS`).
 Older death-card descriptions below are superseded by this sequence.
 
 The HUD counter is presentation, not currency. `counter.Count` visits a contiguous
@@ -75,17 +75,17 @@ uses the same schedule downwards; a mid-count change retargets from the last ren
 integer. The big number remains visible at rest; the allocation ledger keeps its
 exact currency and pending cost. The sim, saves, score and replay see the exact new
 scent immediately. Display state is not saved; loading starts settled at the saved
-value. Neither rendering frequency nor wall time advances it (R-cb12-1 A).
+value. Neither rendering frequency nor wall time advances it.
 
 Live intermediate integers repaint only the old/new counter rectangle using the
 engine's public CUP/SGR/UTF-8 builders and a cached counter-free underlay; the tick's
 last integer goes through the ordinary full-frame renderer. The underlay is drawn
 once per batch, not once per integer. Neither extra simulation/score/save/replay
-ticks nor intentional sleeps are used. This implements the partial-repaint choice
-of R-cb12-2, not a stretched count or dropped frames. The original full-frame path
-measured63.673/66.215ms per wide1000-gain batch and is retained as the before table in `notes/cb12-evidence/counter-cost-before-partial.json`.
-`cb12-counter-frames` measures whole-batch wall time, requires1000 flushed numbers
-in20 ticks with0 late/catch-up frames at80×24 and200×60, and compares the final
+ticks nor intentional sleeps are used. This implements the adopted partial-repaint
+choice, not a stretched count or dropped frames. The original full-frame path
+measured63.673/66.215ms per wide1000-gain batch and is retained as the before table in the history at commit fc952a1.
+The counter-frames pty row measures whole-batch wall time, requires1000 flushed numbers
+in 20 ticks with0 late/catch-up frames at 80×24 and 200×60, and compares the final
 terminal model with ordinary full-frame output. Its results are in
 `target/pty/cb12-counter-cost.json`.
 
@@ -100,8 +100,8 @@ Measured on the macOS arm64 development machine's release binary,2026-10-28, a10
 
 The after measurement includes the underlay, all integer repaints, trace writes
 and the final ordinary frame; it is stricter than the before sum. Every after
-batch fits the33.333ms tick, and every1000-value run flushes all1000 integers.
-Both raw tables are retained under `notes/cb12-evidence/`.
+batch fits the 33.333ms tick, and every1000-value run flushes all1000 integers.
+Both raw tables are retained in the history at commit fc952a1.
 
 Headless script fixtures and walkers press the ordinary skip after the minimum
 hold; `--full-death` or a `# full-death` script comment keeps the full card. Actual
@@ -112,26 +112,26 @@ every integer's frame in a headless fixture for the two-tier goldens.
 
 | constant | value | meaning | set |
 |---|---|---|---|
-| `STAT_START` | 1 | heart, wind, fang, paw and nose at the start; each 1-10, grown at dens with scent (cb01) | 2026-10-25 proposed |
+| `STAT_START` | 1 | heart, wind, fang, paw and nose at the start; each 1-10, grown at dens with scent (#7) | 2026-10-25 proposed |
 | `health_max(heart)` | `40 + 12 × heart` | health at a heart level: 52 at the start | 2026-10-25 proposed (the bible) |
 | `stamina_max(wind)` | `60 + 10 × wind` | stamina at a wind level: 70 at the start; moves spend it | 2026-10-25 proposed (the bible) |
-| `trot_at(paw)` | `round((TROT_V + 2 × paw) × WALK_PERCENT / 100)` | the trot at a paw level: 75 at the start (8.79 cells a second), 111 at paw 10 | 2026-10-25 proposed (the bible); the dial 198 since cb03 |
+| `trot_at(paw)` | `round((TROT_V + 2 × paw) × WALK_PERCENT / 100)` | the trot at a paw level: 75 at the start (8.79 cells a second), 111 at paw 10 | 2026-10-25 proposed (the bible); the dial 198 since #24 |
 
 ## The cub's motion (`src/sim/sim.lu`)
 
 | constant | value | meaning | set |
 |---|---|---|---|
 | `TROT_V` | 36 | the unscaled stat base, fixed-point units a tick (256 a cell); `trot_at` applies the pace dial | 2026-10-25 proposed |
-| `WALK_PERCENT` | 198 | the pace dial (R-cb02c-1 A): the trot, the sneak, the turn rate, acceleration, braking, the foes' speeds, the stride and the sway are its products of cb01b's values (`PACE_BASE_PERCENT` 110) and cb02c's (`GAIT_BASE_PERCENT` 165), rounded to the nearest unit; the one constant to move. 165 was cb02c's; the maintainer's standing word on that build, 2026-10-26: "Bump the cub speed by 20 %" | 2026-10-26 cb03, proposed |
+| `WALK_PERCENT` | 198 | the pace dial: the trot, the sneak, the turn rate, acceleration, braking, the foes' speeds, the stride and the sway are its products of #10's values (`PACE_BASE_PERCENT` 110) and #23's (`GAIT_BASE_PERCENT` 165), rounded to the nearest unit; the one constant to move. 165 was #23's; the playtest's standing word on that build, 2026-10-26: "Bump the cub speed by 20 %" | 2026-10-26 #24, proposed |
 | `SNEAK_V` | 37 | a sneak (Shift+arrow): half the current paw-dependent trot (the ratio the dial keeps); no trail is laid and foes perceive by sight only | 2026-10-25 proposed (the bible, section 4) |
-| `ACCEL` | 7 | acceleration, FP units a tick each tick: 4 × 198/110; the starting trot from a stop still in 11 ticks | 2026-10-26 cb03 (derived), proposed |
-| `BRAKE` | 14 | braking: 8 × 198/110; a stop from the starting trot in 6 ticks (5 measured after the hold lapses); a cub stops faster than it starts | 2026-10-26 cb03 (derived), proposed |
-| `TURN` | 256 | heading units a full turn: 0 north, 64 east, 128 south, 192 west; the diagonals between when two arrows are held | 2026-10-25 cb00 |
-| `TURN_RATE` | 29 | the maximum turn rate, heading units a tick: 16 × 198/110, so the turning circle (speed over turn rate) is cb01b's, 0.55 cells measured; a quarter turn in 3 ticks, about in 6 (200 ms); the cub turns, never pivots | 2026-10-26 cb03 (derived), proposed |
-| `STRIDE`, `GAIT_CYCLE` | 998, 1996 | a stride, FP units of travel (both paws once), and a wag (two strides): the tail and paws are tied to the ground covered, never the tick (R-cb02c-2 A); 832 at the dial's 165, scaled with it (R-cb03-5 A) so the wag keeps its 0.9 s at the trot | 2026-10-26 cb03 (derived), proposed |
-| `SWAY_V` | 34 | the gait's floor, units a tick: a standing (or winding-up) cub's tail still sways, one wag in 59 ticks; 28 at the dial's 165, scaled with the stride (R-cb03-5 A) | 2026-10-26 cb03 (derived), proposed |
-| the held key | the engine's `input.Hold` | a press holds `HOLD_TAP_TICKS` 12; an autorepeat run holds one interval plus `HOLD_MARGIN` past its last press (pack's pk01 model, in the engine) | 2026-10-25 the engine's |
-| the camera | the cub's cell at the centre | R-CB-3: the world scrolls under the cub in every direction; a resize keeps it at the centre | 2026-10-25 ruling #130 |
+| `ACCEL` | 7 | acceleration, FP units a tick each tick: 4 × 198/110; the starting trot from a stop still in 11 ticks | 2026-10-26 #24 (derived), proposed |
+| `BRAKE` | 14 | braking: 8 × 198/110; a stop from the starting trot in 6 ticks (5 measured after the hold lapses); a cub stops faster than it starts | 2026-10-26 #24 (derived), proposed |
+| `TURN` | 256 | heading units a full turn: 0 north, 64 east, 128 south, 192 west; the diagonals between when two arrows are held | 2026-10-25 #2 |
+| `TURN_RATE` | 29 | the maximum turn rate, heading units a tick: 16 × 198/110, so the turning circle (speed over turn rate) is #10's, 0.55 cells measured; a quarter turn in 3 ticks, about in 6 (200 ms); the cub turns, never pivots | 2026-10-26 #24 (derived), proposed |
+| `STRIDE`, `GAIT_CYCLE` | 998, 1996 | a stride, FP units of travel (both paws once), and a wag (two strides): the tail and paws are tied to the ground covered, never the tick; 832 at the dial's 165, scaled with it so the wag keeps its 0.9 s at the trot | 2026-10-26 #24 (derived), proposed |
+| `SWAY_V` | 34 | the gait's floor, units a tick: a standing (or winding-up) cub's tail still sways, one wag in 59 ticks; 28 at the dial's 165, scaled with the stride | 2026-10-26 #24 (derived), proposed |
+| the held key | the engine's `input.Hold` | a press holds `HOLD_TAP_TICKS` 12; an autorepeat run holds one interval plus `HOLD_MARGIN` past its last press (pack#8's model, in the engine) | 2026-10-25 the engine's |
+| the camera | the cub's cell at the centre | the world scrolls under the cub in every direction; a resize keeps it at the centre | 2026-10-25 |
 
 Opposite arrows held together cancel (the cub brakes); a blocked cell stops the cub on that axis and the
 other axis still slides, so a wall is followed, not stuck to.
@@ -152,9 +152,9 @@ other axis still slides, so a wall is followed, not stuck to.
 
 | constant | value | meaning | set |
 |---|---|---|---|
-| `TICK_HZ` | 30 | the simulation's tick | pack's pk00 |
-| `MIN_COLS` x `MIN_ROWS` | 80 x 24 | the smallest terminal; the field scales up (R-CB-5 recommends pack's) | pack's pk00 |
-| `ESC_TIMEOUT_MS` | 50 | a lone ESC is Esc after this long | pack's pk00 |
+| `TICK_HZ` | 30 | the simulation's tick | pack#4 |
+| `MIN_COLS` x `MIN_ROWS` | 80 x 24 | the smallest terminal; the field scales up (pack's, as recommended) | pack#4 |
+| `ESC_TIMEOUT_MS` | 50 | a lone ESC is Esc after this long | pack#4 |
 
 ## Combat and recovery (2026-10-25, proposed)
 
@@ -165,14 +165,14 @@ stagger 30 ticks; dodge cost 18, distance 3 cells, 6 + paw/2 iframes and
 age 9 does not. A bite hits each foe once per action; a recovery input queues
 one next bite. Bite damage is 6 + 2 × fang, lunge three times that.
 
-R-cb01-1 recommendation A: camera remains centred on the cub; lock turns the
+Adopted: camera remains centred on the cub; lock turns the
 cub toward the foe. First Tab selects nearest visible foe, then stable spawn
 order; Esc releases, death releases, sixty unseen ticks release. Range is
-8 + nose cells. R-cb01-2 recommendation A: the next bite on the parried foe
+8 + nose cells. Adopted: the next bite on the parried foe
 before its 30-tick stagger expires deals double damage, once; parry itself
 never damages ground foes; the meadow hawk has its distinct parry-kill answer. These are recommendations, not decisions by this implementation.
 
-R-cb01-3 recommendation: the bible gives 30 ticks to drink and 40 health over
+Recommendation: the bible gives 30 ticks to drink and 40 health over
 15 ticks. Prepare for the first 15, heal by exact integer instalments during
 the last 15; any damage interrupts and the mouthful is already spent.
 
@@ -181,16 +181,16 @@ Additional proposed values, all 2026-10-25:
 | mechanic | values |
 |---|---|
 | stamina | `REGEN` 2 standing, 1 walking, none during moves; exhausted at zero; `EXHAUST_RECOVER` 24; no sprint binding exists yet |
-| posture | stamina: fresh above 2/3, tired above 1/3, spent below (the fur, and the breath since cb03); health: full at 3/4 and above, hurt at 1/2, badly hurt at 1/4, dying below (the ears, tail and trot since cb03); limp halves trot below 1/3 health |
+| posture | stamina: fresh above 2/3, tired above 1/3, spent below (the fur, and the breath since #24); health: full at 3/4 and above, hurt at 1/2, badly hurt at 1/4, dying below (the ears, tail and trot since #24); limp halves trot below 1/3 health |
 | weasel | health 8, damage 10, scent 8 (bible); crouch 12, active 2, retreat/recovery 24 ticks |
 | fox | health 24, damage 16, scent 20 (bible); feint 10, gap 6, real crouch 12, active 3, retreat 24 ticks; steals one water on a hit |
-| foe motion | 79 pursuit / 86 retreat FP units per tick (44 / 48 × 198/110), acceleration 6 (the cub's), turn rate `FOE_TURN_RATE` 16 (cb01b's, not scaled), a turn it cannot make in one tick checks it toward `FOE_TURN_V` 33, stamina cap 60, attack costs 12, hunt restores 1/tick |
+| foe motion | 79 pursuit / 86 retreat FP units per tick (44 / 48 × 198/110), acceleration 6 (the cub's), turn rate `FOE_TURN_RATE` 16 (#10's, not scaled), a turn it cannot make in one tick checks it toward `FOE_TURN_V` 33, stamina cap 60, attack costs 12, hunt restores 1/tick |
 | perception | 90-degree forward cone, sight 8 cells; scent search 6 cells, newest unexpired visible sample; half-cell ray sampling |
 | trail | 300-tick lifetime (bible); one sample per changed cell, none sneaking; old trail remains until expiry |
 | water and death | 3 mouthfuls; 40 healed; 30-tick death fade (bible); mark recovery within 1 cell |
 | growth | each stat starts 1, cap 10; next level costs 40 × next level (80 for level 2), only at den |
-| den | within three cells of a seeded den; a rest resets health, stamina, water, every area's ordinary foes, trail and holds; area changes never revive slain foes, while wounded survivors heal and return home on re-entry (R-cb04f-1 A); death at the last-den respawn resets foes as a rest does (R-cb04f-2 A); beaten bosses, gate, caches, shortcuts and mark persist |
-| collision | ground bodies are their drawings' footprints and never share a cell (cb02c, below); reach counts clear cells between bodies; attack envelope and visual arc are separate |
+| den | within three cells of a seeded den; a rest resets health, stamina, water, every area's ordinary foes, trail and holds; area changes never revive slain foes, while wounded survivors heal and return home on re-entry; death at the last-den respawn resets foes as a rest does; beaten bosses, gate, caches, shortcuts and mark persist |
+| collision | ground bodies are their drawings' footprints and never share a cell (#23, below); reach counts clear cells between bodies; attack envelope and visual arc are separate |
 | Shingle layout | den at seeded start; the connected-world table below supersedes the close-spawn preview and straight strip; the thorn branch now ends at start+157 |
 
 The fox on the Shingle is a combat preview, not the later named fox's story
@@ -206,7 +206,7 @@ presentation texture, not gameplay randomness.
 
 ## Speed revision, 2026-10-25
 
-The maintainer's word: "Bump cub speed by 10 %." `WALK_PERCENT = 110`
+The playtest's word: "Bump cub speed by 10 %." `WALK_PERCENT = 110`
 scales `TROT_V + 2 × paw`, rounding to the nearest integer FP unit;
 `TROT_V = 36` stays the unscaled stat base. At paw 1, walk 38 → 42
 (the exact product is 41.8), sneak 19 → 21 (20.9). This quantisation is
@@ -217,18 +217,18 @@ and sneak is below stalk. Paw growth may eventually outrun it as before.
 Dodge remains three cells; no run binding or run speed exists yet.
 Acceleration 4 and brake 8 remain: walk reaches the cap in 11 ticks and
 stops in 6, rather than the old 10 and 5.
-cb02c's pace dial (the gait section below) supersedes these numbers:
+#23's pace dial (the gait section below) supersedes these numbers:
 walk 63, sneak 31, acceleration 6, braking 12, foes 66 and 72.
 
 ## Directional attacks, 2026-10-25
 
-The maintainer's word: "Leaps should be directional — pack pulled this off mostly."
+The playtest's word: "Leaps should be directional — pack pulled this off mostly."
 `AIM_WINDOW_TICKS = 15` (500 ms, inclusive), the same name/value as pack's
-pk06b measurement (pack#33, `43e2b683`, `notes/pk06b-aim-window.txt`):
+measurement (pack#33, `43e2b683`):
 48/48 diagonal orders hit on both tiers at 200/300/400 ms delays, versus
 0/48 before, in a real pty. Arrows held or pressed in the window before the attack
 are sampled in byte order; latest opposite wins on each axis, including
-Shift+arrows. No arrow means facing. R-cb01b-1 A recommended and implemented:
+Shift+arrows. No arrow means facing. Recommended and implemented:
 lock overrides arrows. Each accepted attack commits its aim; arrows after
 the key do not bend it. A queued recovery bite captures its own aim.
 Movement still uses the engine's shorter Hold lifetime and turn rate.
@@ -236,7 +236,7 @@ Bite/lunge reach, cone, timings and damage stay the bible's.
 
 ## Leaping presentation, 2026-10-25
 
-The maintainer's word: "Attacks should be leaping jumps, not a '>' that
+The playtest's word: "Attacks should be leaping jumps, not a '>' that
 appears and disappears." `BITE_ARC = 1 cell`, `LUNGE_ARC = 3 cells`:
 an integer out-and-back triangle over the unchanged active ticks, returning
 at recovery. It is pack's triangular routine shape, owned here because the
@@ -248,7 +248,7 @@ remains. These are presentation proposals, not changes to what hits.
 
 ## Three-Space combo, 2026-10-25
 
-The maintainer's word: "The first jump leans slightly left ... the second
+The playtest's word: "The first jump leans slightly left ... the second
 attack leans right ... the third attack flies forward with the head shaking
 left-right on landing." Accepted recovery chains cycle 1 → 2 → 3 → 1.
 `COMBO_LEAN = FP/2`, perpendicular to aim; `COMBO_FINISH_ARC = 2 cells`
@@ -259,8 +259,8 @@ rest or another action resets the combo. Refused attacks cannot advance it.
 
 ## Heavy attack, 2026-10-25 (proposed)
 
-The maintainer's word: "Shift+Space should unleash a heavy attack: step
-back two steps, then leap forward with a particle effect." R-cb01b-3 A:
+The playtest's word: "Shift+Space should unleash a heavy attack: step
+back two steps, then leap forward with a particle effect." Adopted:
 `s` is the recommended fallback, implemented because the physical terminal
 reports Shift+Space as plain Space. No decoder is copied into cub.
 
@@ -290,7 +290,7 @@ again. `C_WEASEL` and `C_FOX` are palette roles, documented in PALETTE.md.
 
 ## Scent HUD, 2026-10-25
 
-The maintainer's word: "There's no scent counter, or larger HUD." Scent is
+The playtest's word: "There's no scent counter, or larger HUD." Scent is
 now always visible as a number beside compact health/stamina bars. Each
 bar is eight cells (proposed), filled by the positive fraction of its stat.
 The death card names scent lost; recovery and kills update the same state
@@ -356,9 +356,9 @@ collected locally. Each hawk's shadow is non-solid: dodge can leave it.
 The stopped target does not follow the cub. A parry kills the stooping hawk
 for the bible's 12 scent; bite, lunge and heavy cannot hit it in the air.
 
-Recommendations implemented, not decisions: R-cb02-1 A persists the mark's
-area/position/scent; R-cb02-2 A requires parry or evasion for the hawk;
-R-cb02-3 A requires walking over the visible scent drop.
+Recommendations implemented, not decisions: the mark's area, position and
+scent persist; the hawk requires a parry or an evasion; the visible scent
+drop requires walking over it.
 
 ## Journey files and scenes, 2026-10-25
 
@@ -367,7 +367,7 @@ runs write no journey unless explicitly given `--save`. Schema 2 records
 seed, wolf difficulty, five growth levels, water capacity, carried scent,
 last/lit dens, shortcuts, gate/story flags, deaths, the mark, cache bits
 (eight: the coast's four, the thicket's two, the meadow's two), pouch
-counts, opening progress and the journey's field (cb02b; a schema-1 file
+counts, opening progress and the journey's field (#22; a schema-1 file
 is refused by name as any unknown version is). Current health and charges are transient:
 resume wakes at the last den, healed and refilled, with reset encounters.
 The difficulty selector is not added here: non-wolf saves fail by name,
@@ -421,8 +421,8 @@ Shingle cache bits record the bundles; the den shows their count as
 “a bundle”. The second cache still gives its marrow. No new consumable
 effect is invented.
 
-These implement recommendations R-cb02a-1 A, R-cb02a-2 A, R-cb02a-3 A,
-and R-cb02a-4 A (bundle identity from finite cache bits), not decisions.
+These implement recommendations (the last of them: bundle identity from
+finite cache bits), not decisions.
 
 `--world-audit` checks 50 seeds at both fields (80 and 200; 300 rows). Its
 terrain-layer census covers every camera position of every area at the
@@ -438,26 +438,26 @@ cell; the inland straight-run bar remains twelve. These are proposed
 regression limits, not a claim about the time a fight takes.
 
 
-## The grove, 2026-10-25 (cb02b, proposed)
+## The grove, 2026-10-25 (#22, proposed)
 
-The maintainer's play of cb02a: the forest was flat green tiles beyond the
+A playtest of #18: the forest was flat green tiles beyond the
 corridor, both jetties stood in view, no branch left the coast, and the
 second area rendered as a centred rectangle whose path ended at its edge.
-All values below are proposed; every ruling is a recommendation the lane
+All values below are proposed; every decision is a recommendation that was
 implemented, not a decision.
 
 | layout or mechanic | value |
 |---|---|
-| the field | the terminal's columns when the journey began, floor `FIELD_MIN=80`; saved (schema 2) and carried in replays; a resize or a resume in another terminal never moves it (R-cb02b-4 A) |
-| the coast's extent | `coast_extent(field) = max(120, 3·field/2)` each way from the spawn: 120 at 80 columns, 300 at 200; the jetty at `±(extent + 0..2)` enters view after a walk of one screen (R-cb02b-1 A) |
-| the inland width | `half_width(field) = field/2 + 8` each side: 48 at 80 columns, 108 at 200, so the grove fills the screen it was made for (R-cb02b-6 A) |
-| the coast's branches | four, two each side of the thorn path (R-cb02b-3 A): mouths at `±(extent·k/3 + jitter)`, k = 1 near, 2 far, the seed jittering each by up to three cells; alcoves at rows 40..45, one 40-health fox and a bundle each (R-cb02b-5 A: no new consumable; the second cache keeps its marrow) |
+| the field | the terminal's columns when the journey began, floor `FIELD_MIN=80`; saved (schema 2) and carried in replays; a resize or a resume in another terminal never moves it |
+| the coast's extent | `coast_extent(field) = max(120, 3·field/2)` each way from the spawn: 120 at 80 columns, 300 at 200; the jetty at `±(extent + 0..2)` enters view after a walk of one screen |
+| the inland width | `half_width(field) = field/2 + 8` each side: 48 at 80 columns, 108 at 200, so the grove fills the screen it was made for |
+| the coast's branches | four, two each side of the thorn path: mouths at `±(extent·k/3 + jitter)`, k = 1 near, 2 far, the seed jittering each by up to three cells; alcoves at rows 40..45, one 40-health fox and a bundle each (adopted: no new consumable; the second cache keeps its marrow) |
 | the open canopy | on the coast within `OPEN_REACH=16` cells of the shore, the thorn route or a branch; the wood beyond is deep and solid, textured like the rest, so every walkable cell is a bounded walk from a route |
 | the cross path | inland, bounded to x = ±33: it ends at the log and the hedge, never at the area's edge |
-| the deep forest | the canopy's four glyphs in the deep green with trunks among them, inside and beyond every bound (R-cb02b-7 A: one tone for the deep wood, two for the open canopy) |
+| the deep forest | the canopy's four glyphs in the deep green with trunks among them, inside and beyond every bound (adopted: one tone for the deep wood, two for the open canopy) |
 | foliage variants | `2·((x+y) mod 2) + hash(x, y, 2)`: adjacent foliage cells never share a glyph set, so the texture has no flat run by construction |
 | the census | `coast.texture`: FLAT_MAX 2, TEXTURED_MIN 90 %; the coast flood from the river (`COAST_TOP=-16`) with the branch centrelines as targets, WALK_MAX 200 |
-| the silhouettes | pixel bitmaps at two by four a cell; the cub 8×16 (four cells by four north, eight by two east), the fox 8×12, the deer 8×16, the weasel 4×12, the hawk's shadow 8×4, the bundle 10×12; east, south and west are the north drawing turned (R-cb02b-2 A); hit envelopes unchanged |
+| the silhouettes | pixel bitmaps at two by four a cell; the cub 8×16 (four cells by four north, eight by two east), the fox 8×12, the deer 8×16, the weasel 4×12, the hawk's shadow 8×4, the bundle 10×12; east, south and west are the north drawing turned; hit envelopes unchanged |
 
 The schema-2 save adds one line, `field N`, before the check; a schema-1
 file is `save_version`; a field outside 80..10000 is `save_corrupt`. The
@@ -465,23 +465,23 @@ cache bits are relaid: the coast's four first (bits 0-3), the thicket's
 two (4-5), the meadow's two (6-7).
 
 
-## The gait, 2026-10-25 (cb02c, proposed)
+## The gait, 2026-10-25 (#23, proposed)
 
-The maintainer's word on cb02b's build: "This is a big improvement. But it still needs work. The branch
+The playtest's word on #22's build: "This is a big improvement. But it still needs work. The branch
 paths should be the same color as the coastline/forest paths. The cub moves much too slowly and its tail
 oscillates too quickly. Make it natural. Enemies should never overlap with the cub. They should have
 collision to prevent weird attack moments where the enemy is behind the cub and can't be hit." Every value
-below is proposed; every ruling is a recommendation the lane implemented, not a decision. The numbers are
-`cub --measure`'s (before: `notes/cb02c-prediction.txt`).
+below is proposed; every decision is a recommendation that was implemented, not a decision. The numbers are
+`cub --measure`'s (before: kept in the history at commit fc952a1).
 
 **The path.** Every path cell draws one ground per area (`forest.path_kind`, `docs/PALETTE.md`): the coast's
 four branches, their alcoves and the log's branch were the forest's grass; they are the shore's gravel, as
 the shore and the thorn route are. `--world-audit`'s `path_off` holds every walkable path cell of every area
 to the path's styles over fifty seeds at both fields.
 
-**The pace (R-cb02c-1 A).** The dial `WALK_PERCENT` 110 → 165, half as fast again; the turn rate,
+**The pace.** The dial `WALK_PERCENT` 110 → 165, half as fast again; the turn rate,
 acceleration, braking and the foes' speeds are its products, so cornering, starting and stopping keep the
-feel cb01b's play accepted, only quicker. No sprint is bound (the ratio the dial keeps is the sneak's half).
+feel #10's play accepted, only quicker. No sprint is bound (the ratio the dial keeps is the sneak's half).
 
 | measure (30 Hz, paw 1) | before | after |
 |---|---|---|
@@ -492,31 +492,31 @@ feel cb01b's play accepted, only quicker. No sprint is bound (the ratio the dial
 | sneak | 21 (2.46 cells/s) | 31 (3.63 cells/s) |
 | foes' pursuit / retreat | 44 / 48 | 66 / 72 |
 
-The fox keeps up on the straight and loses in the turns: the foes keep cb01b's turn rate (16 against the
-cub's 24), and a turn a foe cannot make in one tick checks its run toward half its pursuit (R-cb02c-6 A;
+The fox keeps up on the straight and loses in the turns: the foes keep #10's turn rate (16 against the
+cub's 24), and a turn a foe cannot make in one tick checks its run toward half its pursuit (adopted;
 without it the split turn rate alone left the fox even through a turn). The duel (`measure.duel`: the cub
 and a fox from one start at full speed): thirty ticks east, the fox 0.35 cells ahead; eight ticks east then
 twelve turned south, the cub 0.48 cells further south. A fox steering at a zigzagging cub it can see still
 cuts the corners and closes (pursuit's geometry): a zigzag does not shake a fox, a turn wins ground from it.
 The hawk's tell, stoop and recovery are unchanged.
 
-**The tail (R-cb02c-2 A).** The wag is tied to the gait: one wag per two strides (`GAIT_CYCLE`), the paws
+**The tail.** The wag is tied to the gait: one wag per two strides (`GAIT_CYCLE`), the paws
 stepping once each half stride; the tail passes five frames walking (two pixels each side), three in the
 standing sway (one pixel), and the plain tier's `,` swings side to side on the same cycle. Measured from the
 frame (`cub --measure`): before, 4 ticks walking (7.5 Hz, two frames) and still standing; after, 26.5 ticks
 walking (0.88 s), 53.7 sneaking, 59.5 standing (1.98 s), 18.0 at a grown paw's trot (paw 10, 92 FP; 0.60 s).
 
-**Bodies (R-cb02c-3 A, R-cb02c-4 A, R-cb02c-5 A).** A creature's body is the rectangle of cells its drawing
+**Bodies.** A creature's body is the rectangle of cells its drawing
 covers (`silhouette.footprint`): the cub four by four facing north or south, eight by two east or west; the
 fox four by three (six by two); the weasel two by three (six by one); the deer as the cub. The hawk's
 shadow is not solid. No two bodies share a cell, ever:
 
 | rule | value |
 |---|---|
-| the mover yields (R-cb02c-3 A) | a step into a body is not taken: the cub moves first and yields to a body standing; a foe moves after and yields to the cub where it now is, so a tie goes against the foe |
-| a swing (R-cb02c-5 A) | the cub's body takes its turn's or its attack's facing only with room: a foe in the swing steps aside along the line between them (a quarter cell at a time, up to eight, the nearest of eight lines first); with no room the body keeps its facing that tick. A foe's own turn is its own to clear, or it keeps its heading |
+| the mover yields | a step into a body is not taken: the cub moves first and yields to a body standing; a foe moves after and yields to the cub where it now is, so a tie goes against the foe |
+| a swing | the cub's body takes its turn's or its attack's facing only with room: a foe in the swing steps aside along the line between them (a quarter cell at a time, up to eight, the nearest of eight lines first); with no room the body keeps its facing that tick. A foe's own turn is its own to clear, or it keeps its heading |
 | settling | the start of every tick, an area's entry and every reset settle what a fixture or a spawn left overlapping, in the foes' order |
-| reach (R-cb02c-4 A) | a reach of n cells is n − 1 clear cells between the bodies: a bite or a foe's strike 2 (one clear cell), a lunge or a heavy 4; in sight unless the bodies touch, and ground under either body never stands between them. So a foe on the contact ring is always in a bite's reach, aimed its way: never behind the cub out of it |
+| reach | a reach of n cells is n − 1 clear cells between the bodies: a bite or a foe's strike 2 (one clear cell), a lunge or a heavy 4; in sight unless the bodies touch, and ground under either body never stands between them. So a foe on the contact ring is always in a bite's reach, aimed its way: never behind the cub out of it |
 | a touch | a foe whose body touches the cub's knows where it is, whatever stands between their middles |
 | presentation | the bite's, lunge's and heavy's leaps stop at a drawn body (a fading one too); the third bite's head shake holds against one |
 | guards | a cache's guards stand a body's width apart along their branch (two cells for weasels, four for foxes), never one inside another |
@@ -529,41 +529,41 @@ scripts' keys and a three-weasel swarm from behind in fifty seeds at both sizes:
 no contact out of reach, no foe in another; the swarm reaches the cub and is fought in all hundred worlds.
 
 
-## The pace, +20 %, 2026-10-26 (cb03, proposed)
+## The pace, +20 %, 2026-10-26 (#24, proposed)
 
-The maintainer's standing word on cb02b's build: "The cub moves much too slowly … Bump the cub speed by
+The playtest's standing word on #22's build: "The cub moves much too slowly … Bump the cub speed by
 20 %." The dial `WALK_PERCENT` 165 → 198, the one constant; the turn rate, acceleration, braking and the
-foes' speeds stay its products as cb02c left them. The numbers are `cub --measure`'s (before:
-`notes/cb03-evidence/measure-before.txt`; after: `measure-after.txt`).
+foes' speeds stay its products as #23 left them. The numbers are `cub --measure`'s (before and
+after, both kept in the history at commit fc952a1).
 
 | measure (30 Hz, paw 1) | before (165) | after (198) |
 |---|---|---|
 | trot, straight | 63 FP/tick, 7.38 cells/s | 75, 8.78 cells/s (+19 %: the integer floor of 75.7) |
-| diagonal | 7.28 cells/s | 8.77 cells/s (the instrument now measures the diagonal from a standing start; cb02c's window met the woods at this pace) |
+| diagonal | 7.28 cells/s | 8.77 cells/s (the instrument now measures the diagonal from a standing start; #23's window met the woods at this pace) |
 | a quarter turn | 3 ticks, radius 0.46 cells | 3 ticks, radius 0.55 |
 | to the trot / to a stop | 11 / 5 ticks | 11 / 5 ticks |
 | sneak | 31 | 37 |
 | foes' pursuit / retreat | 66 / 72 | 79 / 86 |
 | paw 10 trot | 92 | 111 |
 
-**R-cb03-5 A, the gait.** The wag and the paws are tied to the ground covered (cb02c), so a faster cub
-would wag faster: 22 ticks a wag at the trot, a tail frame of two ticks, the flicker the maintainer's word
+**Adopted (A): the gait.** The wag and the paws are tied to the ground covered (#23), so a faster cub
+would wag faster: 22 ticks a wag at the trot, a tail frame of two ticks, the flicker the playtest's word
 retired creeping back at a grown paw. Instead the stride and the standing sway scale with the dial from
-cb02c's 165 (`GAIT_BASE_PERCENT`): `STRIDE` 832 → 998 (3.9 cells, still under the body's four), `SWAY_V`
+#23's 165 (`GAIT_BASE_PERCENT`): `STRIDE` 832 → 998 (3.9 cells, still under the body's four), `SWAY_V`
 28 → 34, so the wag keeps its 0.9 s at the trot (26.6 ticks measured), 0.6 s at paw 10 (18.0) and 2 s
 standing (58.75), and a frame holds three ticks or more at the trot. B, the stride kept, was the faster
 wag. The overlap census over the regenerated real-key scripts stays 0 / 0 / 0.
 
-## Posture as HUD, 2026-10-26 (cb03, proposed)
+## Posture as HUD, 2026-10-26 (#24, proposed)
 
 Campaign innovation 5 (pack's ART.md was read for the idea, never copied): the numbers leave the running
-HUD. Health is the cub's gait, ears and tail (R-cb03-2 A, four bands as frame sets of the one silhouette:
+HUD. Health is the cub's gait, ears and tail (adopted, four bands as frame sets of the one silhouette:
 `sim.hurt_band`, `silhouette.cub_posed`; `docs/ART.md` draws them); stamina is the breath: standing, the
 shoulders and haunches widen a pixel each side on the in-breath, one breath in two seconds fresh
 (`BREATH_TICKS` 60), 1.2 s tired, and spent the pant's mouth opens and closes every four ticks
-(`PANT_TICKS`). The fur still dims when tired or spent. The health tail mark (cb01) is gone with the bars.
-The numbers show at a den and on the death card only (R-cb03-3 A); `--hud` (B, a debug flag off by
-default) puts cb01b's bars back beside the scent. The scent counter stays the one number on screen; the
+(`PANT_TICKS`). The fur still dims when tired or spent. The health tail mark (#7) is gone with the bars.
+The numbers show at a den and on the death card only; `--hud` (B, a debug flag off by
+default) puts #10's bars back beside the scent. The scent counter stays the one number on screen; the
 area name shows for `ENTRY_TICKS` (three seconds) at an area change; the lock-on reticle is unchanged.
 
 | band | health | ears | tail | trot |
@@ -573,16 +573,16 @@ area name shows for `ENTRY_TICKS` (three seconds) at an area change; the lock-on
 | badly hurt | 1/4 and above | laid back at the neck | hanging still | one paw out a step |
 | dying | below 1/4 | flat; the head drops like the sneak's | hanging still | none: the trot is a stand |
 
-## The score, 2026-10-26 (cb03)
+## The score, 2026-10-26 (#24)
 
 `docs/SCORE.md`: ten original parts, the cue schedule (an area's loop, the title, the den's rest, a boss
 theme as the duck, the death sting once, the resume at the den), `--mute`, `CUB_SOUND=0`, the `m` key, and
-the music path today (R-cb03-1 B: WAVs per part played by cue, since lr01's engine streams nothing).
+the music path today (adopted: WAVs per part played by cue, since lair#8's engine streams nothing).
 
-## The bosses and the ghosts, 2026-10-26 (cb04, proposed)
+## The bosses and the ghosts, 2026-10-26 (#30, proposed)
 
 M-CB4: three more areas, four bosses, ghosts from the death replays, the title and the end. Every value
-below is proposed; every ruling is a recommendation the lane implemented, not a decision. The fairness
+below is proposed; every decision is a recommendation that was implemented, not a decision. The fairness
 numbers are `cub --boss-census`'s (fifty seeds at both sizes, the scripted real-key fighter in
 `src/fight/fight.lu`); the frames are the goldens'.
 
@@ -598,11 +598,11 @@ Gravehollow (`forest.AREAS` 6, `DENS` 7, `EDGES` 9).
 | Gravehollow (5, the old den) | trunks, a dark floor, canopy, old scent marks on the grass | the old den's bowl at row 112, radius 12 | 6, the cold den | edge 6 the Shallows ↔ Gravehollow; no shortcut: the end |
 | Old Snag's clearing (in Bramblehold) | the thicket's own | a clearing at (30, 60), radius 11, off a branch at rows 59..61 | — | bit 1 (the log), opened by the boar |
 
-The den ids 4..6 are the new areas' (7 spare); cb03a takes 8..15 for extra dens in the existing areas and
+The den ids 4..6 are the new areas' (7 spare); #32 takes 8..15 for extra dens in the existing areas and
 widens the lit-den bound without a new field (the coordinator's word, 2026-10-26): `journey.lu`'s
 `last_den` 0..6 and `lit_dens` 1..127 are the seam to widen at the rebase.
 
-**The bosses** (`sim.lu`, "The bosses"): big bodies on cb02c's rules, their footprints the drawings'
+**The bosses** (`sim.lu`, "The bosses"): big bodies on #23's rules, their footprints the drawings'
 rectangles (`silhouette.foe_size` 4..7), never inside the cub's, the contact ring inside every attack's
 envelope. A boss holds its arena: every step, run and yield is refused outside it (`boss_may_stand`, the
 boss clause in `push_out`); the cub may leave, and a boss out of engagement (the cub out of the arena and
@@ -621,10 +621,10 @@ travelling attack staggers at once).
 
 | rule | value |
 |---|---|
-| the bar (R-cb04-2 A) | only a boss has one: row 1, `Name [####................]` of twenty cells in the boss's colour, ` !` in phase two; drawn while the boss is engaged (the cub in the arena or within four cells, so at the mouth under a charge too), gone when it has let the cub go |
-| a rest (R-cb04-3 A) | heals an unbeaten boss to full, phase one again; a beaten one stays beaten |
+| the bar | only a boss has one: row 1, `Name [####................]` of twenty cells in the boss's colour, ` !` in phase two; drawn while the boss is engaged (the cub in the arena or within four cells, so at the mouth under a charge too), gone when it has let the cub go |
+| a rest | heals an unbeaten boss to full, phase one again; a beaten one stays beaten |
 | beaten | the save's `bosses` bit, its shortcut opened (`boss_shortcut`), scent 120 / 200 / 300 dropped (the alpha drops none: the end), the `boss.beaten` cue; the drawing fades over 45 ticks; the alpha beaten sets `end` |
-| the score (cb03's slot) | `s.boss` is the engaged boss's index 0..3 (`sim.boss_theme`), −1 otherwise: cb03's `boss-boar` .. `boss-alpha` parts replace the area's loop; the new areas' slots `crags`, `river`, `old-den` stay silent until their parts exist |
+| the score (#24's slot) | `s.boss` is the engaged boss's index 0..3 (`sim.boss_theme`), −1 otherwise: #24's `boss-boar` .. `boss-alpha` parts replace the area's loop; the new areas' slots `crags`, `river`, `old-den` stay silent until their parts exist |
 | cue hooks | 4..7 `boss.boar` .. `boss.alpha` on engagement, 8 `boss.beaten`, 9 `howl` (the end), 10 `title` |
 
 **Fairness** (`--boss-census`, `tools/gameplay.py`'s gate: every world won within five lives, every
@@ -641,11 +641,11 @@ landing for the unparryable one, free bites in a stagger, water under half healt
 | the elk | 1: 100 | 40 / 2 / 2 | 2 | 16 / 24 / 18 |
 | the alpha | 1: 100 | 228 / 0 / 0 | 0 | 9 / 12 / — (the howl unseen) |
 
-(At cb02c's pace, before the rebase onto cb03's +20 %: the boar 1: 78, 2: 10, 3: 10, 5: 2 with 180
-unparryable hits; the others unchanged in attempts. `notes/cb04-evidence/boss-census.txt` and
-`boss-census-final.txt`.)
+(At #23's pace, before the rebase onto #24's +20 %: the boar 1: 78, 2: 10, 3: 10, 5: 2 with 180
+unparryable hits; the others unchanged in attempts. Both censuses are kept in
+the history at commit fc952a1.)
 
-**Ghosts** (R-cb04-1 A: the last five deaths, fading with age; `src/ghost/ghost.lu`). A death's archive
+**Ghosts** (adopted: the last five deaths, fading with age; `src/ghost/ghost.lu`). A death's archive
 carries a trailer: for each of the last `TICKS` 90 ticks the words `ghost-x`, `ghost-y`, `ghost-face`,
 `ghost-pose`, `ghost-area`, and `ghost-death N` (the death's serial) at the death tick, merged into the
 replay in tick order. The engine's reader (`replay.from_text`, `replay.args_at`) rebuilds the frames; the
@@ -653,7 +653,7 @@ sim never runs for a ghost. At the spot a dim cub (plain `x`) stands in a grey b
 242, 239 dim; plain 7 then 8); within `NEAR` 8 cells the death's last three seconds play as a ghost
 sprite, resting `REST` 60 ticks between plays. The set is read from `--ghost-dir` (live `~/.cub/ghosts`)
 at the start and after each death; a file that is not a cub replay, has no trailer (a death archived
-before cb04) or is another world's (R-cb04-5, proposed: a ghost belongs to its seed, since its positions
+before #30) or is another world's (adopted, proposed: a ghost belongs to its seed, since its positions
 mean nothing elsewhere) is skipped by name on standard error. A headless case names its archive on a
 `# ghost-dir DIR` line, read, never written. The engine's reader lacked nothing but the game's words;
 `args_at` is linear in the events, so a ghost's frames are read once at load.
@@ -664,7 +664,7 @@ silhouettes lit when beaten (the save's `bosses`), the keys, "any key begins" (t
 as `src/demo/demo.lu`) plays behind it. The alpha beaten, 45 ticks on, scene 3: three 90-tick frames of
 the ford crossed as a wolf (the silhouette one size larger, 12×24 against the cub's 8×16; the cub draws
 as the wolf from then on), the `howl` cue, then the card: time (`played` ticks across sessions), deaths,
-scent lost (the mark's scent lost to a second death), bosses n of 4. `r` keeps playing (R-cb04-4 A) and
+scent lost (the mark's scent lost to a second death), bosses n of 4. `r` keeps playing and
 `q` leaves; the save records `end`.
 
 **Save schema 3** (`journey.lu`, 53 words): schema 2's fields and one line, `bosses N end N played N
@@ -673,15 +673,15 @@ lost N`, before the check; `last_den` implemented ids 0..6 and 8..11, `lit_dens`
 as 3. A live recording begins with `journey 2` and `saved-0` .. `saved-28` (the four new values last).
 The world checks hold every save under 512 bytes.
 
-## Findable dens (cb03a, proposed)
+## Findable dens (#32, proposed)
 
-Rebased over cb04 at `1855009b2ed0a7b1a0a4fb3cbd00a9629bf5adc6`.
-The earlier schema-2 plan is superseded: cb04 landed schema 3 first.
+Rebased over #30 at `1855009b2ed0a7b1a0a4fb3cbd00a9629bf5adc6`.
+The earlier schema-2 plan is superseded: #30 landed schema 3 first.
 Its boss/ghost/title/end state is retained. The boss bar stays on row1,
 starting at column43 or further right, beside the player bars and scent.
 
 
-Schema 3 from cb04 and all its fields stay unchanged. Den ids 0–3 retain their
+Schema 3 from #30 and all its fields stay unchanged. Den ids 0–3 retain their
 meanings. Ids 4–7 are reserved for the later areas; 8–15 are reserved for
 extra dens in the existing three areas. Currently 8 is Bramblehold's
 coal roots; 9–11 are Larkmeadow's low embers, ash shelter and last warm
@@ -705,7 +705,7 @@ view, cache branch, post-cluster den, briar den, and foe cluster. Their
 centres sit three cells off the path and their floor keeps the area's
 textured path palette. The log shortcut and cache branches remain open.
 
-## Meadow tells and pursuit (cb03a, proposed)
+## Meadow tells and pursuit (#32, proposed)
 
 The boomerang-like form is consistent with the hawk's one-row diamond
 shadow moving around its orbit; it was not a projectile. The tell now
@@ -716,7 +716,7 @@ ticks; a caught deer cannot counterattack. Meadow ground hunters end
 their existing 24-tick retreat with the same thirty-tick free-hit pause.
 Their retreat cap remains 86 FP/tick, below the proposed sprint120.
 
-## Directional combat and sprint (cb03a, proposed)
+## Directional combat and sprint (#32, proposed)
 
 Space retains the fifteen-tick recent-arrow window and all eight aims;
 lock still overrides arrows. The committed cone is rotated −11/+11/0
@@ -733,9 +733,9 @@ hold. Release expires by the engine's repeat window. Sprint is 8/5 trot
 no regeneration while sprinting, stopped at empty. Space during sprint
 commits a forward snapping lunge: cost36, reach4, damage twice bite,
 3/3/10 ticks. Its three active frames shake the head left/right/left.
-These implement R-cb03a-1 A and R-cb03a-3 A, pending play.
+These implement the recommendations, pending play.
 
-## Always-visible bars (cb03a)
+## Always-visible bars (#32)
 
 The playtest ruling restores two labelled twelve-cell bars at top-left:
 red health above green stamina, outlined with box-drawing on rich and
@@ -743,7 +743,7 @@ brackets on plain. Scent sits beside them; the area flash keeps its
 three-second duration beside the bars. Health/stamina posture remains.
 `--hud` is retired; bars cannot be disabled. Den/death numeric cards stay.
 
-## Approach and cone integration (cb03a)
+## Approach and cone integration (#32)
 
 All eight committed aims times all three combo hits are tested against a
 foe dead ahead at body contact:24 hits. The slant rotates the hit envelope
@@ -752,8 +752,8 @@ the body90 degrees at a diagonal boundary.
 
 The switchbacks exposed an approach that cut across Old Snag's arena
 before reaching its west mouth. A carved strip west of the arena, x12–18
-from row60 through98, keeps the shortest den approach outside the fight.
-The arena itself is unchanged. R-cb03a-4 A recommends that a scripted walk
+from row 60 through98, keeps the shortest den approach outside the fight.
+The arena itself is unchanged. The recommendation is that a scripted walk
 whose start and destination are outside an unbeaten boss arena also plans
 outside it, instead of detouring around an ordinary foe through a boss.
 This is implemented in the real-key walker, with no movement override.
@@ -761,10 +761,10 @@ The inherited lynx seed18/field200 row had won with zero measured fight
 ticks: the generic approach had killed it before the fighter began.
 
 The quarter-cell path-arrow threshold could retain a diagonal when a
-blocker was nearly cardinal (old-den seed5: bearing128, aim96). After the
+blocker was nearly cardinal (old-den seed5: bearing128, aim 96). After the
 contact tests passed, the walker gained ordinary Tab/Space/Esc keys:
 commit intentional lock aim, then release before following the path.
-`--mouth-audit` checks all400 actual den-to-mouth walks; the existing
+`--mouth-audit` checks all 400 actual den-to-mouth walks; the existing
 five-life fairness bar and nine-tick parry bar are unchanged.
 
 ## Visible pickups (2026-10-26, proposed)
@@ -773,7 +773,7 @@ five-life fairness bar and nine-tick parry bar are unchanged.
 inside the cub's drawn body or its one-cell contact ring is reachable,
 including corners and fractional positions within those cells. The
 turned body and the grown wolf both use their actual footprints. This
-implements recommendation R-cb04c-1 A; nose growth can widen the same
+implements the recommendation; nose growth can widen the same
 helper later. Death scent, ordinary scent and cache reach use it; cache
 collection still requires `r` and no live guard within six cells.
 
@@ -794,7 +794,7 @@ hard-to-find one-cell dot in its second half. `--look-audit` is a
 shortcut and former label site, not a claim that the camera was moved
 there by player keys; the gameplay and pty rows test that separate path.
 
-## Dens, levels and found water (cb04a, 2026-10-26)
+## Dens, levels and found water (#34, 2026-10-26)
 
 This section supersedes the older den reach, linear growth cost, stat cap,
 starting water and save-schema descriptions above. Movement and the bars
@@ -813,8 +813,8 @@ while the scene is open. Arrows and attacks there are ignored rather than
 saved as held movement. The three-cell centre radius is deliberately not
 the pickup body's contact ring. Death returns to the last den rested at, with fresh ordinary encounters
 in every area. Save resume returns there healed and refilled, but now retains
-the slain set (cb04f); it is not a den rest. The death mark stays at the
-death's area and position; a second death replaces it (R-CB-1).
+the slain set (#46); it is not a den rest. The death mark stays at the
+death's area and position; a second death replaces it.
 
 The basic rest, five-stat growth, water action and last-den respawn already
 existed. The inaccessible interaction was a one-cell centre radius under a
@@ -825,8 +825,8 @@ The live `den-contact` and `den-checkpoint` rows distinguish entry from wake.
 
 ### Shared levels
 
-R-cb04a-1 A recommendation: keep heart, wind, fang, paw, nose. Each starts1,
-soft cap10, hard cap40. Total level starts1 and is `sum(stats)-4`.
+Recommendation: keep heart, wind, fang, paw, nose. Each starts1,
+soft cap 10, hard cap 40. Total level starts1 and is `sum(stats)-4`.
 
 | stat | effect through10 | after10 |
 |---|---|---|
@@ -841,7 +841,7 @@ secondary paw bonus is `6 + min(p,10)/2 + max(p-10,0)/8` ticks. Integer
 plateaus are shown honestly in each stat's next effect. Growth only spends
 inside the den; an unaffordable or capped choice spends nothing.
 
-R-cb04a-2 A recommendation: a single shared purchase sequence, not five
+Recommendation: a single shared purchase sequence, not five
 independent prices. With current level L>=12,
 `cost(L)=round((0.02*L^3 + 3.06*L^2 + 105.6*L - 895)/20)`.
 Thus **k=0.05**. This is the published Dark Souls level-cost number series
@@ -871,12 +871,12 @@ redundant by design so malformed progression is rejected.
 
 ### Healing
 
-R-cb04a-3 A recommendation: both found water and meat. Start with no charges.
-The first spring is on the Shingle route at local row24; touching it teaches
-water and grants two mouthfuls. The later spring at Larkmeadow row72 upgrades
+Recommendation: both found water and meat. Start with no charges.
+The first spring is on the Shingle route at local row 24; touching it teaches
+water and grants two mouthfuls. The later spring at Larkmeadow row 72 upgrades
 two to three. Each discovery is finite, represented by capacity0/2/3; the
 later upgrade needs the first. Every rest refills that found capacity.
-`w` spends a charge immediately, prepares for15 ticks, then heals40 over15
+`w` spends a charge immediately, prepares for 15 ticks, then heals40 over15
 more ticks. A hit interrupts the remaining animation and healing; no refund.
 Ordinary kills leave meat alongside scent:10 immediate health, clamped to
 the heart cap, once per pickup, expiring after300 ticks. Each fresh drop
@@ -892,20 +892,20 @@ are pure and owned by the in-level art pass.
 There is one thorn gate, edge0, with two visible faces. The closed five-cell
 throat is flanked by solid forest; an opened gate keeps torn thorn flanks
 and a clear five-cell gap on both sides. The bit and lunge rule are unchanged.
-History shows `f50b9c167658a9de7ba82d8cb19e25f7408348f8` (cb02), not cb03a
-or cb04, removed the opened wall's drawing and moved the wall from start+10
-to start+157. The intact closed gate was never deleted. R-cb04a-4 A restores
+History shows `f50b9c167658a9de7ba82d8cb19e25f7408348f8` (#14), not #32
+or #30, removed the opened wall's drawing and moved the wall from start+10
+to start+157. The intact closed gate was never deleted. The adopted fix restores
 the persistent boundary without adding another progression barrier.
 The census checks every gate face/tier on every seed, closed collision and
 glyph presence, open passage and remaining flanks.
 
 
-## Paths, shadows and allocation (cb04d, proposed)
+## Paths, shadows and allocation (#38, proposed)
 
 This section supersedes the older one-cell portal trigger, alternating
 eight-cell path anchors and immediate numeric-key growth descriptions.
 
-R-cb04d-1 recommends one additional clear cell on each side of carved
+The recommendation is one additional clear cell on each side of carved
 paths: symmetric clearance for the cub's body rather than a biased extra
 cell. Main route half-widths are4–6 (the Teeth3–4); cache and shortcut
 branches have half-width3. The shore gains one row seaward and inland.
@@ -946,13 +946,13 @@ only, never selection, pending choices or refusal feedback. See ART and
 KEYS for the panel's layout and controls.
 
 
-## Den-cycle world memory and ledger placement (cb04f)
+## Den-cycle world memory and ledger placement (#46)
 
 An area's ordinary foes have stable seeded ordinals independent of its boss.
 A slain ordinal stays dead across paths, doors and shortcuts until a den rest
 or death's last-den respawn resets every area. A living wounded foe heals and
-returns to its seeded place on re-entry (R-cb04f-1 A); death resets the global
-slain set (R-cb04f-2 A). Beaten bosses remain beaten. Slain masks depend only on
+returns to its seeded place on re-entry; death resets the global
+slain set. Beaten bosses remain beaten. Slain masks depend only on
 seed and simulated play, never wall time. A save on the death card already
 represents the reset that its resumed last-den wake will perform.
 
@@ -961,7 +961,7 @@ original absolute-tick expiry. Taken or expired pickups never reappear on
 re-entry. Finite caches and discovered springs remain persistent as before.
 A rest or death discards ordinary loot globally. Checkpoint saves retain the
 slain set, not unclaimed loot or wounded foes' transient state: loading does
-not create replacement drops or meat (R-cb04f-3 A recommendation).
+not create replacement drops or meat (the recommendation).
 
 Schema5 appends `slain A B C D E F` to schema4's canonical payload. Each mask
 is range-checked against the area's ordinary spawn count. Schema4 is validated
@@ -970,18 +970,18 @@ schema1/2/3 still fail `save_version`. Recordings write `journey 4`, 36 saved
 values. Old `journey 3` recordings remain readable with empty masks. The six
 new event names are appended rather than renumbering existing event ids.
 
-The rest ledger keeps cb04d's sizes, frame, palette and staged purchases.
+The rest ledger keeps #38's sizes, frame, palette and staged purchases.
 Its centre is `(cols/2 - cols/6, rows/2)`, using integer screen-edge
 coordinates; its left edge is clamped to keep the full panel visible.
-Measured centres at80×24,120×40,200×60 are respectively `(27,12)`, `(40,20)`,
+Measured centres at 80×24,120×40,200×60 are respectively `(27,12)`, `(40,20)`,
 `(67,30)`, with left/top `(7,1)`, `(15,7)`, `(42,17)`. None of these sizes
 clamps. The original breathing cub and animated fire sit to its right;
-at80 columns the fire sits six rows lower, clear of the cub's muzzle.
+at 80 columns the fire sits six rows lower, clear of the cub's muzzle.
 
-## Moonford opening (cb06)
+## Moonford opening (#49)
 
-R-cb06-1 recommends 30 seconds: 900 simulation ticks at 30 Hz. R-cb06-2
-recommends A: one decoded key skips the entire sequence, never a shot at a
+The recommendation is 30 seconds: 900 simulation ticks at 30 Hz, and
+for skipping, A: one decoded key skips the entire sequence, never a shot at a
 time and never a gameplay move. The music toggle keeps its existing
 meaning; quit still quits. The seen flag and journey schema stay unchanged.
 
@@ -1027,25 +1027,25 @@ press a real arrow in each shot and compare the resulting recording.
 The item5 play correction reuses `art.draw_pose` / `art.draw_wolf` and
 `silhouette.footprint`: no cutscene-only body or scale. `opening_bank_cell`
 asks `ground_at` for real Shingle coordinates on both banks, with a
-five-row gravel band at80×24 (viewport fit) and the widened coast's seven
-rows at120×40/200×60. Two/four/six rows of the world's thick forest lie
+five-row gravel band at 80×24 (viewport fit) and the widened coast's seven
+rows at 120×40/200×60. Two/four/six rows of the world's thick forest lie
 beyond each bank. The far bank mirrors depth, not glyphs. Only fur over
 pale ice changes shade; other fur uses the normal gameplay palette.
 The timing, cue, skip, save and replay rules above do not change.
 
-## The wide forest, 2026-10-26 (cb05, proposed)
+## The wide forest, 2026-10-26 (#54, proposed)
 
-The maintainer's word on cb04d's build: "Dens are too frequent and too close. But areas are also too small.
+The playtest's word on #38's build: "Dens are too frequent and too close. But areas are also too small.
 Not enough opportunities to get in fights. Let's have a real overhaul of the maps, extend them, give them
 more area, make them more varied, use the names of the dens as assigned as inspiration for some of the
 features to render nearby the dens. Make area 2 bigger with more paths. Add a new area between the beach and
 the wood, make it a dilapidated town. throw in a few fires on the ground. make the enemies slow moving slow
 attacking human zombies. ... Remove sawtooth paths. ... The meadow still feels empty." Every value below is
-proposed; every ruling is a recommendation the lane implemented, the maintainer's to change by a line.
+proposed; every decision is a recommendation that was implemented, open to change by a line.
 This section supersedes the 160-cell area bound, the two-cache branches at rows 52 and 132, the dens at
 rows 7..10 / 66 / 90 / 146 and the eight cache bits above.
 
-**R-cb05-1 (recommended A, the maintainer rules): Cinderwick and the Ashen.** Cinderwick (`forest.TOWN`,
+**(recommended A, adopted) Cinderwick and the Ashen.** Cinderwick (`forest.TOWN`,
 area 6) was the village on the Ashwater above the Shingle. The night the fire came it ran up along the
 thicket's edge (the coal roots), over the long grass (the low embers, the ash shelter) and stopped at the
 last warm hollow; the river has run grey with its ash since. The smoke never lifted: it is always the night
@@ -1053,13 +1053,13 @@ of the fire there. The people who did not leave are the Ashen. The graph is re-t
 - Bramblehold - Larkmeadow - the Teeth - the Shallows - Gravehollow (`EDGES` 10: edge 0 the thorn gate,
 now opening on the town; edge 9 the town's way on; the log, edge 2, still runs Bramblehold - the Shingle).
 
-**R-cb05-2 (recommended A): lengths.** `forest.length(area)`: the Shingle 160 (the tutorial, unchanged),
+**(recommended A) lengths.** `forest.length(area)`: the Shingle 160 (the tutorial, unchanged),
 Bramblehold and Larkmeadow 288, Cinderwick 240 (shrunk from 288 to pay for its width, item 8), the Teeth, the
 Shallows and Gravehollow 224. Every row position
 derives from the length: the arenas at seven tenths (156 of 224), the caches at 60 / 136 / 232, the foe
 groups every 44 rows from 40.
 
-**R-cb05-3 (recommended A): dens.** At most two dens an area (`DENS_PER_AREA`) and at least 110 route
+**(recommended A) dens.** At most two dens an area (`DENS_PER_AREA`) and at least 110 route
 cells between dens along the way on (`DEN_SPACING`; a shortcut is short by design and the census reports
 it apart). Dens 8 (the coal roots), 9 (the low embers) and 10 (the ash shelter) are retired to landmarks:
 `den_exists` is false for them, `den_retired` true; the save keeps their ids (a lit bit stays valid) and a
@@ -1078,7 +1078,7 @@ row), lighting it. Den 7 is the cold hearth, Cinderwick's.
 | 5 the willow root | the Shallows | 7..10 | the willow over the water, seven cells west (`LM_WILLOW`) |
 | 6 the cold den | Gravehollow | 7..10 | the fallen oak's roots |
 
-**R-cb05-4 (recommended A): foes.** Twelve to eighteen in each big area, eight to twelve in the later
+**(recommended A) foes.** Twelve to eighteen in each big area, eight to twelve in the later
 three, the boss excluded; `sim.group_plan` places the route groups (`group_count` 5 / 6 / 6 / 5 / 4 / 4
 for the town, the thicket, the meadow, the Teeth, the Shallows, Gravehollow) and the guards stand along
 the branches' centrelines (a weasel trio, a fox pair, one fox) or in the yards (one Ashen, two at the far
@@ -1088,7 +1088,7 @@ yard's, behind its walls), the first on the ember and the rest a body's length d
 | area | length | dens | caches | foes (boss excluded) | landmarks |
 |---|---|---|---|---|---|
 | the Shingle | 160 | 1 | 4 bundles | 9 | — |
-| Cinderwick | 240 | 1 | 4 yards (bits 8..11) | 14: the Ashen only (four lane pairs, six yard guards; at most two on the trail at once, R-cb05-5) | 2 scent marks in yards |
+| Cinderwick | 240 | 1 | 4 yards (bits 8..11) | 14: the Ashen only (four lane pairs, six yard guards, at most two on the trail at once) | 2 scent marks in yards |
 | Bramblehold | 288 | 2 | 3 (bits 4, 5, 12) | 18: weasel and fox pairs, a trio and two foxes at the caches | the coal roots, the split oak, 2 scent marks |
 | Larkmeadow | 288 | 2 | 3 (bits 6, 7, 13) | 18: hawks over every open stretch with deer under them, weasels in the grass, a fox pair | Quill's perch, the low embers, the ash shelter, a scent mark |
 | the Teeth | 224 | 1 | 0 | 8: fox pairs, a weasel pair, two hawks | the cleft, a scent mark |
@@ -1099,14 +1099,14 @@ yard's, behind its walls), the first on the ember and the rest a body's length d
 9..12 cells on a drift of 4..7 that turns every six anchors (`SWEEP_ANCHORS`), the noise detrended to zero
 at both portals, the end segments ramps (a smoothstep from a zero anchor runs straight). Two curves summed
 ran straight where their slopes cancelled; a sixteen-row alternation at these swings reversed within three
-cells at every apex (0.50 per ten samples against cb04d's 0.15; this shape 0.07). Bramblehold keeps its
+cells at every apex (0.50 per ten samples against #38's 0.15; this shape 0.07). Bramblehold keeps its
 six switchbacks on legs of 36 rows swinging 24..28 (the longer legs still meet at ninety degrees), the
 apexes at rows 20 + 36 k: the way in runs straight for four rows (the arrival cell stays on the route) and
 slants straight to the first apex (a smoothstep there bent one way and then the other within eight rows, a
 reversal the bends census sees). `STRAIGHT_MAX` 12 holds (measured 9 inland, 8 on the Shingle, 10 on the
 town's lane).
 
-**R-cb05-5 (recommended A, implemented; item 8): the swarm.** At most two Ashen pursue the cub at once
+**(recommended A, implemented; item 8) the swarm.** At most two Ashen pursue the cub at once
 (`ASHEN_PURSUERS`): one that hears the cub takes its trail (`Foe.chasing`); a third that hears it keeps its
 post, turned toward the sound, until one of the two is parried (the long stagger clears the trail), loses the
 cub (a standing cub is never heard) or dies. Hearing 16 → 10 cells (`ASHEN_HEARING`), 4 → 2 sneaking
@@ -1114,13 +1114,13 @@ cub (a standing cub is never heard) or dies. Hearing 16 → 10 cells (`ASHEN_HEA
 160 and 204; groups of three nowhere. The crossing census (`cub --crossing-census`): a fresh cub with the
 Shingle's heart and no flask walks the lane from the throat to the hearth with Book-II play (walk, bite,
 one parry, no roll), ten seeds at both fields; the bar is nine of ten with no death on the lane (measured ten
-of ten before and after, health 48–52 of 52: the scripted cub was never in danger; the maintainer's deaths
+of ten before and after, health 48–52 of 52: the scripted cub was never in danger; a player's deaths
 were a human's in a swarm). The hitbox audit (`--hitbox-audit`): a bite from each of the eight aims, the cub
 touching the Ashen and a cell off, lands sixteen times of sixteen; the hit test was already the drawn body
-(`sim.in_reach`, cb02c) and the anchor cone passes from every position in reach, so nothing changed for it.
+(`sim.in_reach`, #23) and the anchor cone passes from every position in reach, so nothing changed for it.
 
 **The lane** (`town.lane`) is a street, not a path through wood, and three censuses pull three ways on a
-street: the straight-run bar (no run over twelve), cb04d's jaggedness (no step out and back within three
+street: the straight-run bar (no run over twelve), #38's jaggedness (no step out and back within three
 samples) and the bends census (no opposite turns within eight cells). The route meander failed the first
 and cut house corners (it wanders five cells within a plot); a plot-pitched smoothstep failed the first;
 two-row eases failed the second; four-row eases on a plot pitch failed the third. The lane that satisfies
@@ -1132,14 +1132,14 @@ and eases four rows into the next. A house's near wall is placed by the lane's f
 over its plot's rows (`lane_edge`: an end row, or the middle where the plot holds an anchor swung that
 way), so the verge widens where the street bends away and no wall is ever carved.
 
-**Measured on the final generator** (fifty seeds, both fields; `notes/cb05-evidence/`): den spacing least
+**Measured on the final generator** (fifty seeds, both fields; the record in the history at commit fc952a1): den spacing least
 within an area 122 route cells, least onward 116 (bar 110); foes 9 / 16 / 18 / 18 / 8 / 8 / 9 an area in
 every seed, none within 30 cells of a den; 0 reversals within eight cells on any route or branch (7,676
-counted turns); cb04d's jaggedness per ten samples 0.068 / 0.105 / 0.057 / 0.100 / 0.103 / 0.111 against
+counted turns); #38's jaggedness per ten samples 0.068 / 0.105 / 0.057 / 0.100 / 0.103 / 0.111 against
 0.090 / 0.186 / 0.133 / 0.168 / 0.190 / 0.170 before, widths 7/9/9/7/9/11 at the median; 700 world-audit
 rows with 0 unreached and the longest straight run 10; every spur ends at a cache, a landmark or a den;
 generation at field 200 on the Mac release build 14 / 7 / 7 / 3 / 3 / 2 / 4 ms (bar 50); render means 173 /
-164 µs at 80×24 and 1260 / 1290 at 200×60 (cb04d: 182 / 174, 1306 / 1296); the town's lane 0 counted turns; the crossing
+164 µs at 80×24 and 1260 / 1290 at 200×60 (#38: 182 / 174, 1306 / 1296); the town's lane 0 counted turns; the crossing
 census ten of ten at both fields.
 
 **The branches** (`forest.Branch`, `branch_point`, `in_branch`): a cache branch leaves the route at its
@@ -1154,7 +1154,7 @@ rows inside one leg each end), a second way into the boar's clearing from the so
 pockets; the meadow, the Teeth and Gravehollow one pocket each: a stub of 7..9 cells with an old scent
 mark at its end.
 
-**Cinderwick** (`src/town/town.lu`; the block plan of item 8, from the maintainer's play of `cd7e5022`: "I
+**Cinderwick** (`src/town/town.lu`; the block plan of item 8, from a playtest of `cd7e5022`: "I
 was hoping the town map would be more rectangular, that is take up more width of the screen"): a rectangle
 across the field. The lane (half width 4, the route's spine) runs the town's 240 rows with a verge of 4
 cells of ash; 14 plots a side from row 20 every 14 rows (a thirteen-row house with its walls on the first
@@ -1207,17 +1207,17 @@ before, Manhattan, Bramblehold 45..62 and Larkmeadow 22..149 (three and four den
 least within an area 119 (Bramblehold), least onward 117 (Larkmeadow to the Teeth), the least by a
 shortcut 67 (the ledge). Foes before 9 / 9 / 11 / 4 / 6 / 4; after 9 / 16 / 18 / 18 / 8 / 8 / 9 (the town
 second). The bends census: 0 reversals within eight cells on every inland route and branch (the coast's
-offshoots 0 too). cb04d's per-ten measure on the spines, the shortcut and the shore: Shingle 0.078,
+offshoots 0 too). #38's per-ten measure on the spines, the shortcut and the shore: Shingle 0.078,
 Bramblehold 0.116, Larkmeadow 0.072, the Teeth 0.139, the Shallows 0.141, Gravehollow 0.157 (before
 0.090 / 0.186 / 0.133 / 0.168 / 0.190 / 0.170). Generation: at most 38 ms an area at field 200 (the
 Shingle; native tier, Mac arm64). The frame: see the note.
 
-## Held motion and combat (cb04b,2026-10-26)
+## Held motion and combat (#55,2026-10-26)
 
 This section supersedes the historical198 dial, recent-arrow attack
 window, c-held sprint, three-cell dodge, presentation-only combo and
-fixed-width HUD above. The default pace dial is211, up6.5657% from198.
-Paw1 trot80FP/tick (9.375 cells/s), paw10 118 (13.828125). Sprint is8/5
+fixed-width HUD above. The default pace dial is 211, up6.5657% from198.
+Paw1 trot80FP/tick (9.375 cells/s), paw 10 118 (13.828125). Sprint is8/5
 trot:128 and188FP/tick. Sneak is half trot. Acceleration8, braking15,
 turn31, foe pursuit84/retreat92, stride1064 and sway36 remain derived from
 the one constant. Signed fractional integration carries diagonal residues
@@ -1229,14 +1229,14 @@ Exact holds are engine KeyState views. Press/repeat/release and modifier
 changes are represented by game replay words, including the negotiated
 mode at the start. Opposites cancel; non-opposing axes combine. Space
 commits held arrows, else facing. c is a tap roll, never sprint; Ctrl-held
-arrows sprint for12 stamina/second, no regeneration while sprinting, and
+arrows sprint for 12 stamina/second, no regeneration while sprinting, and
 stop at zero. The sprint snap attack remains36 stamina,3/3/10 ticks,
 reach4 and twice bite damage. The fallback and its limits are in KEYS.
 
 ### The ruled roll
 
 Distance in cells is `max(10,ceil(2*14*trot_at(paw)/256))`:10 at paw1,
-13 at paw10. Eight travel ticks use cumulative `d*(16t-t*t)/64`,t=0..8;
+13 at paw 10. Eight travel ticks use cumulative `d*(16t-t*t)/64`,t=0..8;
 six further ticks recover without movement or actions. Direction latches
 at c's press and ignores turn rate; no arrows uses facing. Unlocked the
 cub faces that direction; locked it keeps facing the target. Cumulative
@@ -1244,10 +1244,10 @@ per-axis rounding makes a diagonal the same distance within fixed-point
 quantisation. Eighth-cell path samples prevent tunnelling, and each axis
 clips independently against terrain/bodies, allowing a wall slide.
 
-The iframe interval is half-open: ages0..9 at paw1; age10 is vulnerable.
-Paw5 adds one tick and paw10 another, capped12. **The first two of the
+The iframe interval is half-open: ages0..9 at paw1; age 10 is vulnerable.
+Paw5 adds one tick and paw 10 another, capped12. **The first two of the
 six recovery ticks are invulnerable at paw1**; the last four are not.
-At paw10 the first four recovery ticks are protected, the last two not.
+At paw 10 the first four recovery ticks are protected, the last two not.
 Stamina18 and refusal while exhausted remain. The roll has eight original
 tuck-and-turn frames, not an invulnerability blink.
 
@@ -1274,21 +1274,21 @@ falls linearly with elapsed ticks; previous regained points are deducted.
 A damaging hit restores at most `floor(8*remaining/45)` health and never
 more than the remaining pool or missing health. A new hit received carries
 only the then-regainable pool into the new window plus its actual loss.
-Death/rest/growth clear it. At age45 nothing is regainable.
+Death/rest/growth clear it. At age 45 nothing is regainable.
 
 Health stays red; regainable health is grey stipple/dots immediately after
 it, with an explicit rally number. Stamina stays green. Each bar has one
-cell per10 maximum points rounded up, capped30; labels and outlines stay
+cell per 10 maximum points rounded up, capped30; labels and outlines stay
 at rows1/3 on both tiers. Status numbers are row5 and water row6, after the
 HUD clear. Stat levels1/10/40 are golden at80x24 and120x40. The boss bar
 retains its own size and row1 area to the right of these bars.
 
 
-### Elk census counter correction (cb04b)
+### Elk census counter correction (#55)
 
 R4's latched eight-way facing exposed the scripted player's blind forward
 lunge: an arrow alongside x does not turn its already-committed aim.
-At seed15 the player remained at88 health while five2500-tick budgets
+At seed15 the player remained at 88 health while five2500-tick budgets
 expired; several lunges aimed64/96/224 against bearing160. This was not
 an iframe or charge-balance failure. The elk's stagger counter now chooses
 x only inside its existing45-degree facing cone; otherwise it falls
@@ -1298,11 +1298,11 @@ census rows stay byte-identical; other elk win-attempt counts stay the same.
 Seed15 wins its fourth budget at both fields. The74 changed elk rows'
 durations/hits and the before/after frames are retained as evidence.
 
-## The three strikes and the HUD (cb07, 2026-10-27)
+## The three strikes and the HUD (#56, 2026-10-27)
 
-The maintainer's word after playing cb04b and cb05: "Attack combos STILL
+The playtest's word after #55 and #54: "Attack combos STILL
 aren't rendering. It should attack forwards-left, forwards-right, then
-straight forwards with a head shake." cb04b's lean was a quarter cell
+straight forwards with a head shake." #55's lean was a quarter cell
 forward and half a cell across for one tick, rounded to one braille pixel:
 invisible at thirty ticks a second. This section supersedes "Three
 committed bites" above.
@@ -1316,14 +1316,14 @@ point by its last age, so the next link starts in place and a cub that
 bites does not drift. `combo_motion` moves toward the offset's point from
 wherever the body is (a lunge a wall or a foe shortened still eases home).
 The hit cone and reach follow the body (`in_reach` measures the drawn
-bodies' gap, cb02c), so a bite lands where the drawn jaws are. The third
+bodies' gap, #23), so a bite lands where the drawn jaws are. The third
 hit's head shakes two full swings across the committed aim, a cell to the
 left at ages 5-6, right at 7-8, left at 9-10, right at 11-12
 (`sim.head_shake`, `sim.shake_cells`): a diagonal aim swings the head a
 cell on both axes and never back along the aim; the sprint snap keeps
-cb04b's three-tick swing across the body's facing. Costs 12/14/18,
+#55's three-tick swing across the body's facing. Costs 12/14/18,
 durations 11/13/17, three windup and two active ticks, the link window
-from age 5: all cb04b's. `COMBO_LEAN` is a whole cell now.
+from age 5: all #55's. `COMBO_LEAN` is a whole cell now.
 
 **The snapping pose** (`silhouette.cub_posed`, pose 5; `art.plain_cub`):
 the jaws thrown open at the nose (`##....##` over `.##..##.`), the head
@@ -1348,7 +1348,7 @@ hit 1 at 1.04 forward and 1.00 left for ages 3-6 (aim east; 1.08 and 1.03
 on a diagonal), hit 2 the mirror, hit 3 at 2.04 forward for ages 3-8 with
 the head out on every swing age, and every hit's last age identical to
 standing; the plain tier exactly 1.00/1.00 and 2.00 on the cardinals, 1.41
-and 2.83 on a diagonal (whole cells on both axes). The `cb07-strikes` pty row drives three Space presses through
+and 2.83 on a diagonal (whole cells on both axes). The strikes pty row drives three Space presses through
 the real input loop and reads the same numbers off the recorded journey's
 frames.
 
@@ -1362,11 +1362,11 @@ the one-word labels at column 1 of rows 1 and 3, the bar cells from
 column 9 (`HUD_BAR_COL`; the bracket column stays the map's), filled cells
 solid in the bar's colour, the rally stretch the grey stipple, the rest of
 the bar's width a dim `─` track (plain `-`) so the length reads without a
-rail. cb04b's growing width (`bar_cells`, ten points a cell) and the
-fixed-point fill stay. The water line (`Water n/cap  w drink`, cb04a) sits
+rail. #55's growing width (`bar_cells`, ten points a cell) and the
+fixed-point fill stay. The water line (`Water n/cap  w drink`, #34) sits
 on row 5 (`HUD_WATER_ROW`) straight under the stamina bar, painted last
-(cb04b's ordering, re-proven with the fills gone) and counted as a label.
-R-cb07-2: recommended A, no rails or caps at all.
+(#55's ordering, re-proven with the fills gone) and counted as a label.
+Adopted: recommended A, no rails or caps at all.
 
 **Scent** is one big number in the bottom right corner (`src/digits`): an
 original three-by-five pixel digit font. On the rich tier the pixels are
@@ -1390,7 +1390,7 @@ plain), 100 at stat 40 and scent 1234, the same at both fields, never a
 stray cell; 192 rows over both tiers, both fields, day and night, four
 scent values, three stat levels, with and without a rally.
 
-**The Ashen (item 3, after the rebase onto cb05; R-cb07-1).** `foe_health(ASHEN)` 36 → **20**, `ASHEN_DAMAGE`
+**The Ashen (item 3, after the rebase onto #54).** `foe_health(ASHEN)` 36 → **20**, `ASHEN_DAMAGE`
 22 → **14**; the back-bite doubling, the two-pursuer cap, the hearing and the stagger untouched. The
 instrument is `cub --encounter-census` (`cross.encounter`): a fresh cub (the Shingle's heart and wind, no
 flask) five cells from one posted Ashen with every other foe of the town removed, ten seeds at both fields,
@@ -1401,29 +1401,29 @@ ten seeds at each field. Before (36/22): Book-II fells it in 94 ticks losing 0 o
 no-parry fells it in 62 ticks losing 12 (one blow of 22 less the rally's regain). After (20/14): Book-II 70
 ticks, 0 lost; no-parry 38 ticks, 0 lost — the blow that landed at 36 now never lands before the third bite
 fells it, and a blow that does land costs 14 (27 %) where it cost 22 (42 %). The scripted cub was never in
-danger either way, as cb05 found; the maintainer's losses are a human's, and the numbers cut what a missed
-parry costs. cb05's crossing census stays ten of ten at both fields and its hitbox audit green; the boss
+danger either way, as #54 found; a player's losses are a human's, and the numbers cut what a missed
+parry costs. #54's crossing census stays ten of ten at both fields and its hitbox audit green; the boss
 census stays 400 of 400.
 
-**The walker, two rules (cb07).** A tick spent fighting in place is not a still tick: a strike blocked on
-both axes (a foe ahead, a wall beside) leaves the cub exactly where it stood, and cb04b's quarter-cell
+**The walker, two rules (#56).** A tick spent fighting in place is not a still tick: a strike blocked on
+both axes (a foe ahead, a wall beside) leaves the cub exactly where it stood, and #55's quarter-cell
 carry had hidden that the walker's thirty-still-ticks replan fired in the middle of a fight; a passive walk
 (never biting) against a foe is still stuck and replans round the body. A strike at a foe in reach aims at
 the eight-way direction nearest the foe's bearing (`walker.aim_at`), not at the per-axis quarter-cell
 arrows, which pressed a diagonal at a foe a little to one side and put hit 1's slanted cone past it — with
 the strikes easing back to the same point every time, that miss repeated for the whole budget (seed 1 of
-the crossing, `notes/cb07-evidence/ashen/crossing-trace-seed1-stall.txt`). `cub --crossing-trace SEED
+the crossing, the record in the history at commit fc952a1). `cub --crossing-trace SEED
 FIELD` narrates a crossing while a foe is within two cells (`walker.walk_narrated`). The cone test itself
-is cb08's (the hit test moving to the foe's body).
+is #61's (the hit test moving to the foe's body).
 
-**The three rulings, each a one-line switch, recommendation A built.** R-cb07-3 `art.HUD_WATER_LINE`
+**The three rulings, each a one-line switch, recommendation A built.** The water line, `art.HUD_WATER_LINE`
 (A true: the water line on the play HUD; B: the debug line alone — `hud_text` carries health, stamina,
-scent, rally and water either way). R-cb07-4 `digits.PLAIN_DIGITS_TALL` (A true: the 3x5 `#` font, five
+scent, rally and water either way). The plain digits, `digits.PLAIN_DIGITS_TALL` (A true: the 3x5 `#` font, five
 rows on the plain tier; B: `digits.stroke_glyph`, a three-row font of `_` and `|` strokes, the same
-width). R-cb07-5 `art.SCENT_LABEL_ALWAYS` (A true: the label stays beside four digits, fourteen columns;
+width). The scent label, `art.SCENT_LABEL_ALWAYS` (A true: the label stays beside four digits, fourteen columns;
 B: the label drops at four digits). `hud_plan_with` and `digits.plain_cells_of` take the switches as
 arguments so the B paths are tested without flipping them.
-## Hand-timed bite requests (cb11)
+## Hand-timed bite requests (#71)
 
 This supersedes the age-5 link window above, not the strike drawings,
 11/13/17-tick durations, 12/14/18 costs, hitboxes or head-shake ages.
@@ -1447,12 +1447,12 @@ long OS delay remains indistinguishable from a press (KEYS documents this).
 No persistent save fields or replay ids are added: the request queue is
 transient and deterministically reconstructed from the recorded keys.
 
-## Eight-way bodies and jaw reach (cb08)
+## Eight-way bodies and jaw reach (#61)
 
 The cub's body facing is the clockwise eighth, north0 through north-west7.
 Even eighths use the original cardinal drawing; odd eighths use the second,
 north-east drawing turned by quarters. Its16×16-pixel extent gives an8×4-cell
-body; the grown diagonal wolf is24×24 pixels,12×6 cells. Foes keep their
+body; the grown diagonal wolf is 24×24 pixels,12×6 cells. Foes keep their
 four-way drawings. Actor separation, presentation clipping and doorway
 shadows use these exact rectangles. Terrain clearance remains anchor-based:
 this change does not widen paths or close their single-file passages.
@@ -1489,22 +1489,22 @@ non-overlapping jaw stance before biting; that is a witness tactic, not a
 new player rule or a mutation of the running simulation.
 
 
-The roll keeps cb04b's distinction: without a lock, body facing follows
+The roll keeps #55's distinction: without a lock, body facing follows
 latched travel; with a lock, the body tracks the target, now in eighths.
-R-cb08-6 recommends this A reading. The B reading (body follows travel even
+The recommendation is this A reading. The B reading (body follows travel even
 while locked) is a one-line `LOCKED_ROLL_FACES_TARGET = false` change in
 `sim`; it is not selected. This does not change travel, timing or iframes.
 
 A target0.58 cell right and due south is a separate aim problem: the wrong
-SE first-strike aim96/cone85 misses under both centre and jaw/body tests;
-cardinal aim128 lands under both. The walker's quantized bearing fixes that
+SE first-strike aim 96/cone85 misses under both centre and jaw/body tests;
+cardinal aim 128 lands under both. The walker's quantized bearing fixes that
 specific case. Body intersection remains independently necessary for a
 flank whose cells enter the cone while its centre does not. Neither fix
 replaces the other generally.
 
-## cb10 — the small faults (2026-10-28)
+## #68 — the small faults (2026-10-28)
 
-- **R-cb10-1 A:** sprint is `trot_at(paw) * 8 / 5 + 1`, the smallest
+- **Adopted A:** sprint is `trot_at(paw) * 8 / 5 + 1`, the smallest
   fixed-point increment, rather than B's five percent. At paw 1 the cap
   is 128 → 129 units/tick (15 → 15.1171875 cells/s); paw 4 is 148 → 149
   (17.34375 → 17.4609375 cells/s). Drain stays 12 stamina/s.
@@ -1514,14 +1514,14 @@ replaces the other generally.
   their shorter inference. Exact modifier releases
   are still immediate. This cannot recover a modifier the terminal never
   reports, nor turn a legacy stream into physical key-up events.
-- **R-cb10-2 A:** the pink foes are hawks, not pickups. They keep airborne
+- **Adopted A:** the pink foes are hawks, not pickups. They keep airborne
   immunity during circling and the stopped-shadow tell. A parry at the
   stoop kills them; bites also kill in the low STRIKE and RETREAT phases
   (3 active ticks, 36 recovery ticks). Their unrotated body is the
   four-by-one-cell shadow on both tiers, one starting bite (8 health).
   B would make them always biteable; A is implemented. No glow-worms,
   scatter or white flash are introduced by this correction.
-- **R-cb10-3 A:** only drinking spends water. The old fox-hit path also
+- **Adopted A:** only drinking spends water. The old fox-hit path also
   decremented flasks; this was not a kill-path or decoder alias. A landed
   fox feint now takes `min(5, carried scent)` instead. B would steal
   nothing. Killing a foe never invokes drinking.
@@ -1537,67 +1537,67 @@ diagonal chords. Exact holds never use the 17-tick fallback timeout. No
 enhanced fault is reproduced by these injected fixtures; a physical
 Ghostty key capture remains needed if the report persists.
 
-## The map overhaul, 2026-10-28 (cb14, proposed)
+## The map overhaul, 2026-10-28 (#80, proposed)
 
-The maintainer's word on the second playtest (`the-maintainer-s-notes.md` items 4, 10 and 12): "We want more areas.
+The second playtest's word (its notes, items 4, 10 and 12): "We want more areas.
 The game is too short." / "Exploration is only rewarded in early levels. Only early levels have branch-off paths." /
 "Boss arenas are too small across the board." The orchestrator's proposals (`the-proposals.md` section 3) name the
 five areas, their lore, their sprites, their placement, the branches and the arenas; this section is what was built.
-Every value is proposed; every ruling is a recommendation the lane implemented, the maintainer's to change by a line.
+Every value is proposed; every decision is a recommendation that was implemented, open to change by a line.
 
-**R-cb14-1 (recommended A, implemented): the Howe has no den.** The last rest is the Hush's cold den (den 6); the
-Howe and Gravehollow are the walk to the end. **R-cb14-2 (recommended A, implemented): the Underteeth's squeeze
-is a growth gate of paw 2** (`sim.UNDERTEETH_PAW`). **R-cb14-3 (recommended A, implemented): the Hush and
-Gravehollow are two areas.** cb04 built one area (5, "Gravehollow") holding the deep wood, the cold den and the old
+**(recommended A, implemented) the Howe has no den.** The last rest is the Hush's cold den (den 6); the
+Howe and Gravehollow are the walk to the end. **(recommended A, implemented) the Underteeth's squeeze
+is a growth gate of paw 2** (`sim.UNDERTEETH_PAW`). **(recommended A, implemented) the Hush and
+Gravehollow are two areas.** #30 built one area (5, "Gravehollow") holding the deep wood, the cold den and the old
 den's arena; the proposals put the Howe "between the Hush and Gravehollow", which the bible's sections 2 and 16
 keep apart (the dark wood with the way to the old den; the old den itself). Area 5 keeps its id and the cold den
 and is the Hush (160 rows: the wood, its arena rows cut); Gravehollow is area 12 (128 rows: the stone mouth at its
 entry, the old den's bowl at row 89). B would put the Howe before area 5 unchanged, with the cold den right after
-the stone mouth, which is what the maintainer's "a den here makes the end easier" refuses. **R-cb14-4 (recommended
-A, implemented): the lookout's reveal is a schematic**, not a zoomed render: for sixty ticks the frame shows the
+the stone mouth, which is what the playtest's "a den here makes the end easier" refuses. **(recommended
+A, implemented) the lookout's reveal is a schematic**, not a zoomed render: for sixty ticks the frame shows the
 whole of Thornmere as a climbing line of stations, the areas' names fading in four ticks apart where they lie, the
 Underteeth under the Teeth, the cub's area marked (B, a true pulled-back render of the terrain, is a renderer the
-engine lacks). **R-cb14-5 (recommended A, implemented): the alcove guards stand on top of R-cb05-4's band** in the
+engine lacks). **(recommended A, implemented) the alcove guards stand on top of the adopted band** in the
 Teeth, the Shallows and the Hush (`wide.FOES_LATE_MAX` 12 -> 14); the new areas hold their guards alone (3..6,
-`FOES_NEW_MIN/MAX`) until cb18 fills their tables. **R-cb14-6 (recommended A, implemented at the rebase onto
-cb15): the alcoves' pine, shard and tuft are cb15's items**: a dug alcove gives `pouch.PINE`, `ICE` or `TUFT`
-through `sim.give_item`, or leaves it on the ground at the cache when the stack is full, as cb15 does for marrow
-and yarrow (B, the scent placeholder of 30 kept until a later lane, is the other choice; the maintainer's to
-overturn). The area and standing-stone lines are registered in the found-lore list by cb15's landmark path
+`FOES_NEW_MIN/MAX`) until #86 fills their tables. **(recommended A, implemented at the rebase onto
+#73) the alcoves' pine, shard and tuft are #73's items**: a dug alcove gives `pouch.PINE`, `ICE` or `TUFT`
+through `sim.give_item`, or leaves it on the ground at the cache when the stack is full, as #73 does for marrow
+and yarrow (B, the scent placeholder of 30 kept until later work, is the other choice; open to
+overturn). The area and standing-stone lines are registered in the found-lore list by #73's landmark path
 (`sim.hazards_step`, within four cells), the alcove lines by its dig path.
 
 **The graph** (`forest.AREAS` 13, `EDGES` 20): Shingle - Cinderwick - Bramblehold - **the Stand** (7) - Larkmeadow -
 **the Burn** (8) - the Teeth - **the Mere** (9) - the Shallows - the Hush (5) - **the Howe** (11) - **Gravehollow** (12),
 with **the Underteeth** (10) a branch from the Teeth (edge 18, the sett at row 72 west of the route) out into the
-Hush (edge 19, the roots at row 40 west). Path edges 10..14 are the new areas' ways on; cb02's edge 1 now leads
+Hush (edge 19, the roots at row 40 west). Path edges 10..14 are the new areas' ways on; #14's edge 1 now leads
 Bramblehold into the Stand, 4 Larkmeadow into the Burn, 5 the Teeth into the Mere. Shortcuts: the scree (edge 15,
 bit 16: from the Stand's west at row 60 down to Bramblehold's east at row 212, beside the split roots), the dry
 streambed (16, bit 32: the Burn's east at row 40 to Larkmeadow's east at row 250), the log raft (17, bit 64: the
 Mere's west at row 190 to the Teeth's east at row 200), the sett (18, bit 128), the roots (19, bit 256); each opens
-from the new area's side with `r`, then both ways (`SHORTCUTS_ALL` 511). cb02's hedge, ledge and shallows become
-chords that skip the Stand, the Burn and the Mere. A cb14 mouth carves its own curved run from the route
-(`forest.mouth_run`); cb02's row-22 band is untouched in its five areas.
+from the new area's side with `r`, then both ways (`SHORTCUTS_ALL` 511). #14's hedge, ledge and shallows become
+chords that skip the Stand, the Burn and the Mere. A #80 mouth carves its own curved run from the route
+(`forest.mouth_run`); #14's row-22 band is untouched in its five areas.
 
 | area | length | den (row) | gate at its far end | shortcut back | alcoves (bits) |
 |---|---|---|---|---|---|
 | the Stand (7) | 224 | 12 the root hollow (96..99) | the windthrown pine: three rows, open only to a sneaking cub | the scree | 3 (34..36) |
 | the Burn (8) | 224 | 13 the kiln (112..115) | the burnt oak: a lunge within four cells pushes it over (`gates` bit 1) | the streambed | 3 (37..39) |
-| the Mere (9) | 224 | 14 the dry island (104..107) | none (the heron is cb18's) | the raft | 3 (40..42, over the water as reed causeways) |
+| the Mere (9) | 224 | 14 the dry island (104..107) | none (the heron is #86's) | the raft | 3 (40..42, over the water as reed causeways) |
 | the Underteeth (10) | 192 | 15 the bone cache (100..103) | the sett's squeeze into it: paw 2 | it is one (the Teeth <-> the Hush) | 3 (43..45) |
-| the Howe (11) | 224 | none | the stone mouth: a lunge opens it (`gates` bit 2; the sentries are cb18's) | none | 3 (46..48) |
+| the Howe (11) | 224 | none | the stone mouth: a lunge opens it (`gates` bit 2; the sentries are #86's) | none | 3 (46..48) |
 | Gravehollow (12) | 128 | none | the end | none | 2 (49, 50) |
 | the Hush (5) | 160 (was 224) | 6 the cold den | none | the roots, from below | 3 (31..33) |
-| the Teeth (3), the Shallows (4) | 224 | as cb04 | as cb04 | as cb04, and the sett / the raft | 3 each (25..30) |
+| the Teeth (3), the Shallows (4) | 224 | as #30 | as #30 | as #30, and the sett / the raft | 3 each (25..30) |
 
 (The bit numbers are `forest.cache_bit`'s: the Teeth's 16..18, the Shallows' 19..21, the Hush's 22..24, the
 Stand's 25..27, the Burn's 28..30, the Mere's 31..33, the Underteeth's 34..36, the Howe's 37..39, Gravehollow's
-40, 41: `CACHE_BITS` 42.) Every alcove is a cb05 branch (the four shapes, a seeded order, the mouth rows scaled
+40, 41: `CACHE_BITS` 42.) Every alcove is a #54 branch (the four shapes, a seeded order, the mouth rows scaled
 to the area's length: 60/136/232 of 288 are 46/105/180 of 224) ending in a hollow or a burrow with a guard a
 tier above the area's (from the Teeth on: foxes of health `sim.ALCOVE_GUARD_HEALTH` 36, a pair, a pair and
 one) and a slot (`lore.alcove_slot`): a lore line in the middle alcove of each area (`lore.ALCOVE_FIRST`..), a
 consumable's kind in the others (yarrow, marrow, pine, a shard of ice, the mother's tuft: `lore.PINE`, `SHARD`,
-`TUFT` are cb15's pine, ice and tuft since its merge, given through `sim.give_item` or left at the cache when
-the stack is full: `sim.reward_item`, R-cb14-6). The journey's `caches` word holds every bit
+`TUFT` are #73's pine, ice and tuft since its merge, given through `sim.give_item` or left at the cache when
+the stack is full: `sim.reward_item`). The journey's `caches` word holds every bit
 (`journey.cache_limit`).
 
 **The ground** (`src/lands/lands.lu`; the kinds `terrain.NEEDLES`..`GATE`, 12..22):
@@ -1642,26 +1642,26 @@ opens the stone mouth with a lunge (`fight.walk_on`), every attempt, as a player
 (`sim.reveal_at`, `sim.revealing`); it re-arms when the cub is six cells off. Transient, never saved; the replay
 carries it through the keys.
 
-**Save schema 7** (`journey.lu`, over cb13's and cb15's schema 6): schema 5's lines, the slain line with thirteen
-masks (`forest.AREAS`), `gates N` (0..3), then cb13's `name` and `played_ms` and cb15's `items` line before the
+**Save schema 7** (`journey.lu`, over #72's and #73's schema 6): schema 5's lines, the slain line with thirteen
+masks (`forest.AREAS`), `gates N` (0..3), then #72's `name` and `played_ms` and #73's `items` line before the
 check, seventeen lines; `shortcuts` 0..511 (bit 128 needs paw 2), `caches` under 2^42, `mark_area` 0..12,
-`last_den` 0..7 and 11..15. A schema-6 file (seven masks, cb13's wrapper, cb15's items, `journey.AREAS_V5`)
+`last_den` 0..7 and 11..15. A schema-6 file (seven masks, #72's wrapper, #73's items, `journey.AREAS_V5`)
 migrates with its items, lore, name and time kept, empty masks for the six new areas and no gate opened; a
 schema-5 file the same way with name `journey` and no time; schema 4 as before; 1..3 refused by name. The
 replay's snapshot is `journey 6`: `saved-0`..`saved-210` (the thirty values, the thirteen masks, the gates,
-cb15's 167 pouch slots; slots 204..210 are events 218..224, appended); a `journey 5` snapshot (cb15: 204 values,
+#73's 167 pouch slots; slots 204..210 are events 218..224, appended); a `journey 5` snapshot (#73: 204 values,
 seven masks), `journey 4` (37) and `journey 3` (30) are still read.
 
-**The score** (`score.area_part`): the new areas and Gravehollow are `none` (the silence) until cb17; the Hush
-keeps cb04's `old-den` slot. **The NPC anchors** (cb16) are the landmarks: the lookout and the ruin (the Hermit),
+**The score** (`score.area_part`): the new areas and Gravehollow are `none` (the silence) until #84; the Hush
+keeps #30's `old-den` slot. **The NPC anchors** (#88) are the landmarks: the lookout and the ruin (the Hermit),
 the kiln (the Charcoal-burner), the causeway's post (the Ferryman), the sett (Dunmoss), Quill's perch as before.
-**The foe tables** (cb18): `sim.group_count` is 0 for the six areas; their alcove guards are foxes until then.
+**The foe tables** (#86): `sim.group_count` is 0 for the six areas; their alcove guards are foxes until then.
 
-**Measured** (fifty seeds, both fields; `notes/cb14-evidence/`): see the note's tables (the world audit's 1300
+**Measured** (fifty seeds, both fields; the record in the history at commit fc952a1): see the note's tables (the world audit's 1300
 rows, the den spacing, the foe census, the bends, the spurs, the journey's length before and after, the boss
 census, the generation and render costs).
 
-## The missing soundtracks, 2026-10-29 (cb17, proposed)
+## The missing soundtracks, 2026-10-29 (#84, proposed)
 
 `docs/SCORE.md`: fourteen original parts, a part for every area (the Teeth, the Shallows, the Hush,
 Cinderwick, the Stand, the Burn, the Mere, the Underteeth, the Howe, Gravehollow), Moonford at the end (the
@@ -1670,27 +1670,27 @@ ground (`score.moment_of`, read-only over the simulation): **the reveal** (`sim.
 the part is eight seconds and holds to its end like the sting, only a fall cutting it), **the crossing**
 (the Mere's local rows 61..163, between its sixty-row causeways), **the walk** (the Howe from its fourth
 standing stone, local row 150, to the stone mouth); a change between an area's part and its moment sounds once
-it has held 30 ticks (`score.SETTLE`). **The Hush's wait** (R-cb17-1 A): 300 ticks of the
+it has held 30 ticks (`score.SETTLE`). **The Hush's wait**: 300 ticks of the
 silence after an entry while the cold den (den 6) is unlit, then the shadows' motif; once lit, the motif at
-once. **The bank** (R-cb17-2 A): a replay's mixer holds the cues its own scenes reach, at most the engine's
-sixteen. **The prepare** (R-cb17-3 A): one part rendered, written and dropped at a time. The numbers (300
-ticks, row 150, the 60-row causeways, the parts' lengths and levels) are the maintainer's to change by play.
+once. **The bank**: a replay's mixer holds the cues its own scenes reach, at most the engine's
+sixteen. **The prepare**: one part rendered, written and dropped at a time. The numbers (300
+ticks, row 150, the 60-row causeways, the parts' lengths and levels) are open to change by play.
 
-## The NPCs, 2026-10-29 (cb16, proposed)
+## The NPCs, 2026-10-29 (#88, proposed)
 
-The maintainer's word on the second playtest (`the-maintainer-s-notes.md` item 14): "There are no NPCs like were
+The second playtest's word (its notes, item 14): "There are no NPCs like were
 originally planned. Scatter a few around the map ... propose the lore and ideas for animal / ashen human characters
 to talk to and their dialogue." The orchestrator's proposals (`the-proposals.md` section 5, the bible's sections 15
 and 16) name the nine, where they stand, their roles and their lines; this section is what was built (`src/npc`,
-the rules in `src/sim/sim.lu`'s cb16 block, the drawings in `src/folk`, the frames in `src/talk`). The lines are
-section 5's, word for word (`npc.line`); every number is proposed; every ruling is a recommendation the lane
-implemented, the maintainer's to change by a line.
+the rules in `src/sim/sim.lu`'s #88 block, the drawings in `src/folk`, the frames in `src/talk`). The lines are
+section 5's, word for word (`npc.line`); every number is proposed; every decision is a recommendation that was
+implemented, open to change by a line.
 
 | who | where (`npc.place`, per seed) | role | lines |
 |---|---|---|---|
 | Quill, the raven | Larkmeadow's perch (`LM_PERCH`), on it; after his first line, two rows north of the last den the cub rested at | sells yarrow 20, pine 50, the one tuft 600 | 4 |
 | Dunmoss, the badger | four cells east of his sett's mouth in the Teeth (`EDGE_SETT`'s portal) | "Go away." while Whisper lives; then digs the way under for 150, sells marrow 35 | 4 |
-| Ember, the fox | Bramblehold row 24 (where cb02's story bit was), then Larkmeadow row 176, then her den: the end of Larkmeadow's pocket (row 210) | warns; feints a mouthful of water; gives the first tuft | 3 |
+| Ember, the fox | Bramblehold row 24 (where #14's story bit was), then Larkmeadow row 176, then her den: the end of Larkmeadow's pocket (row 210) | warns; feints a mouthful of water; gives the first tuft | 3 |
 | the Charcoal-burner (ashen) | four cells route-side of the Burn's kiln | the fire's witness | 2 |
 | the Ferryman (ashen) | on the Mere's causeway post's patch, two cells east of the post | poles the cub to the far causeway (row 168) for 60 | 3 |
 | the Hermit (ashen) | inside the cutters' ruin at the Stand's lookout | a story (a lore line) for a marrow | 3 |
@@ -1700,7 +1700,7 @@ implemented, the maintainer's to change by a line.
 action, no arrow held; never during the lookout's reveal) with its body within `npc.BESIDE_GAP` (1) of the NPC's for
 `npc.STILL_TICKS` (20) ticks opens the speech frame on the NPC's next line: in order, one a visit, the last
 repeating (`npc.next_line`; Dunmoss holds at his first while Whisper lives). The frame pauses the forest as the
-pouch does (cb15's clock shift, `sim.resume_after_pause`). Space advances (to the wares, for a trader; otherwise it
+pouch does (#73's clock shift, `sim.resume_after_pause`). Space advances (to the wares, for a trader; otherwise it
 closes), Esc leaves. A visit ends when the cub is more than `FACE_GAP` away or leaves the area. The save keeps what
 each has said (`npc_said`, bounded by the NPC's lines).
 
@@ -1711,37 +1711,37 @@ story (`lore.HERMIT_STORY`, 32) to the found-lore list. The crossing closes the 
 route's middle from the post to row `npc.CROSS_TO` (168) in `npc.CROSS_TICKS` (90); nothing else moves, the stones
 are not stepped on, no trail is laid; the clocks move on by the whole pause at the landing.
 
-**NPCs are not foes**: none is in the foe list, the hit census (byte-identical at cb16), the foe census or the body
-audit; none is solid (R-cb16-6). A boss led to an NPC kills it (the bible's section 15): an engaged boss whose
+**NPCs are not foes**: none is in the foe list, the hit census (byte-identical at #88), the foe census or the body
+audit; none is solid. A boss led to an NPC kills it (the bible's section 15): an engaged boss whose
 body comes within `npc.BOSS_GAP` (1) of an NPC's; the save's dead mask records it. Every NPC's place stands 27 or
 more cells outside every arena (`--npc-audit`), and a boss never leaves its arena (the boss census), so today no
 boss can be led to one; the rule waits for a lane that moves either.
 
-- **R-cb16-1 (recommended A, implemented): the lost speak section 5's three lines.** cb04's Hush built no lost at
-  all (no NPC, no line; the `scene.ending.alone` hook is a name only), so B (cb04's lines) has nothing to keep.
-- **R-cb16-2 (recommended A, implemented): Ember's feint takes one mouthful of water, once**, at her Larkmeadow
+- **(recommended A, implemented) the lost speak section 5's three lines.** #30's Hush built no lost at
+  all (no NPC, no line; the `scene.ending.alone` hook is a name only), so B (#30's lines) has nothing to keep.
+- **(recommended A, implemented) Ember's feint takes one mouthful of water, once**, at her Larkmeadow
   place, before the line that says so ("That was mine. The water."); nothing when the cub carries none. It is the
-  one exception to cb10's "only drinking spends water" (R-cb10-3 A, which made the foxes' feints steal scent), and
+  one exception to #68's "only drinking spends water" (which made the foxes' feints steal scent), and
   it is told on the screen by the line and the counter. B: she steals up to five scent as the foxes do, the line
   kept as written.
-- **R-cb16-3 (recommended A, implemented): the first tuft is Ember's.** cb15's provisional tuft four cells east of
+- **(recommended A, implemented) the first tuft is Ember's.** #73's provisional tuft four cells east of
   Bramblehold's first den is gone; Ember's third line, at her den, gives it (into the pouch, or onto the cub's cell
-  with a full stack), once (`npc.TUFT_GIVEN`). A journey from before cb16 whose Bramblehold is seeded already holds
-  or held that tuft, so the migration sets the flag. B: keep cb15's ground tuft, and her den gives nothing.
-- **R-cb16-4 (recommended A, implemented): Dunmoss's dig and the paw squeeze are both the sett's gates.** The dig
-  (150 scent, after Whisper) opens the sett; the squeeze still wants paw 2 (R-cb14-2 A). A journey through the sett
-  before cb16 migrates as dug. B: the dig replaces the paw gate.
-- **R-cb16-5 (recommended A, implemented): Dunmoss's marrow costs 35**, the bible's section 15 price (section 4
+  with a full stack), once (`npc.TUFT_GIVEN`). A journey from before #88 whose Bramblehold is seeded already holds
+  or held that tuft, so the migration sets the flag. B: keep #73's ground tuft, and her den gives nothing.
+- **(recommended A, implemented) Dunmoss's dig and the paw squeeze are both the sett's gates.** The dig
+  (150 scent, after Whisper) opens the sett; the squeeze still wants paw 2. A journey through the sett
+  before #88 migrates as dug. B: the dig replaces the paw gate.
+- **(recommended A, implemented) Dunmoss's marrow costs 35**, the bible's section 15 price (section 4
   names Dunmoss as the seller and gives no price).
-- **R-cb16-6 (recommended A, implemented): NPCs are not solid.** The cub may stand on one (the one drawn over);
+- **(recommended A, implemented) NPCs are not solid.** The cub may stand on one (the one drawn over);
   making them solid would change the movement, body and narrow-passage censuses and could close a route where an
   NPC stands on it.
-- **R-cb16-7 (recommended A, implemented): Quill never perches in the Hush or the Underteeth** (his fourth line:
+- **(recommended A, implemented) Quill never perches in the Hush or the Underteeth** (his fourth line:
   "I do not go past the gate of the Hush. Nothing with wings does."; the Underteeth is a cave). A rest there leaves
   him at his last perch. B: the bible's "its last perch is the wood's den".
-- **R-cb16-8 (recommended A, implemented): the found-lore list grows to 48 slots** (CUB 8 reads up to 48 lines, a
-  CUB 7 or older at most 32): cb14's lines filled cb15's 32 and the Hermit's story is the 33rd.
-- **R-cb16-9 (recommended A, implemented): the Alone card.** The end card names *Alone* (and its last frame's line
+- **(recommended A, implemented) the found-lore list grows to 48 slots** (CUB 8 reads up to 48 lines, a
+  CUB 7 or older at most 32): #80's lines filled #73's 32 and the Hermit's story is the 33rd.
+- **(recommended A, implemented) the Alone card.** The end card names *Alone* (and its last frame's line
   says "The pack howls. You walk with what you killed.") when one of the lost was killed; the elk's half of the
   bible's rule waits for the elk's choice, which no lane has built.
 
@@ -1750,7 +1750,7 @@ boss can be led to one; the rule waits for a lane that moves either.
 given 2, the mouthful 4, the story 8, Quill's tuft sold 16); the sett's shortcut open without the dig, the mouthful
 before Ember's second line, the story before the Hermit's first or Quill's tuft before his first are corrupt. The
 replay's `journey 7` carries 239 values: journey 6's 211 with the lore slots widened by 16 and the NPCs' 12 last.
-## Six foes (cb18)
+## Six foes (#86)
 
 The new kinds are append-only after the Ashen: marten 9, ash adder 10,
 cinder moths 11, heron 12, glow-worm 13 and wisp 14. Existing pink floating
@@ -1769,10 +1769,10 @@ The adder's burn deals one health each tick for 40 ticks, including during a
 roll. Drinking or standing in water extinguishes it before its next tick;
 licking does not. The status is transient and den reset extinguishes it.
 A landed lynx swipe (its attack 0) calls the public bleeding API, the
-bible's bleeding (§5: the lynx and the shades cause it; R-cb18-2 B); a
+bible's bleeding (§5: the lynx and the shades cause it); a
 parried or dodged one starts none. The marten's landed bite steals and
 does not bleed (§6). The boss census counts a bleed tick as a damage
-event, never as a strike landed (R-cb18-4 B, below).
+event, never as a strike landed (below).
 Yarrow cures bleeding and burn; water extinguishes burn alone. Entering the
 Burn calls the already documented melt_ice hook; other entries do not.
 
@@ -1806,7 +1806,7 @@ counts move. Their cap 32 admits the 24 worms plus inherited guards, never
 changes old-area bands. New species have their stated scent rewards and
 no additional consumable roll; the marten returns its actual stolen item.
 
-**The NPCs' talk radius** (cb16's anchors, after the rebase onto it): no
+**The NPCs' talk radius** (#88's anchors, after the rebase onto it): no
 spawn of the six lies within `npc.FACE_GAP` (four) clear cells of an NPC's
 body, at any place the NPC can stand and any facing of either body. The
 NPCs never move for it; a slot search rejects such a cell as it rejects a
@@ -1819,13 +1819,13 @@ requires. The inherited Hush foes are not the six's to move: a fox pair
 stands within four cells of Fenn (rows 40-44) and one of Loam (rows
 136-140) in every world, sharing cells with them in many (gaps -4 to 3),
 and weasels at rows 74-76 come within four cells of Bracken in 58 of the
-100 (`notes/cb18-evidence/pickup/inherited-near-npcs.txt`).
+100 (the record in the history at commit fc952a1).
 
 **A decode counts the six; it never places them.** `journey.decode` holds
 each of the thirteen slain masks to the area's foe count. It used to place
 every area's foes to count them, and with the six placed in five areas and
-cb16's NPC rows decoding a dozen saves a test, two checked rows ran out of
-the step budget over cb16 (`cb16_migration_test`'s bad `npcs` lines, and,
+#88's NPC rows decoding a dozen saves a test, two checked rows ran out of
+the step budget over #88 (`cb16_migration_test`'s bad `npcs` lines, and,
 once the NPC rule read the anchors for every area, `grove_test`'s
 texture row through `sim.new`). `sim.area_foe_count` is the inherited
 foes' length plus `sim.new_foe_count` (3, 4, 1, 24 and 2 in the Stand, the
@@ -1833,27 +1833,27 @@ Burn, the Mere, the Underteeth and the Howe), the spawn census holds it to
 `area_foes` in every world and the checked suite in one; the NPC anchors
 are read only in those five areas.
 
-### R-cb18-2 — the lynx's bite and bleeding (ruled B by the orchestrator)
+### The lynx's bite and bleeding (B was chosen)
 
-Contract item 2 gives the lynx's bleeding to cb18 ("the lynx's bite bleeds
+Contract item 2 gives the lynx's bleeding to #86 ("the lynx's bite bleeds
 (the bible's intent)"); the pickup asked whether the addendum's "the lynx
 is not a new foe" took it out, and the orchestrator ruled **B** on
 2026-10-29: wired here. A landed swipe starts sixty ticks of bleeding; the
-boss census's lynx rows move by it (`notes/cb18-evidence/bleed-boss-changes.tsv`,
+boss census's lynx rows move by it (the record in the history at commit fc952a1,
 every moved row with its reason).
 
-### R-cb18-4 — the boss census's hit columns and bleeding
+### The boss census's hit columns and bleeding
 
-cb04 defined `hits0..2` and `unparryable_hits` as the strikes taken by
+#30 defined `hits0..2` and `unparryable_hits` as the strikes taken by
 attack (this file's table: "hits taken by attack"); the census counted every
 step the cub's health fell, which was the same thing until a bite could
 bleed: then each bleed tick counted as a hit of whatever attack the boss was
 in, unparryable when that attack was. Recommend **B**, implemented: the hit
-columns keep cb04's meaning (a strike that resolved that step and was not
+columns keep #30's meaning (a strike that resolved that step and was not
 parried), and an appended `damage_events` column (per world, and before
 `arena_breaches` on each `fairness` line) counts every step the health fell
 for any cause, the old counter's rule. **A** would keep the one column and
-name it damage events, changing what cb04's table means. A strike is told
+name it damage events, changing what #30's table means. A strike is told
 from a bleed tick by its size: a fall past the bleed ticks the step could
 hold (one health each) is a strike (ten at least).
 
@@ -1863,24 +1863,24 @@ the action step stood the fallen cub up, and each later bleed tick killed it
 again (twenty-six deaths in one fall of the lynx's beaten witness, the cub
 fighting on at no health between them).
 
-### R-cb18-5 — the lynx's bleeding and its answer
+### The lynx's bleeding and its answer
 
 With the bleed's deaths counted as one fall each, the lynx's sixty-tick
 bleeding left one world unwon within five lives (seed 1 at 80 columns, the
 beaten witness's own world) and 34 of 100 needing more than one life, against
-cb04's gate. The bible names the answer (§9: "the parry …, yarrow, sneaking
+#30's gate. The bible names the answer (§9: "the parry …, yarrow, sneaking
 to break its tracking"). Recommend **A**, implemented: the lynx's fixture
 (`fight.journey_at`) brings a full stack of yarrow, which grows in the
-meadow on the way (cb15), and the fighter eats one on a bleed through the
+meadow on the way (#73), and the fighter eats one on a bleed through the
 paused pouch; every world is won in one life again (`fairness lynx attempts
 1:100 … hits 107 20 32 unparryable_hits 32 … damage_events 208`). **B** would
-shorten or narrow the bleed (a balance change, the maintainer's); **C**
+shorten or narrow the bleed (a balance change, a design choice); **C**
 would let the witness and the gate admit the falls. A fighter that licks
 (still twenty ticks) was tried twice: never safe within the lynx's 18-tick
 recoveries, and backing out past its ledge range first left four worlds
-unwon (`notes/cb18-evidence/pickup/lick-trials.txt`).
+unwon (the record in the history at commit fc952a1).
 
-### R-cb18-3 — an unreturned theft on reset
+### An unreturned theft on reset
 
 Recommend **A**, implemented: the held item tag belongs to the runtime foe.
 Leaving/resting/loading resets that foe and loses an item not yet returned.
@@ -1889,26 +1889,26 @@ the nearest trunk foot when the landing/recovery bite connects; recover it
 before resetting the encounter. A full ground pool retains the tag and
 retries after space opens rather than deleting or duplicating the return.
 **B** would persist held thefts, requiring CUB 9 / journey 8 and migrations
-from the real trunk CUB 8 writer (cb16's). A keeps the existing living-foe reset rule
-and avoids extending persistent state; the final choice belongs to the maintainer; this recommendation is not a ruling.
+from the real trunk CUB 8 writer (#88's). A keeps the existing living-foe reset rule
+and avoids extending persistent state; the final choice was left open; this recommendation is not a decision.
 
 Burn/flash, held theft, branch progress and attack modes are transient;
-save/load resets them. CUB 8 (cb16's: CUB 7's lines and the `npcs` line),
-journey 7's 239 values and the 48 lore slots stay unchanged; cb18 adds no
+save/load resets them. CUB 8 (#88's: CUB 7's lines and the `npcs` line),
+journey 7's 239 values and the 48 lore slots stay unchanged; #86 adds no
 saved state. Existing masks keep old guard ordinals; new foes append.
-(Superseded for the held theft by cb19, below: the maintainer ruled **B**.)
+(Superseded for the held theft by #93, below: **B** was chosen.)
 
-## The three rulings (cb19, 2026-11-01)
+## The three rulings (#93, 2026-11-01)
 
-The maintainer's rulings on cub#89 ("Apply the spacing rule to every foe"),
-cub#91 (A) and R-cb18-3 (B), and cub#90's flaky row. Every ruling below is a
-recommendation the lane implemented, the maintainer's to change by a line.
+The decisions on cub#89 ("Apply the spacing rule to every foe"),
+cub#91 (A), the unreturned theft (B), and cub#90's flaky row. Every decision below is a
+recommendation that was implemented, open to change by a line.
 
 ### Every foe's spawn keeps the NPCs' talk radius (cub#89 A)
 
-cb18's rule for its six (`sim.folk_gap` more than `npc.FACE_GAP`, four clear
+#86's rule for its six (`sim.folk_gap` more than `npc.FACE_GAP`, four clear
 cells, at any place and facing of either body) holds for every foe's spawn,
-the inherited ones included (`sim.inherited_area_foes_as`). **R-cb19-1
+the inherited ones included (`sim.inherited_area_foes_as`). **Adopted
 (recommended A, implemented): a displaced foe moves along its own route,
 never deleted**, keeping its area, kind, count and ordinal (the slain masks
 index it): a route group moves together, by the fewest rows from where the
@@ -1918,7 +1918,7 @@ a branch's guards step together along their branch, back toward the route
 first; a guard with no route (the coast's alcove fox, a yard's Ashen) takes
 the nearest open cell that keeps it. A foe that keeps the gap does not move
 by a cell, and a boss is never moved (every NPC stands 27 and more cells
-outside every arena, cb16's npc audit; the census measures bosses too). The
+outside every arena, #88's npc audit; the census measures bosses too). The
 decode's count is the unspaced placement's (the rule moves, never adds).
 
 `cub --foe-npc-census` measures every foe of `sim.area_foes` (16,600 over 50
@@ -1926,8 +1926,8 @@ seeds, both fields, 13 areas) against every NPC that can stand in its area,
 prints a row a foe inside the gap, a row a world with its nearest gap and a
 row a moved foe (from, to, the gap before and after), and ends on its
 verdict; the gameplay gate requires it. At cub `c8669f2c`: RED, 560 foes
-inside the gap, the nearest -4, the very rows of cb18's probe
-(`notes/cb18-evidence/pickup/inherited-near-npcs.txt`), all in the Hush: a
+inside the gap, the nearest -4, the very rows of #86's probe
+(the record in the history at commit fc952a1), all in the Hush: a
 fox pair by Fenn (rows 40-44) and one by Loam (136-140) in every world, the
 weasel trio by Bracken (74-76) in 58. With the rule: green, 574 foes moved
 (the 560 and the group-mates that move with them), all in the Hush, the
@@ -1939,7 +1939,7 @@ boss census only the alpha's rows (its fighter walks the Hush from the cold
 den): `fairness alpha attempts 1:100 ... hits 107 0 0 ... damage_events 107
 arena_breaches 0` (89 before), every world still won in one life. The cases
 whose walks cross the Hush are regenerated by their generators and their
-goldens move by "foe moved by the gap" alone (`notes/cb19-the-three-rulings.md`).
+goldens move by "foe moved by the gap" alone (the note in the history at commit fc952a1).
 
 ### An old save never stops the start (cub#91 A, cub#50)
 
@@ -1954,7 +1954,7 @@ name removed: a second is `-old-2`, a third `-old-3`), the line says what
 was done, the title shows it in the card's lower rows and its key lands on
 New journey; nothing is deleted. A `--save NAME` that is itself too old is
 kept as `NAME.cubN-old` the same way and the journey starts new at its
-name. **R-cb19-5 (recommended A, implemented): a save from a newer cub is
+name. **(recommended A, implemented) a save from a newer cub is
 never renamed**, only left in place with one named warning (a newer cub can
 still read it); a `--save NAME` from a newer cub, or a corrupt one, is
 refused by its sentence. Every save refusal is a sentence
@@ -1963,7 +1963,7 @@ the version found, the versions this cub reads and what to do, the error's
 name kept in brackets at the end; the Load page wraps it over up to eight
 lines. CUB 4 to CUB 8 migrate as before.
 
-### The marten keeps what it stole (R-cb18-3 B)
+### The marten keeps what it stole
 
 An unreturned theft is the journey's (`sim.thefts`, one slot for each of the
 Stand's three martens by its spawn: its rank among the area's martens): the
@@ -1972,14 +1972,14 @@ landing bite that takes an item records it, and every reset of the Stand
 (`sim.apply_thefts`); the cub's bite drops it at the trunk's foot as before
 and clears the slot. The save is CUB 9 (a `thefts` line after `npcs`) and
 the replay `journey 8` (242 values); a CUB 8 reads holding no theft. A test
-arena's marten keeps cb18's transient tag. **R-cb19-2 (recommended A,
-implemented): how the cub can tell**: the stolen item's own glyph and
+arena's marten keeps #86's transient tag. **(recommended A,
+implemented) how the cub can tell**: the stolen item's own glyph and
 colour one cell ahead of the marten's head on the rich tier, a bold `+` in
 the item's colour on the plain (`inventory.carried`, `art.carry_cell`), up
-its trunk too (the art study's `marten-carry` sheets, both tiers). **R-cb19-3
+its trunk too (the art study's `marten-carry` sheets, both tiers). **Adopted
 (recommended A, implemented): a marten already holding an item cannot steal
-a second**; its bite does its plain damage (cb18's `marten_steal` already
-returned). **R-cb19-4 (recommended A, implemented): a marten dead of
+a second**; its bite does its plain damage (#86's `marten_steal` already
+returned). **(recommended A, implemented) a marten dead of
 anything else drops its item as when bitten** (`new_foe_status`'s rule,
 which now clears the slot too). `cub --make-theft-proof` is the witness
 (REPLAY.md).
@@ -1990,7 +1990,7 @@ The row typed by wall clock: `?` to skip the opening with a 0.15 s settle,
 then the chord and Space. The nightly 41194607711's `plain-e.trace` shows the
 game's first traced tick reading five bytes at once (`?`, the arrow and
 Space) while the opening was still active, so the scene's skip swallowed
-the Space. Every injection now waits on the game's own trace, as cb11's
+the Space. Every injection now waits on the game's own trace, as #71's
 tick-paced rows do: the skip consumed and the opening over before the chord,
 the chord's consuming tick before its action is read, each combo link pressed
 at the strike's second traced tick (the earliest a legacy Space is not a
@@ -2004,4 +2004,4 @@ combo; a fresh combo waits the grace out, or its first press would continue
 the old one). Beside eight loops on the row's one CPU trunk's row was red 18
 of 20, and 20 of 20 in a second job; there the game itself falls about 0.7 s
 behind through every strike, so no injector can chain a legacy link, and the
-proof's stall is lighter (three and two loops, cb19's note).
+proof's stall is lighter (three and two loops, #93's note).

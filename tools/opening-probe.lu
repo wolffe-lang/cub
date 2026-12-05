@@ -1,5 +1,5 @@
 //! member: false
-//! cb06 measurement: every shot at 200x60, render plus terminal diff.
+//! #49 measurement: every shot at 200x60, render plus terminal diff.
 
 use art
 use clock

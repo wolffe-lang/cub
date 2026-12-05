@@ -1,6 +1,6 @@
 //! member: false
 //!
-//! The three strikes, visible (cb07): the strike census's rows hold each
+//! The three strikes, visible (#56): the strike census's rows hold each
 //! hit's drawn body against the standing body at every age. The peaks are
 //! whole cells held for ticks a person sees; the third hit's head leaves
 //! the body on both swings. The checked machine's step budget holds a

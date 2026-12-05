@@ -113,7 +113,7 @@ def check(binary):
         _, skipped, _ = run(binary, 'opening-skip', tier)
         assert skipped[100]['scene'] == 1 and skipped[101]['scene'] == 0
         _, journey, enemies = run(binary, 'world-return', tier)
-        assert {s['area'] for s in journey.values()} == {0, 6, 1, 7, 2}  # through Cinderwick (cb05) and the Stand (cb14)
+        assert {s['area'] for s in journey.values()} == {0, 6, 1, 7, 2}  # through Cinderwick (#54) and the Stand (#80)
         final = journey[max(journey)]
         assert final['area'] == 0 and final['shortcuts'] == 3 and final['deaths'] == 1 and not final['mark']
         assert any(s['area'] == 1 and s['mark_area'] == 2 and s['mark'] for s in journey.values()), 'no cross-area death'
@@ -158,7 +158,7 @@ ENCOUNTERS = ('bite', 'parry', 'dodge', 'weasel-retreat', 'fox-feint', 'natural-
 
 
 def bodies(binary):
-    """cb02c: no body inside another's drawing, no foe touching the cub out
+    """#23: no body inside another's drawing, no foe touching the cub out
     of a bite's reach, no foe inside another; over every real-key script as
     recorded, then fifty seeds at both sizes (a swarm from behind and the
     encounter scripts' keys in each world)."""
@@ -213,7 +213,7 @@ def tells(rows):
 
 
 def bosses(binary):
-    """cb04: the four bosses on their real-key scripts, in both tiers: every
+    """#30: the four bosses on their real-key scripts, in both tiers: every
     parryable telegraph at least the parry window, phase two at half health,
     the beaten bit and shortcut in the state, the end after the alpha."""
     for tier in ('rich', 'plain'):
@@ -246,9 +246,9 @@ def bosses(binary):
         card = next(t for t, s in states.items() if s['scene'] == 3)
         assert final['end'] == 1 and final['bosses'] == 15, final
         assert final['scene'] == 0 and max(states) > card, 'r did not keep the game playing'
-        # Foe kinds: 1 fox, 2 hawk, 5 lynx, 6 elk, 7 alpha. cb14: the Hush is
+        # Foe kinds: 1 fox, 2 hawk, 5 lynx, 6 elk, 7 alpha. #80: the Hush is
         # area 5 (its foxes), Gravehollow 12 (the alpha), and the five new
-        # areas hold their fox guards until cb18's foes.
+        # areas hold their fox guards until #86's foes.
         for name, area, kinds in (('crags', 3, {1, 5}), ('river', 4, {2, 6}), ('hush', 5, {1}),
                                   ('gravehollow', 12, {1, 7}), ('stand', 7, {1}), ('burn', 8, {1}),
                                   ('mere', 9, {1}), ('underteeth', 10, {1}), ('howe', 11, {1})):
@@ -264,7 +264,7 @@ def bosses(binary):
 
 
 def ghosts(binary):
-    """cb04: a death's trailer matches the sim frame for frame; the committed
+    """#30: a death's trailer matches the sim frame for frame; the committed
     archive draws a ghost; an empty archive, or another world's, draws none."""
     import shutil
     import tempfile
@@ -316,7 +316,7 @@ def ghosts(binary):
 
 
 def fairness(binary):
-    """cb04: the census on the shipping binary, its summary kept for the note."""
+    """#30: the census on the shipping binary, its summary kept for the note."""
     p = subprocess.run([str(binary), '--boss-census'], capture_output=True, text=True)
     (OUT / (Path(binary).parent.name + '-boss-census.txt')).write_text(p.stdout + p.stderr)
     assert p.returncode == 0, ('boss census', p.returncode, p.stdout[-600:])
@@ -422,12 +422,12 @@ def paths_doors_rest(binary):
     routes = collections.defaultdict(list)
     for row in csv.DictReader(io.StringIO(census.stdout)):
         r = {k: int(v) for k, v in row.items()}
-        # The route's own width (path 0): a branch is narrower by design (cb05's
-        # half width 3), and from the Teeth on every area carries three (cb14).
+        # The route's own width (path 0): a branch is narrower by design (#54's
+        # half width 3), and from the Teeth on every area carries three (#80).
         if r['path'] == 0:
             widths[r['area']].append(r['width'])
         routes[tuple(r[k] for k in ('seed', 'field', 'area', 'path'))].append(r)
-    # cb14: thirteen areas; the Mere's causeway and the Underteeth's tunnel are narrow (3..4 half), the rest 4..6.
+    # #80: thirteen areas; the Mere's causeway and the Underteeth's tunnel are narrow (3..4 half), the rest 4..6.
     for area, minimum in enumerate((7, 9, 9, 7, 9, 9, 9, 9, 9, 7, 7, 9, 9)):
         assert statistics.median(widths[area]) >= minimum, ('path median lost two-cell widening', area)
         turns = samples = 0
@@ -442,7 +442,7 @@ def paths_doors_rest(binary):
                     turns += bool(sign and direction != sign and row['at'] - last_at <= 3)
                     sign, last_at = direction, row['at']
         assert turns * 40 <= samples, ('jaggedness exceeds 0.25 reversals per ten samples', area)
-    # Thirteen areas, twenty edges and the longer routes (cb14; cb05's seven areas and ten edges gave
+    # Thirteen areas, twenty edges and the longer routes (#80; #54's seven areas and ten edges gave
     # 1792000 and 331000): 3584000 doorway rows (eight facings) and 562600 foe frames, every one checked.
     for flag, marker in (('--doorways-audit', 'total 3584000 misses 0'),
                          ('--foes-audit', 'frames 562600 omitted_frames 0')):
@@ -467,7 +467,7 @@ def den_memory(binary):
     assert census.returncode == 0 and '100 journeys failures 0 skips 0' in census.stdout, 'den-memory census revived foes'
     for tier in ('rich', 'plain'):
         _, states, foes = run(binary, 'den-memory', tier)
-        # The gate opens on Cinderwick since cb05: the path's return from the
+        # The gate opens on Cinderwick since #54: the path's return from the
         # town and the log's return from Bramblehold.
         departures = [(t, v) for t, v in states.items() if t + 1 in states and v['area'] == 0 and states[t + 1]['area'] != 0]
         returns = [t for t, v in states.items() if t > 1 and v['area'] == 0 and states[t - 1]['area'] != 0]
@@ -567,7 +567,7 @@ def validate_new_foe_spawns(text):
     counts = {7: (3, 0, 0, 0, 0, 0), 8: (0, 2, 2, 0, 0, 0),
               9: (0, 0, 0, 1, 0, 0), 10: (0, 0, 0, 0, 24, 0),
               11: (0, 0, 0, 0, 0, 2)}
-    # cb16's NPCs: the last line is the talk-radius verdict, no spawn of
+    # #88's NPCs: the last line is the talk-radius verdict, no spawn of
     # the six within four clear cells of an NPC at any place or facing.
     assert re.match(r'new-foe-npc-gap: green, 3400 spawns over 50 seeds at both fields, '
                     r'the nearest \d+ clear cells from an NPC \(talk radius 4\)$', lines[-1]), \
@@ -617,7 +617,7 @@ def new_foes(binary):
 
 
 def validate_foe_npc_census(text):
-    """cb19 (cub#89 A): every foe's spawn, the inherited ones included, keeps
+    """#93 (cub#89 A): every foe's spawn, the inherited ones included, keeps
     more than the talk radius (4 clear cells) from every NPC, in every one of
     the hundred worlds; no foe in the gap, every moved foe beyond it."""
     lines = text.splitlines()
@@ -652,7 +652,7 @@ def foe_spacing(binary):
 
 
 def validate_theft_proof(text):
-    """cb19 (R-cb18-3 B): the theft witness reached every milestone in order,
+    """#93: the theft witness reached every milestone in order,
     held the item across the death and replays to the same."""
     lines = text.splitlines()
     m = re.search(r'^theft-replay: slot (\d) theft (\d+) death (\d+) wake (\d+) held 1 returned (\d+) '

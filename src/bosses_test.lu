@@ -1,6 +1,6 @@
 //! member: false
 //!
-//! cb04, the bosses: four big bodies on cb02c's rules, each holding its
+//! #30, the bosses: four big bodies on #23's rules, each holding its
 //! arena, with telegraphed attacks whose windups are at least the parry
 //! window (the one unparryable attack beaten by a dodge), a second phase
 //! at half health, poise, the alpha's mirrored guard, a beaten state the
@@ -98,9 +98,9 @@ fn test_cb04_every_telegraph_is_at_least_the_parry_window() {
     assert(sim.trot_at(1) * 15 >= 3 * sim.FP, "a dodge fits in the tell")
 }
 
-// One boss a test since cb16: the four in one test had used the checked
-// machine's whole step budget, and cb16's NPC step (a box test a tick)
-// tipped it over; the rule and the ticks are cb04's, unchanged.
+// One boss a test since #88: the four in one test had used the checked
+// machine's whole step budget, and #88's NPC step (a box test a tick)
+// tipped it over; the rule and the ticks are #30's, unchanged.
 fn boss_stays_in_its_arena(kind: int) {
     // The cub stands outside the arena, three cells past its edge, in the
     // boss's sight; the boss hunts it to the edge and no further, two
@@ -281,7 +281,7 @@ fn test_cb04_a_beaten_boss_stays_beaten_and_opens_its_shortcut() {
     let text = journey.encode(s)
     let back = journey.decode(text, 80, 24) else |e| { assert(false, "save {e}"); return }
     assert(back.bosses == 2 && sim.shortcut_open(back, 7), "beaten in the save, the ledge open")
-    // An unbeaten boss heals to full at a rest (R-cb04-3 A).
+    // An unbeaten boss heals to full at a rest.
     var t = arena_with(sim.ELK, 1)
     t.foes[0].health = 10
     let (ex, ey) = forest.den_position(t.seed, 5)
@@ -318,10 +318,10 @@ fn test_cb04_the_alpha_turns_a_bite_and_hops_a_lunge() {
 }
 
 fn test_cb04_the_health_bar_shows_while_the_boss_is_engaged() {
-    // The bar is the boss's alone (R-cb04-2 A): drawn while the boss is
+    // The bar is the boss's alone: drawn while the boss is
     // engaged (the cub in the arena, or within four cells of it, as at
     // the arena's mouth under a charge); the next test has it gone when
-    // the cub has left (one frame a test since cb14: the ford's cells
+    // the cub has left (one frame a test since #80: the ford's cells
     // carry three alcove branches on the checked machine's budget).
     var s = arena_with(sim.ELK, 1)
     s.foes[0].engaged = true
@@ -368,7 +368,7 @@ fn test_cb04_the_health_bar_follows_the_cub_to_the_arena_mouth() {
 }
 
 fn test_cb04_bosses_are_the_drawings_and_never_overlap_the_cub() {
-    // The bodies rule (cb02c) holds for the big bodies: a boss hunting a
+    // The bodies rule (#23) holds for the big bodies: a boss hunting a
     // standing cub stops on the ring, in a bite's reach, never inside.
     var kind = sim.BOAR
     while kind <= sim.ALPHA {

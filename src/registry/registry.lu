@@ -189,7 +189,7 @@ fn update(index: str, path: str, s: sim.Sim, name: str, stamp: int) -> () ! Erro
     write(index, next)?
 }
 
-/// What the first-run legacy import did (cb19, cub#91 A): `NOTICE_NONE`,
+/// What the first-run legacy import did (#93, cub#91 A): `NOTICE_NONE`,
 /// `NOTICE_LEFT` (a legacy save it could not read, left where it is,
 /// unregistered) or `NOTICE_KEPT` (the default save too old for this build,
 /// kept beside itself as `save.cubN-old`); `text` the one line that says so,
@@ -238,7 +238,7 @@ pub fn keep_old(path: str, version: int) -> str {
 
 /// A save older than this build reads (CUB 1 to CUB 3) kept beside itself
 /// as `NAME.cubN-old` (`keep_old`) so a new journey can start at its name
-/// (cb19, cub#91 A (b), and the coordinator's ruling for `--save NAME`):
+/// (#93, cub#91 A (b), and the coordinator's ruling for `--save NAME`):
 /// `NOTICE_KEPT` and its line (the file, the version found, the versions
 /// this cub reads, what was done); `NOTICE_NONE` for any other file, which
 /// is left as it is for its reader to name.
@@ -257,13 +257,13 @@ pub fn keep_if_too_old(path: str) -> Notice {
 }
 
 /// First-run legacy import is non-destructive and does not keep stealing
-/// Continue; it never stops the start (cb19, cub#91 A): whatever the legacy
+/// Continue; it never stops the start (#93, cub#91 A): whatever the legacy
 /// `~/.cub/save` holds, `--save NAME` or not. A legacy save it cannot read
 /// stays where it is, unregistered, and the notice's one line names the
 /// file, the version found, the versions this cub reads and what was done;
 /// with `default_start` (no `--save`) a save older than this build reads is
 /// kept as `save.cubN-old` instead (`keep_if_too_old`) and the title offers
-/// a new journey; a save from a newer cub is never renamed (R-cb19-5 A).
+/// a new journey; a save from a newer cub is never renamed.
 /// Nothing is deleted.
 pub fn migrate(base: str, default_start: bool) -> Notice {
     let none = Notice { kind: NOTICE_NONE, text: "", kept: "" }
@@ -316,7 +316,7 @@ fn left(path: str, why: str) -> Notice {
     }
 }
 
-/// The sentence a failed registration or index read gets (cb19): a save
+/// The sentence a failed registration or index read gets (#93): a save
 /// refused by name goes to `journey.refusal` (the file, the version found,
 /// the versions this cub reads, what to do); the index's own failures name
 /// the index and what to do. `path` is the save, `index` the saves list.

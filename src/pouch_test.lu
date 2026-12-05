@@ -127,8 +127,8 @@ fn test_cb15_caps_and_full_pickup_refusal() {
     assert(sim.pickup_item(mut s) && s.pouch.pickups.len == 1, "full stack leaves ground item")
 }
 
-// cb15's provisional tuft (four cells east of Bramblehold's first den) is
-// Ember's since cb16 (R-cb16-3 A): her den holds the first tuft and her
+// #73's provisional tuft (four cells east of Bramblehold's first den) is
+// Ember's since #88: her den holds the first tuft and her
 // third line gives it (`npc_test`); Bramblehold seeds its six marrow alone.
 fn test_cb16_bramblehold_seeds_six_marrow_and_the_first_tuft_is_embers() {
     var s = quiet()

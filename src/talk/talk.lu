@@ -1,8 +1,8 @@
 //! talk — the NPCs in the field, the speech frame and the trade list
-//! (cb16). The frame is cb02's cutscene register (the opening's bone text
+//! (#88). The frame is #14's cutscene register (the opening's bone text
 //! on the forest's dark) in a box over the bottom of the paused field: the
 //! speaker's name, the one line, and what Space and Esc do. The trade list
-//! is the inventory's pattern (cb15): a panel over the paused field, the
+//! is the inventory's pattern (#73): a panel over the paused field, the
 //! wares by row with their prices in scent and what the pouch holds, a
 //! cursor the arrows move, Space buying, Esc leaving; the scent carried and
 //! the last purchase's answer under the list. Both tiers.

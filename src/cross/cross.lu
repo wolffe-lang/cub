@@ -1,4 +1,4 @@
-//! cross — Cinderwick's second-pass instruments (cb05, item 8): the
+//! cross — Cinderwick's second-pass instruments (#54, item 8): the
 //! crossing census (a scripted cub with the Shingle's health and no flask
 //! walks the lane from the gate to the cold hearth, biting what it meets
 //! and parrying an Ashen's blow, never rolling: Book-II play) and the
@@ -17,7 +17,7 @@ use walker
 /// Seeds the crossing census walks at each field.
 pub const CROSSING_SEEDS: int = 10
 
-/// The seeds that must survive at each field (R-cb05-5's bar: nine of ten).
+/// The seeds that must survive at each field (the adopted bar: nine of ten).
 pub const CROSSING_BAR: int = 9
 
 /// A fresh cub at Cinderwick's thorn throat: the Shingle's heart, no
@@ -86,7 +86,7 @@ pub fn crossing() -> int {
 }
 
 /// `--crossing-trace SEED FIELD`: one crossing, narrated by the walker
-/// while a foe is within two cells (cb07's instrument for a stall).
+/// while a foe is within two cells (#56's instrument for a stall).
 pub fn crossing_trace(seed: int, field: int) -> int {
     var s = fresh_cub(seed, field)
     var r = replay.new(seed, 1, field, 24)
@@ -297,7 +297,7 @@ pub fn town_map(seed: int, field: int) -> int {
 }
 
 /// Seeds the encounter census fights at each field, and how many must
-/// come out under the bar (cb07, R-cb07-1: nine of ten).
+/// come out under the bar (#56, adopted: nine of ten).
 pub const ENCOUNTER_SEEDS: int = 10
 
 /// The bar: at most this share of `health_max` lost to one Ashen.
@@ -306,7 +306,7 @@ pub const ENCOUNTER_LOST_PERCENT: int = 35
 /// Seeds that must stay under the bar at each field.
 pub const ENCOUNTER_BAR: int = 9
 
-/// The one-Ashen encounter census (cb07, item 3): a fresh cub (the
+/// The one-Ashen encounter census (#56, item 3): a fresh cub (the
 /// Shingle's heart and wind, no flask) stands five cells from one posted
 /// Ashen, every other foe of the town removed (a disclosed fixture: one
 /// encounter, not the lane), and fights it with Book-II play — the

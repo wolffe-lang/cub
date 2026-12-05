@@ -1,9 +1,9 @@
 # cub's replay file
 
-## Pouch checkpoints (cb15, CUB 6 / journey 5; cb14's CUB 7 / journey 6 below)
+## Pouch checkpoints (#73, CUB 6 / journey 5; #80's CUB 7 / journey 6 below)
 
 Key ids0..36 and numeric event ids0..50 are unchanged. `inventory` is
-appended key37. A new initial `journey 5` carries204 numeric slots: the
+appended key 37. A new initial `journey 5` carries204 numeric slots: the
 previous37 followed by pine, ice, tuft, tuft-use count, seeded-area mask,
 lore count, ground count,32 padded lore-id-plus-one slots, then128 padded
 packed pickups. New saved slots37..203 are appended numeric events51..217;
@@ -55,8 +55,8 @@ the numeric events, the `# score` comment). cub's words in it are its vocabulary
 | `q` | `quit` |
 | Esc | `release` |
 | 1–5 (inert, retained for old recordings) | `heart`, `wind`, `fang`, `paw`, `nose` |
-| Enter at rest | `confirm` (new id27; earlier ids unchanged) |
-| `m` | `mute` (cb03: the music off and on; inert in the simulation) |
+| Enter at rest | `confirm` (new id 27; earlier ids unchanged) |
+| `m` | `mute` (#24: the music off and on; inert in the simulation) |
 | Ctrl-C (legacy byte or enhanced key/modifier) | `interrupt` |
 
 Every key is recorded. Numeric `health N` and `scent N` events are explicit
@@ -86,14 +86,14 @@ The `heavy` event names the `s` fallback attack (2026-10-25). Space remains
 combo key. Recent arrows and lock are sampled in event order, so records
 retain the order of same-tick movement and attack events.
 
-## Death and counter presentation (cb12)
+## Death and counter presentation (#74)
 
 No replay word, id, journey field or save field changes. The fatal tick still
 writes the mark and the death archive immediately. The post-fade `FALLEN` card
 and reversed opening eyes are a deterministic part of the fall state; skip keys
 are ordinary recorded keys, consumed after the twenty-tick word hold. Without
-a skip wake moves from death age30 to381. Old files parse unchanged but use the
-new scene timing, as they do for the cb06 opening. Production `--replay` follows
+a skip wake moves from death age 30 to 381. Old files parse unchanged but use the
+new scene timing, as they do for the #49 opening. Production `--replay` follows
 only recorded keys, including the full card when no skip was recorded.
 
 Headless `--script` is a fixture harness: by default it injects an ordinary skip
@@ -112,7 +112,7 @@ row compares every batch byte-for-byte with a `--replay` run sampled differently
 
 ## Connected-journey events (schema 1)
 
-`opening 1` starts the timed Moonford opening (900 ticks since cb06). `skip` is any decoded
+`opening 1` starts the timed Moonford opening (900 ticks since #49). `skip` is any decoded
 key with no gameplay binding; any ordinary key also skips while a scene
 is active, without also performing its gameplay action. A new live journey
 records the opening; old scripts without that event keep their start.
@@ -147,7 +147,7 @@ growth natural-death witness re-engages the fox after retreats. Source
 replays are regenerated when routes change; semantic gates still require
 the fights, gate opening, deaths, shortcuts and cache collection to occur.
 
-## cb04: the title, the bosses, the ghosts' trailer (schema 3, `journey 2`)
+## #30: the title, the bosses, the ghosts' trailer (schema 3, `journey 2`)
 
 A live recording begins with `journey 2` and `saved-0` .. `saved-28`: schema 2's twenty-five values
 (above) then `bosses`, `end`, `played`, `lost`. `title 1` at tick 0 starts the title scene (recorded by a
@@ -178,13 +178,13 @@ east-facing ghost from silently becoming north-east.
 scripted fighter's real keys from the boss's den, cut at its first windup, its second phase and the win),
 `end` (the alpha beaten, the three frames, the card, `r`), `ghost-death` and `ghost` (a walk, a fall, and
 the walk past its archive in `tests/ghosts/`), the areas' first screens (`crags`, `river`, `hush`, and
-cb14's `stand`, `burn`, `mere`, `underteeth`, `howe`, `gravehollow`; `--make-area-proof DIR` writes these
+#80's `stand`, `burn`, `mere`, `underteeth`, `howe`, `gravehollow`; `--make-area-proof DIR` writes these
 alone), the landmarks (`landmark-<area>-<k>`) and `demo`. `--boss-census`
 fights every boss in fifty seeds at both sizes and prints a `fairness` line a boss (exit 1 on a world
 unwon within five lives, a parryable telegraph under the parry window or a boss tick outside its arena);
 `--fight-trace KIND SEED` narrates one fight a tick.
 
-## cb03a feel witnesses
+## #32 feel witnesses
 
 `dodge` remains the recorded `c` event. Repeated events infer sprint; no
 new decoder or replay opcode is needed. `bite` chooses a snapping lunge
@@ -198,25 +198,25 @@ a hit without deleting the body; it preserves default cub stats and uses
 only movement, c and Space after that disclosed setup. Hawks still require
 parry, not a ground chase.
 
-## cb04a: progression (schema4, `journey 3`)
+## #34: progression (schema4, `journey 3`)
 
-Since cb14 a live recording begins with `journey 6` and `saved-0` through
+Since #80 a live recording begins with `journey 6` and `saved-0` through
 `saved-210`: the thirty values below, a slain mask an area (thirteen), the
-gates word and cb15's 167 pouch slots (`saved-204`..`saved-210` are the
-appended events 218..224); `journey 5` (cb15: 204 values, seven masks),
-`journey 4` (37 values, cb05's seven masks) and `journey 3` (30) are still
-read. Before cb14, recordings used `journey 3` and thirty values, `saved-0` through
+gates word and #73's 167 pouch slots (`saved-204`..`saved-210` are the
+appended events 218..224); `journey 5` (#73: 204 values, seven masks),
+`journey 4` (37 values, #54's seven masks) and `journey 3` (30) are still
+read. Before #80, recordings used `journey 3` and thirty values, `saved-0` through
 `saved-29`. Slot29 is the total level, checked against the five stats.
 Slot7 is discovered water capacity0/2/3, not an unconditional three.
 Older journey snapshots fail `save_version`; scripts without a snapshot
 still start a fresh cub. Versioned save files similarly refuse schema1–3.
-The cb04a words remain valid. Since cb04d, numeric stat keys are inert;
-arrows allocate pending levels and `confirm` (id27) or `bite` on the
+The #34 words remain valid. Since #38, numeric stat keys are inert;
+arrows allocate pending levels and `confirm` (id 27) or `bite` on the
 Confirm row applies them. Pending choices are replayed, never saved.
 
 `--make-den-proof DIR` writes the six regional rest scenes at both sizes,
 `den-checkpoint`, `spring-drink` and `water-refill`. Scene fixtures explicitly
-start at the named den with two found mouthfuls and100 scent; they do not
+start at the named den with two found mouthfuls and 100 scent; they do not
 claim to prove discovery. `den-checkpoint` starts at den8, walks to den2's
 contact edge with ordinary keys, enters/leaves, walks away, then uses a
 single disclosed fatal health delta. Its death mark and wake are asserted
@@ -231,13 +231,13 @@ The live trace and `final.state` include `resting`, `capacity`, `level` and
 one-cell interaction range with the same injected arrow/r/Esc bytes.
 
 
-The opening keeps `opening 1` and normal key events. Since cb06 the
+The opening keeps `opening 1` and normal key events. Since #49 the
 sequence lasts 900 ticks instead of 270; its shot table is in DESIGN.
 Existing recordings parse unchanged but use the new animation and timing.
 New recordings reproduce it deterministically; no journey/save field or
 replay-format version changes. A skip key is consumed by the scene.
 
-## Held input and pace (cb04b)
+## Held input and pace (#55)
 
 Key ids0..27 remain unchanged. New words are `exact`, `ctrl-down`,
 `ctrl-up`, `shift-down`, `shift-up`, and `up-release`, `down-release`,
@@ -245,7 +245,7 @@ Key ids0..27 remain unchanged. New words are `exact`, `ctrl-down`,
 `exact`; ordinary old recordings retain inferred holds. Modifier changes
 precede the associated action. A key release never fires its action.
 A repeated c in the enhanced stream does not queue another roll.
-Since cb11, an enhanced Space repeat also records no `bite` (its modifier
+Since #71, an enhanced Space repeat also records no `bite` (its modifier
 transitions may still be recorded); releases remain non-actions. The
 legacy `bite` word has a <=2-tick repeat filter in inferred mode. An
 `exact` recording bypasses that heuristic because the reader already
@@ -261,7 +261,7 @@ Held directions, rather than a recent-arrow window or lock override,
 commit bite and roll aim at the input event. `dodge` now means the roll;
 `ctrl-down`/`ctrl-up` express sprint, never repeated `dodge`.
 
-## cb10 — compatibility after the small faults (2026-10-28)
+## #68 — compatibility after the small faults (2026-10-28)
 
 The pk 1 vocabulary, saved snapshot and event numbering are unchanged.
 Older files still parse and replay their recorded keys; no key is
@@ -270,11 +270,11 @@ legacy Ctrl recording can sprint across a gap that formerly expired,
 sprint moves one fixed-point unit faster, a fox hit now steals scent
 rather than water, and a low hawk is biteable. Exact Ctrl-up remains exact.
 The existing witnesses are retained; changed frames are identified in
-cb10's golden-change receipt. `--small-faults` uses an explicit fixture
+#68's golden-change receipt. `--small-faults` uses an explicit fixture
 and a parsed ordinary-key record, not a claimed saved natural journey.
 
 
-## The fire menu and CUB 6 (cb13)
+## The fire menu and CUB 6 (#72)
 
 Save-only metadata (`name`, `played_ms`) wraps the unchanged simulation
 payload. CUB 5 migrates on read with name journey and zero elapsed time;
@@ -301,7 +301,7 @@ state machine, using fixed `/fixture/` registry and recording data, never
 files under the viewer's HOME. `final.state` appends the page, row and action.
 The menu fixtures pin both tiers; existing title and den goldens are unchanged.
 
-## The NPCs: CUB 8 and journey 7 (cb16)
+## The NPCs: CUB 8 and journey 7 (#88)
 
 Key ids 0..37 are unchanged and no key is added. A live recording begins
 with `journey 7` and `saved-0` through `saved-238`: journey 6's thirty
@@ -327,7 +327,7 @@ wares, Esc), `npc-trade` (the same walk with a disclosed 100-scent fixture:
 pine 50 and yarrow 20 bought) and `npc-toll` (the Ferryman's post from the
 dry island with a disclosed 70-scent fixture: sixty paid, ninety ticks on
 the water, the far causeway). Every key is the walker's or pressed by name.
-## New-foe test arenas (cb18)
+## New-foe test arenas (#86)
 
 `cub --new-foe-proof DIR` writes six `foe-N.pk` records and complete frame
 captures on both tiers. These are explicitly staged test arenas, not
@@ -353,13 +353,13 @@ not inferred only from an earlier windup frame. The final diagnostics
 separate health, phase and death tick: a passed heron is not a kill and a
 snuffed wisp remains alive.
 
-## The kept theft: CUB 9 and journey 8 (cb19)
+## The kept theft: CUB 9 and journey 8 (#93)
 
 Key ids 0..37 are unchanged and no key is added. A live recording begins
 with `journey 8` and `saved-0` through `saved-241`: journey 7's 239 values,
-then the three kept thefts (R-cb18-3 B, the maintainer's ruling): the
+then the three kept thefts (adopted): the
 pouch kind each of the Stand's martens holds, by its spawn (its rank among
-the area's martens, cb18's rows 56, 144, 192 order), or -1. `saved-239` ..
+the area's martens, #86's rows 56, 144, 192 order), or -1. `saved-239` ..
 `saved-241` are the appended numeric events 253..255 (`EV_COUNT` 256).
 `journey 7`, 6, 5, 4 and 3 are still read, holding no theft; the body
 census reads journey 7 as it did when it was the current version.
@@ -370,15 +370,15 @@ is `save_corrupt`). A CUB 8 (or older) file migrates holding no theft on
 its next write. The theft is the journey's from the bite that takes it:
 leaving the Stand, a rest, a death or a reload respawns that marten
 holding it again, and the cub's bite drops it at the trunk's foot as
-before (a marten dead of anything drops it too, R-cb19-4 A). A test
+before (a marten dead of anything drops it too). A test
 arena's marten (`--new-foe-proof`) is no marten of the Stand: its theft
-stays the runtime foe's, as cb18 built it.
+stays the runtime foe's, as #86 built it.
 
 `--make-theft-proof DIR` writes `marten-theft.pk`: from the root hollow
 (den 12) with the lynx fight's growth and one disclosed yarrow, the walk
 to the nearest marten, its landing bite stealing the yarrow, one disclosed
 fatal `health -10000` delta, the wake at the den with the respawned marten
-holding it (drawn in its jaws, R-cb19-2 A), the walk back, the fighter's
+holding it (drawn in its jaws), the walk back, the fighter's
 answer until a bite drops it, the walk onto the drop and `r`. The record
 is replayed from its own `journey 8` snapshot with the keys and the delta
 alone and must reach the same milestones and final state. Every other key

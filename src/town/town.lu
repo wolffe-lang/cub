@@ -1,4 +1,4 @@
-//! town — Cinderwick (cb05, R-cb05-1 A; the block plan of item 8): the
+//! town — Cinderwick (#54, the block plan of item 8): the
 //! village on the Ashwater above the Shingle, burnt the night the fire
 //! came and never left. A lane runs through it (the route's spine); two
 //! cross streets and the square join it to a side street each way, so the
@@ -24,7 +24,7 @@ use world
 /// Fixed-point units a cell.
 pub const FP: int = 256
 
-/// The town's length along the route, cells (R-cb05-2 A, shrunk from 288
+/// The town's length along the route, cells (adopted, shrunk from 288
 /// to pay for the width, item 8).
 pub const LENGTH: int = 240
 

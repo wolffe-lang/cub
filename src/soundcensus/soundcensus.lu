@@ -1,5 +1,5 @@
-//! soundcensus — the sound census (cb17): the cue schedule over the
-//! journey as a player walks it. The walk is cb14's (`proof.walk`'s
+//! soundcensus — the sound census (#84): the cue schedule over the
+//! journey as a player walks it. The walk is #80's (`proof.walk`'s
 //! fixture: the alpha's growth at the hollow log, every boss's shortcut
 //! open, every gate shut, only the first den lit) along the way on from
 //! the Shingle to Gravehollow, with a detour to the Stand's lookout for
@@ -8,7 +8,7 @@
 //! `score.step` reading `score.scene_of` each tick: the cues a player
 //! hears, in order, with the area each starts in. The rows: every area
 //! the walk enters cues its own part on the tick it enters (the Hush its
-//! silence, then the shadows' motif 300 ticks on: R-cb17-1 A); the lookout
+//! silence, then the shadows' motif 300 ticks on, adopted); the lookout
 //! cues the reveal; the Mere's water the crossing; the Howe past its
 //! fourth standing stone the walk; the replay ends where the walk did.
 //! `cub --sound-census`: a line a cue, then the summary; exit 1 names the
@@ -30,7 +30,7 @@ struct Heard {
     cue: str,
 }
 
-/// The walk's way on (cb14's order), Gravehollow through the stone mouth
+/// The walk's way on (#80's order), Gravehollow through the stone mouth
 /// at its end.
 fn way_on() -> List[int] {
     [

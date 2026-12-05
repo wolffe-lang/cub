@@ -1,6 +1,6 @@
 """Game-owned live witnesses, using lair's pty and restore checks unchanged.
 
-Rows that do not test the music pass --mute (cb03): a sound-on start spends
+Rows that do not test the music pass --mute (#24): a sound-on start spends
 about a second rendering the WAVs before the terminal opens, and keys typed
 in that second sit in the canonical line discipline. The sound rows below
 start the game with music on deliberately."""
@@ -122,8 +122,8 @@ def feel_combo_once(session):
     """One live three-strike combo by legacy presses, each paced on the
     trace. True when strike 3 began. False when a link was read only after
     its strike and its grace had ended: under a stalled CPU the game steps
-    every due tick at one wake and reads input only at the first (cb19 saw
-    38 ticks stepped in half a millisecond on hasu beside eight busy loops),
+    every due tick at one wake and reads input only at the first (#93 saw
+    38 ticks stepped in half a millisecond on a Linux host beside eight busy loops),
     so a window can pass with no byte readable in it. A link read inside its
     window (or its grace) that does not chain is never retried: its strike
     never comes and the row fails by name."""
@@ -156,7 +156,7 @@ def feel_combo_rest(session, full):
 
 def feel_until(session, predicate, what, timeout=20):
     """The first traced tick that satisfies `predicate`, waiting on the
-    game's own trace (cb19, cub#90), never on wall-clock settles."""
+    game's own trace (#93, cub#90), never on wall-clock settles."""
     import time
     deadline = time.monotonic() + timeout
     while True:
@@ -170,7 +170,7 @@ def feel_until(session, predicate, what, timeout=20):
 
 def feel_send(session, data, what):
     """Write `data` after the newest traced tick, then wait for the tick
-    that consumed it (bytes read and keys applied, cb11's acknowledgement);
+    that consumed it (bytes read and keys applied, #71's acknowledgement);
     returns that tick."""
     rows = feel_rows(session)
     before = rows[-1]['tick'] if rows else 0
@@ -193,7 +193,7 @@ def feel_open(session):
 def feel_controls(binary, ctx):
     """Real decoder/loop path; injected bytes are not physical-key measurements.
 
-    Every injection waits on the game's own trace (cb19, cub#90), as cb11's
+    Every injection waits on the game's own trace (#93, cub#90), as #71's
     tick-paced rows do: the skip consumed and the opening over before the
     chord, the chord's tick before its action is read, each combo press
     once the strike before it has begun."""
@@ -377,7 +377,7 @@ def _sound_session(binary, ctx, args, env_extra=None, keys=b'q', settle=1.2):
 
 
 def sound_live(binary, ctx):
-    """Sound on (cb03): the parts render to WAVs under --sound-dir, the
+    """Sound on (#24): the parts render to WAVs under --sound-dir, the
     backend is probed before the terminal, and on macOS the title plays
     through /usr/bin/afplay, a child of the game that is gone with it; on
     Linux without paplay the refusal is named once and the WAVs are the sink."""
@@ -385,7 +385,7 @@ def sound_live(binary, ctx):
     s, mine, wavs, left, sound_dir = _sound_session(binary, ctx, [])
     problems = []
     ctx.common_checks(s, 0, problems)
-    # Every part and the silence (cb03's eleven, cb17's fourteen).
+    # Every part and the silence (#24's eleven, #84's fourteen).
     want = sorted(n + '.wav' for n in [
         'title', 'shingle', 'bramblehold', 'larkmeadow', 'boss-boar', 'boss-lynx', 'boss-elk',
         'boss-alpha', 'den', 'death', 'crack', 'cinderwick', 'stand', 'burn', 'teeth',
@@ -818,7 +818,7 @@ def doorway_edge(binary, ctx):
         session.finish()
         ctx.common_checks(session, 0, problems)
         states = trace_states(session)
-        # North of the meadow lies the Stand since cb14 (area 7), not the thicket.
+        # North of the meadow lies the Stand since #80 (area 7), not the thicket.
         changes = [(a, b) for a, b in zip(states, states[1:]) if a['area'] == 2 and b['area'] == 7]
         if not changes:
             problems.append(tier + ': northward edge approach did not leave meadow')
@@ -854,7 +854,7 @@ def doorway_return(binary, ctx):
         arrived = False
         for _ in range(60):
             session.type(b'\x1b[D', settle=.06)
-            # The far-end arrival in the Stand (cb14: area 7 north of the meadow).
+            # The far-end arrival in the Stand (#80: area 7 north of the meadow).
             if any(v['area'] == 7 for v in trace_states(session)):
                 arrived = True
                 break
@@ -886,13 +886,13 @@ def den_world_memory(binary, ctx):
     session = ctx.Session([binary, '--replay', str(case), '--ticks', ticks,
                            '--trace', '--mute', '--no-title', '--tier', 'plain'],
                           24, 80, ctx.env_for())
-    # The case is longer since cb05 (the gate opens on Cinderwick and the log
+    # The case is longer since #54 (the gate opens on Cinderwick and the log
     # mouth lies at the Shingle's other end: about 1,230 ticks, 21 s live).
     session.finish(timeout=60)
     problems = []
     ctx.common_checks(session, 0, problems)
     states = trace_states(session)
-    # The gate opens on Cinderwick since cb05: a departure leaves the Shingle
+    # The gate opens on Cinderwick since #54: a departure leaves the Shingle
     # for any area, a return comes back into it (the path from the town, the
     # log from Bramblehold).
     departure = next((a for a, b in zip(states, states[1:])
@@ -909,7 +909,7 @@ def den_world_memory(binary, ctx):
     return session, problems
 
 ROWS['den-world-memory'] = den_world_memory
-# cb06: the real opening, no injected scene age or shortened timer. Each
+# #49: the real opening, no injected scene age or shortened timer. Each
 # skip is a real decoded arrow, recorded and compared with headless replay.
 OPENING_SHOTS = [0, 210, 225, 300, 330, 360, 420, 480, 510, 600, 660, 720, 765, 789, 810, 840]
 
@@ -1113,7 +1113,7 @@ ROWS['opening-quit-due'] = opening_quit_due
 
 
 def _agree(binary, ctx, case_name, ticks, check, tier="plain", timeout=30):
-    """cb05: a real-key witness replayed through the pty, its capture applied
+    """#54: a real-key witness replayed through the pty, its capture applied
     and compared with the headless frame, and its trace checked for the event
     the row names (a town passage, an Ashen parried, an ember touched, a
     yard's cache dug)."""
@@ -1455,7 +1455,7 @@ def cb07_fur_centroid(text, sty, rows, cols, rich):
 
 
 def cb07_strikes(binary, ctx):
-    """Three Space presses through the real input loop (cb07): the recorded
+    """Three Space presses through the real input loop (#56): the recorded
     journey is replayed headless a frame a tick, and the frames must show the
     three strikes as the strike census does: the first hit's body a cell forward
     and a cell to the aim's left for four ticks, the second's a cell forward and
@@ -1624,7 +1624,7 @@ def cb08_whisper_flank(binary, ctx):
                     dx, dy = old['x'] - origin['x'], old['y'] - origin['y']
                     dot, cross = dx * sine - dy * cosine, dx * cosine + dy * sine
                     misses.append(dot < 0 or abs(cross) > dot)
-                # cb07 already swept both endpoints with centre cones:
+                # #56 already swept both endpoints with centre cones:
                 # the witness must need BODY intersection at both, not
                 # merely reproduce its commitment-point correction.
                 if all(misses) and foe['last_hit'] == state['started']:
@@ -1978,7 +1978,7 @@ ROWS['cb13-registry-files'] = cb13_registry_files
 
 def _cb19_home(ctx, name, legacy=None):
     """A private HOME whose ~/.cub/save is `legacy` (the CUB 1 fixture,
-    cb02's encoding, by default). Never the maintainer's ~/.cub/."""
+    #14's encoding, by default). Never a player's own ~/.cub/."""
     root = Path(ctx.ROOT) / 'target' / 'pty' / name
     root.mkdir(parents=True, exist_ok=True)
     home = Path(tempfile.mkdtemp(prefix='home-', dir=root))
@@ -2066,7 +2066,7 @@ def cb19_old_save_default(binary, ctx):
     stopped. The file is kept as ~/.cub/save.cub1-old (a second as -old-2,
     never over the first), the title names the file, the version found, the
     versions this cub reads and what was done, its key lands on New journey,
-    and that journey plays. A newer cub's save is never renamed (R-cb19-5)."""
+    and that journey plays. A newer cub's save is never renamed."""
     problems = []
     home, env, fixture = _cb19_home(ctx, 'cb19-old-save-default')
     base = home / '.cub'
@@ -2120,7 +2120,7 @@ def cb19_old_save_default(binary, ctx):
     second = base / 'save.cub1-old-2'
     if not second.is_file() or b'seed 8 ' not in second.read_bytes():
         problems.append('the second old save was not kept as save.cub1-old-2')
-    # R-cb19-5: a newer cub's save is left where it is, one warning.
+    # Adopted: a newer cub's save is left where it is, one warning.
     newer = b'CUB 99\nseed 7 difficulty 0\ncheck 1\n'
     (base / 'save').write_bytes(newer)
     session = ctx.Session([binary, '--mute', '--trace', '--tier', 'plain'], 24, 80, env)

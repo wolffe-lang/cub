@@ -1,10 +1,10 @@
-//! npc — the nine who speak (cb16; the-proposals.md section 5, the bible's
+//! npc — the nine who speak (#88; the-proposals.md section 5, the bible's
 //! sections 15 and 16): three animals (Quill the raven, Dunmoss the badger,
 //! Ember the fox), three ashen humans (the Charcoal-burner, the Ferryman,
 //! the Hermit: ash in the shape of the people who burned the forest, grey,
 //! slow, harmless) and the lost (Fenn, Bracken, Loam: shades that were pack
-//! wolves). Who they are, what they say (section 5's lines, verbatim; the
-//! maintainer changes a line by a line), where each stands per seed (cb14's
+//! wolves). Who they are, what they say (section 5's lines, verbatim; a
+//! line changes by a line), where each stands per seed (#80's
 //! anchors), what the traders sell and for how much. Pure data and rules on
 //! plain numbers: the simulation (`sim`) keeps their state and applies them,
 //! `talk` draws the speech frame and the trade list, `folk` the sprites.
@@ -12,7 +12,7 @@
 //! The cub cannot hurt the six and they cannot hurt it; the lost never
 //! attack, and a bite can kill one (the bible's section 14: *Alone*). None
 //! is a foe: no NPC is in the simulation's foe list, the hit census or the
-//! foe census, and none is solid (R-cb16-6 A).
+//! foe census, and none is solid.
 
 use forest
 use world
@@ -51,8 +51,8 @@ pub const COUNT: int = 9
 /// The journey's NPC flags (`sim.Sim.npc_flags`): Dunmoss has dug the sett.
 pub const DUG: int = 1
 
-/// Ember has given the first tuft (or, for a journey from before cb16,
-/// cb15's provisional tuft was already placed: the same tuft).
+/// Ember has given the first tuft (or, for a journey from before #88,
+/// #73's provisional tuft was already placed: the same tuft).
 pub const TUFT_GIVEN: int = 2
 
 /// Ember has taken her mouthful.
@@ -213,7 +213,7 @@ pub const W_STORY: int = 6
 
 /// Prices in scent (the-proposals.md section 4: yarrow 20, pine 50, the
 /// tuft 600; section 5: the dig 150, the toll 60; marrow at Dunmoss the
-/// bible's section 15 price, 35, R-cb16-5 A). The story costs no scent: a
+/// bible's section 15 price, 35). The story costs no scent: a
 /// marrow.
 pub fn price(ware: int) -> int {
     match ware {
@@ -282,10 +282,10 @@ pub fn lost_row(who: int) -> int {
 /// way on, row 210), so the cub that follows her walks on to it.
 pub const EMBER_MEADOW_ROW: int = 176
 
-/// Ember's first place: Bramblehold's entry, where cb02's story bit was.
+/// Ember's first place: Bramblehold's entry, where #14's story bit was.
 pub const EMBER_THICKET_ROW: int = 24
 
-/// Whether Quill perches at den `den` (R-cb16-7 A): any den the cub can
+/// Whether Quill perches at den `den`: any den the cub can
 /// rest at but the Hush's and the Underteeth's (his fourth line: nothing
 /// with wings goes past the gate of the Hush; the Underteeth is a cave).
 pub fn perch_den(den: int) -> bool {
@@ -310,7 +310,7 @@ pub fn den_perch(seed: int, den: int) -> (int, int) {
 /// Where an NPC stands: `(area, x, y)` in world cells, `area` -1 for
 /// nowhere. Quill's place follows his perch (`perch` -1 for Larkmeadow's,
 /// else a den id); Ember's her said-count (Bramblehold, Larkmeadow, her
-/// den at the end of Larkmeadow's pocket); the rest stand at cb14's
+/// den at the end of Larkmeadow's pocket); the rest stand at #80's
 /// anchors: Dunmoss east of his sett's mouth, the Charcoal-burner on the
 /// route side of the kiln, the Ferryman on the causeway's post's patch,
 /// the Hermit inside the cutters' ruin, the lost along the Hush's route.

@@ -35,7 +35,7 @@ fn test_cb02_bite_names_the_lunge_at_thorns() {
 fn test_cb04a_every_thorn_gate_exists_on_every_seed_and_both_sides() {
     var seed = 0
     while seed < 50 {
-        // Both faces: the Shingle's end and Cinderwick's entry (cb05).
+        // Both faces: the Shingle's end and Cinderwick's entry (#54).
         for area in [0, 6] {
             var s = sim.new(seed, 80, 24)
             s.area = area

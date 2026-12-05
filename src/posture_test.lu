@@ -1,10 +1,10 @@
 //! member: false
 //!
-//! Posture as HUD (cb03, innovation 5): health is the cub's gait, ears
-//! and tail in four bands (R-cb03-2 A), stamina its breath; the numbers
-//! leave the running HUD for the den and the death card (R-cb03-3 A), the
+//! Posture as HUD (#24, innovation 5): health is the cub's gait, ears
+//! and tail in four bands, stamina its breath; the numbers
+//! leave the running HUD for the den and the death card, the
 //! scent counter stays, `--hud` puts the bars back for debugging. The
-//! gait's stride and sway scale with the pace dial (R-cb03-5 A).
+//! gait's stride and sway scale with the pace dial.
 
 use art
 use grid
@@ -174,7 +174,7 @@ fn test_cb03a_outlined_bars_are_always_present_and_labelled() {
 }
 
 fn test_cb03a_health_changes_the_cub_and_its_bar() {
-    // The health tail mark (cb01) left with the bars: a hurt cub's frame
+    // The health tail mark (#7) left with the bars: a hurt cub's frame
     // differs from a full one only in the silhouette.
     var s = sim.new(7, 80, 24)
     s.health = 10
@@ -268,8 +268,8 @@ fn test_cb03_the_sheet_holds_the_bands_and_the_breath() {
 }
 
 fn test_cb03_the_gait_scales_with_the_dial() {
-    // R-cb03-5 A: a faster cub strides longer, not quicker; the wag and
-    // the paws keep cb02c's cadence in seconds (gait_test pins the ticks).
+    // Adopted: a faster cub strides longer, not quicker; the wag and
+    // the paws keep #23's cadence in seconds (gait_test pins the ticks).
     assert(sim.GAIT_BASE_PERCENT == 165, "cb02c's dial is the gait's base")
     assert(sim.STRIDE == (832 * sim.WALK_PERCENT + 82) / 165, "the stride: 832 at 165")
     assert(sim.SWAY_V == (28 * sim.WALK_PERCENT + 82) / 165, "the sway: 28 at 165")

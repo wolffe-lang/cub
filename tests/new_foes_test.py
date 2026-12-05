@@ -97,7 +97,7 @@ class NewSpawnTests(unittest.TestCase):
                 GAMEPLAY['validate_new_foe_spawns']('\n'.join(bad))
 
     def test_a_spawn_in_an_npc_talk_radius_is_red(self):
-        # cb16's NPCs: the verdict line is required, and a near row or a
+        # #88's NPCs: the verdict line is required, and a near row or a
         # red verdict (the Stand's last marten by the Hermit) fails it.
         lines = self.fixture().splitlines()
         near = 'new-foe-near-npc 0 80 7 9 20 192 2'

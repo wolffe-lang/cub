@@ -38,7 +38,7 @@ fn test_cb03a_fifty_seed_den_census_rejects_an_empty_area() {
 }
 
 fn test_cb03a_each_new_den_rests_and_roundtrips_schema_three() {
-    // cb05: of cb03a's refuges the last warm hollow (11) stays; 8, 9 and
+    // #54: of #32's refuges the last warm hollow (11) stays; 8, 9 and
     // 10 are landmarks now; the cold hearth (7) is the town's.
     for den in [7, 11] {
         var s = sim.new(4, 80, 24)
@@ -98,7 +98,7 @@ fn test_cb03a_clearings_seeds_40_49() { check_clearings(40) }
 fn test_cb03a_reserved_den_bits_are_not_valid_found_locations() {
     var s = sim.new(1, 80, 24)
     s.gate_open = true
-    // cb14 filled ids 12..15 (the root hollow, the kiln, the dry island,
+    // #80 filled ids 12..15 (the root hollow, the kiln, the dry island,
     // the bone cache): bit 12 is a den now; a bit past the sixteen is
     // still refused.
     assert(forest.den_exists(12) && forest.den_exists(15), "the second bank filled")
