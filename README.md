@@ -386,7 +386,7 @@ run that set only on cross-cutting paths; the nightly still runs the full set.
 `docs/DESIGN.md` the tuning proposals; `docs/SCORE.md` the music and its cue schedule; `docs/ART.md` the sprites; `docs/GLYPHS.md` every code point the
 rich tier uses (PAX's font specification for cub); `docs/REPLAY.md` cub's words in the engine's replay
 format; `docs/PALETTE.md` the daylight and dusk colours; `docs/KEYS.md` the measured
-pty bytes, the physical Shift+Space result, and the remaining terminal rows. The design bible is in the planning repository (`sprints/lair/cub/design.md`).
+pty bytes, the physical Shift+Space result, and the remaining terminal rows. The design bible is not published.
 
 ## Licence
 

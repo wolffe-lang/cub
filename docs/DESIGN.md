@@ -52,8 +52,8 @@ forest generation or enemy damage envelope changes here.
 
 
 Tuning values in `src/sim/sim.lu`, `src/terrain/terrain.lu` and `src/forest/forest.lu` are mirrored
-here with the date they were set and their source; named constants hold the gameplay bars. The design bible (`sprints/lair/cub/design.md` in the planning
-repo) is the oracle; a number is **proposed** until the maintainer's play says otherwise (R-CB-7), and new proposals here are submitted for review; the private bible is not edited by this lane.
+here with the date they were set and their source; named constants hold the gameplay bars. The design bible, which is not
+published, is the oracle; a number is **proposed** until play says otherwise, and new proposals here are submitted for review; the bible is not edited from here.
 
 The connected Shingle, Bramblehold and Larkmeadow share one fight, rest, death and persistent-journey loop.
 
