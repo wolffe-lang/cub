@@ -67,8 +67,8 @@ fn branch_on_the_path(seed: int, field: int, cache: int) {
     }
 }
 
-// The maintainer's word: "The branch paths should be the same color as the
-// coastline/forest paths." Each of the four branches, the maintainer's seed
+// The playtest's word: "The branch paths should be the same color as the
+// coastline/forest paths." Each of the four branches, the playtest's seed
 // (1) at both fields; the world audit runs the whole field of every area
 // over fifty seeds natively (`path_off`).
 

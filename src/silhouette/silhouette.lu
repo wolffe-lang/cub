@@ -2,7 +2,7 @@
 //! at the rich tier's finest grain, two pixels across and four down a
 //! cell: the braille grid, whose pixels are square at a 1:2 cell. One
 //! drawing per creature, facing north; east, south and west are the same
-//! bitmap turned a quarter, a half and three quarters (the maintainer's
+//! bitmap turned a quarter, a half and three quarters (the playtest's
 //! word, 2026-10-25: "it should look the same, just rotated"; R-cb02b-2
 //! A), so a creature is never a different drawing when it turns, and a
 //! bitmap of 4 by 12 pixels is 2 by 3 cells north and 6 by 1 east.

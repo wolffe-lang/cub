@@ -122,7 +122,7 @@ every integer's frame in a headless fixture for the two-tier goldens.
 | constant | value | meaning | set |
 |---|---|---|---|
 | `TROT_V` | 36 | the unscaled stat base, fixed-point units a tick (256 a cell); `trot_at` applies the pace dial | 2026-10-25 proposed |
-| `WALK_PERCENT` | 198 | the pace dial (R-cb02c-1 A): the trot, the sneak, the turn rate, acceleration, braking, the foes' speeds, the stride and the sway are its products of cb01b's values (`PACE_BASE_PERCENT` 110) and cb02c's (`GAIT_BASE_PERCENT` 165), rounded to the nearest unit; the one constant to move. 165 was cb02c's; the maintainer's standing word on that build, 2026-10-26: "Bump the cub speed by 20 %" | 2026-10-26 cb03, proposed |
+| `WALK_PERCENT` | 198 | the pace dial (R-cb02c-1 A): the trot, the sneak, the turn rate, acceleration, braking, the foes' speeds, the stride and the sway are its products of cb01b's values (`PACE_BASE_PERCENT` 110) and cb02c's (`GAIT_BASE_PERCENT` 165), rounded to the nearest unit; the one constant to move. 165 was cb02c's; the playtest's standing word on that build, 2026-10-26: "Bump the cub speed by 20 %" | 2026-10-26 cb03, proposed |
 | `SNEAK_V` | 37 | a sneak (Shift+arrow): half the current paw-dependent trot (the ratio the dial keeps); no trail is laid and foes perceive by sight only | 2026-10-25 proposed (the bible, section 4) |
 | `ACCEL` | 7 | acceleration, FP units a tick each tick: 4 × 198/110; the starting trot from a stop still in 11 ticks | 2026-10-26 cb03 (derived), proposed |
 | `BRAKE` | 14 | braking: 8 × 198/110; a stop from the starting trot in 6 ticks (5 measured after the hold lapses); a cub stops faster than it starts | 2026-10-26 cb03 (derived), proposed |
@@ -206,7 +206,7 @@ presentation texture, not gameplay randomness.
 
 ## Speed revision, 2026-10-25
 
-The maintainer's word: "Bump cub speed by 10 %." `WALK_PERCENT = 110`
+The playtest's word: "Bump cub speed by 10 %." `WALK_PERCENT = 110`
 scales `TROT_V + 2 × paw`, rounding to the nearest integer FP unit;
 `TROT_V = 36` stays the unscaled stat base. At paw 1, walk 38 → 42
 (the exact product is 41.8), sneak 19 → 21 (20.9). This quantisation is
@@ -222,7 +222,7 @@ walk 63, sneak 31, acceleration 6, braking 12, foes 66 and 72.
 
 ## Directional attacks, 2026-10-25
 
-The maintainer's word: "Leaps should be directional — pack pulled this off mostly."
+The playtest's word: "Leaps should be directional — pack pulled this off mostly."
 `AIM_WINDOW_TICKS = 15` (500 ms, inclusive), the same name/value as pack's
 pk06b measurement (pack#33, `43e2b683`, `notes/pk06b-aim-window.txt`):
 48/48 diagonal orders hit on both tiers at 200/300/400 ms delays, versus
@@ -236,7 +236,7 @@ Bite/lunge reach, cone, timings and damage stay the bible's.
 
 ## Leaping presentation, 2026-10-25
 
-The maintainer's word: "Attacks should be leaping jumps, not a '>' that
+The playtest's word: "Attacks should be leaping jumps, not a '>' that
 appears and disappears." `BITE_ARC = 1 cell`, `LUNGE_ARC = 3 cells`:
 an integer out-and-back triangle over the unchanged active ticks, returning
 at recovery. It is pack's triangular routine shape, owned here because the
@@ -248,7 +248,7 @@ remains. These are presentation proposals, not changes to what hits.
 
 ## Three-Space combo, 2026-10-25
 
-The maintainer's word: "The first jump leans slightly left ... the second
+The playtest's word: "The first jump leans slightly left ... the second
 attack leans right ... the third attack flies forward with the head shaking
 left-right on landing." Accepted recovery chains cycle 1 → 2 → 3 → 1.
 `COMBO_LEAN = FP/2`, perpendicular to aim; `COMBO_FINISH_ARC = 2 cells`
@@ -259,7 +259,7 @@ rest or another action resets the combo. Refused attacks cannot advance it.
 
 ## Heavy attack, 2026-10-25 (proposed)
 
-The maintainer's word: "Shift+Space should unleash a heavy attack: step
+The playtest's word: "Shift+Space should unleash a heavy attack: step
 back two steps, then leap forward with a particle effect." R-cb01b-3 A:
 `s` is the recommended fallback, implemented because the physical terminal
 reports Shift+Space as plain Space. No decoder is copied into cub.
@@ -290,7 +290,7 @@ again. `C_WEASEL` and `C_FOX` are palette roles, documented in PALETTE.md.
 
 ## Scent HUD, 2026-10-25
 
-The maintainer's word: "There's no scent counter, or larger HUD." Scent is
+The playtest's word: "There's no scent counter, or larger HUD." Scent is
 now always visible as a number beside compact health/stamina bars. Each
 bar is eight cells (proposed), filled by the positive fraction of its stat.
 The death card names scent lost; recovery and kills update the same state
@@ -440,10 +440,10 @@ regression limits, not a claim about the time a fight takes.
 
 ## The grove, 2026-10-25 (cb02b, proposed)
 
-The maintainer's play of cb02a: the forest was flat green tiles beyond the
+A playtest of cb02a: the forest was flat green tiles beyond the
 corridor, both jetties stood in view, no branch left the coast, and the
 second area rendered as a centred rectangle whose path ended at its edge.
-All values below are proposed; every ruling is a recommendation the lane
+All values below are proposed; every decision is a recommendation that was
 implemented, not a decision.
 
 | layout or mechanic | value |
@@ -467,11 +467,11 @@ two (4-5), the meadow's two (6-7).
 
 ## The gait, 2026-10-25 (cb02c, proposed)
 
-The maintainer's word on cb02b's build: "This is a big improvement. But it still needs work. The branch
+The playtest's word on cb02b's build: "This is a big improvement. But it still needs work. The branch
 paths should be the same color as the coastline/forest paths. The cub moves much too slowly and its tail
 oscillates too quickly. Make it natural. Enemies should never overlap with the cub. They should have
 collision to prevent weird attack moments where the enemy is behind the cub and can't be hit." Every value
-below is proposed; every ruling is a recommendation the lane implemented, not a decision. The numbers are
+below is proposed; every decision is a recommendation that was implemented, not a decision. The numbers are
 `cub --measure`'s (before: `notes/cb02c-prediction.txt`).
 
 **The path.** Every path cell draws one ground per area (`forest.path_kind`, `docs/PALETTE.md`): the coast's
@@ -531,7 +531,7 @@ no contact out of reach, no foe in another; the swarm reaches the cub and is fou
 
 ## The pace, +20 %, 2026-10-26 (cb03, proposed)
 
-The maintainer's standing word on cb02b's build: "The cub moves much too slowly … Bump the cub speed by
+The playtest's standing word on cb02b's build: "The cub moves much too slowly … Bump the cub speed by
 20 %." The dial `WALK_PERCENT` 165 → 198, the one constant; the turn rate, acceleration, braking and the
 foes' speeds stay its products as cb02c left them. The numbers are `cub --measure`'s (before:
 `notes/cb03-evidence/measure-before.txt`; after: `measure-after.txt`).
@@ -547,7 +547,7 @@ foes' speeds stay its products as cb02c left them. The numbers are `cub --measur
 | paw 10 trot | 92 | 111 |
 
 **R-cb03-5 A, the gait.** The wag and the paws are tied to the ground covered (cb02c), so a faster cub
-would wag faster: 22 ticks a wag at the trot, a tail frame of two ticks, the flicker the maintainer's word
+would wag faster: 22 ticks a wag at the trot, a tail frame of two ticks, the flicker the playtest's word
 retired creeping back at a grown paw. Instead the stride and the standing sway scale with the dial from
 cb02c's 165 (`GAIT_BASE_PERCENT`): `STRIDE` 832 → 998 (3.9 cells, still under the body's four), `SWAY_V`
 28 → 34, so the wag keeps its 0.9 s at the trot (26.6 ticks measured), 0.6 s at paw 10 (18.0) and 2 s
@@ -582,7 +582,7 @@ the music path today (R-cb03-1 B: WAVs per part played by cue, since lr01's engi
 ## The bosses and the ghosts, 2026-10-26 (cb04, proposed)
 
 M-CB4: three more areas, four bosses, ghosts from the death replays, the title and the end. Every value
-below is proposed; every ruling is a recommendation the lane implemented, not a decision. The fairness
+below is proposed; every decision is a recommendation that was implemented, not a decision. The fairness
 numbers are `cub --boss-census`'s (fifty seeds at both sizes, the scripted real-key fighter in
 `src/fight/fight.lu`); the frames are the goldens'.
 
@@ -1035,17 +1035,17 @@ The timing, cue, skip, save and replay rules above do not change.
 
 ## The wide forest, 2026-10-26 (cb05, proposed)
 
-The maintainer's word on cb04d's build: "Dens are too frequent and too close. But areas are also too small.
+The playtest's word on cb04d's build: "Dens are too frequent and too close. But areas are also too small.
 Not enough opportunities to get in fights. Let's have a real overhaul of the maps, extend them, give them
 more area, make them more varied, use the names of the dens as assigned as inspiration for some of the
 features to render nearby the dens. Make area 2 bigger with more paths. Add a new area between the beach and
 the wood, make it a dilapidated town. throw in a few fires on the ground. make the enemies slow moving slow
 attacking human zombies. ... Remove sawtooth paths. ... The meadow still feels empty." Every value below is
-proposed; every ruling is a recommendation the lane implemented, the maintainer's to change by a line.
+proposed; every decision is a recommendation that was implemented, open to change by a line.
 This section supersedes the 160-cell area bound, the two-cache branches at rows 52 and 132, the dens at
 rows 7..10 / 66 / 90 / 146 and the eight cache bits above.
 
-**R-cb05-1 (recommended A, the maintainer rules): Cinderwick and the Ashen.** Cinderwick (`forest.TOWN`,
+**R-cb05-1 (recommended A, adopted): Cinderwick and the Ashen.** Cinderwick (`forest.TOWN`,
 area 6) was the village on the Ashwater above the Shingle. The night the fire came it ran up along the
 thicket's edge (the coal roots), over the long grass (the low embers, the ash shelter) and stopped at the
 last warm hollow; the river has run grey with its ash since. The smoke never lifted: it is always the night
@@ -1114,7 +1114,7 @@ cub (a standing cub is never heard) or dies. Hearing 16 → 10 cells (`ASHEN_HEA
 160 and 204; groups of three nowhere. The crossing census (`cub --crossing-census`): a fresh cub with the
 Shingle's heart and no flask walks the lane from the throat to the hearth with Book-II play (walk, bite,
 one parry, no roll), ten seeds at both fields; the bar is nine of ten with no death on the lane (measured ten
-of ten before and after, health 48–52 of 52: the scripted cub was never in danger; the maintainer's deaths
+of ten before and after, health 48–52 of 52: the scripted cub was never in danger; a player's deaths
 were a human's in a swarm). The hitbox audit (`--hitbox-audit`): a bite from each of the eight aims, the cub
 touching the Ashen and a cell off, lands sixteen times of sixteen; the hit test was already the drawn body
 (`sim.in_reach`, cb02c) and the anchor cone passes from every position in reach, so nothing changed for it.
@@ -1154,7 +1154,7 @@ rows inside one leg each end), a second way into the boar's clearing from the so
 pockets; the meadow, the Teeth and Gravehollow one pocket each: a stub of 7..9 cells with an old scent
 mark at its end.
 
-**Cinderwick** (`src/town/town.lu`; the block plan of item 8, from the maintainer's play of `cd7e5022`: "I
+**Cinderwick** (`src/town/town.lu`; the block plan of item 8, from a playtest of `cd7e5022`: "I
 was hoping the town map would be more rectangular, that is take up more width of the screen"): a rectangle
 across the field. The lane (half width 4, the route's spine) runs the town's 240 rows with a verge of 4
 cells of ash; 14 plots a side from row 20 every 14 rows (a thirteen-row house with its walls on the first
@@ -1300,7 +1300,7 @@ durations/hits and the before/after frames are retained as evidence.
 
 ## The three strikes and the HUD (cb07, 2026-10-27)
 
-The maintainer's word after playing cb04b and cb05: "Attack combos STILL
+The playtest's word after cb04b and cb05: "Attack combos STILL
 aren't rendering. It should attack forwards-left, forwards-right, then
 straight forwards with a head shake." cb04b's lean was a quarter cell
 forward and half a cell across for one tick, rounded to one braille pixel:
@@ -1401,7 +1401,7 @@ ten seeds at each field. Before (36/22): Book-II fells it in 94 ticks losing 0 o
 no-parry fells it in 62 ticks losing 12 (one blow of 22 less the rally's regain). After (20/14): Book-II 70
 ticks, 0 lost; no-parry 38 ticks, 0 lost — the blow that landed at 36 now never lands before the third bite
 fells it, and a blow that does land costs 14 (27 %) where it cost 22 (42 %). The scripted cub was never in
-danger either way, as cb05 found; the maintainer's losses are a human's, and the numbers cut what a missed
+danger either way, as cb05 found; a player's losses are a human's, and the numbers cut what a missed
 parry costs. cb05's crossing census stays ten of ten at both fields and its hitbox audit green; the boss
 census stays 400 of 400.
 
@@ -1539,11 +1539,11 @@ Ghostty key capture remains needed if the report persists.
 
 ## The map overhaul, 2026-10-28 (cb14, proposed)
 
-The maintainer's word on the second playtest (`the-maintainer-s-notes.md` items 4, 10 and 12): "We want more areas.
+The second playtest's word (its notes, items 4, 10 and 12): "We want more areas.
 The game is too short." / "Exploration is only rewarded in early levels. Only early levels have branch-off paths." /
 "Boss arenas are too small across the board." The orchestrator's proposals (`the-proposals.md` section 3) name the
 five areas, their lore, their sprites, their placement, the branches and the arenas; this section is what was built.
-Every value is proposed; every ruling is a recommendation the lane implemented, the maintainer's to change by a line.
+Every value is proposed; every decision is a recommendation that was implemented, open to change by a line.
 
 **R-cb14-1 (recommended A, implemented): the Howe has no den.** The last rest is the Hush's cold den (den 6); the
 Howe and Gravehollow are the walk to the end. **R-cb14-2 (recommended A, implemented): the Underteeth's squeeze
@@ -1553,7 +1553,7 @@ den's arena; the proposals put the Howe "between the Hush and Gravehollow", whic
 keep apart (the dark wood with the way to the old den; the old den itself). Area 5 keeps its id and the cold den
 and is the Hush (160 rows: the wood, its arena rows cut); Gravehollow is area 12 (128 rows: the stone mouth at its
 entry, the old den's bowl at row 89). B would put the Howe before area 5 unchanged, with the cold den right after
-the stone mouth, which is what the maintainer's "a den here makes the end easier" refuses. **R-cb14-4 (recommended
+the stone mouth, which is what the playtest's "a den here makes the end easier" refuses. **R-cb14-4 (recommended
 A, implemented): the lookout's reveal is a schematic**, not a zoomed render: for sixty ticks the frame shows the
 whole of Thornmere as a climbing line of stations, the areas' names fading in four ticks apart where they lie, the
 Underteeth under the Teeth, the cub's area marked (B, a true pulled-back render of the terrain, is a renderer the
@@ -1562,7 +1562,7 @@ Teeth, the Shallows and the Hush (`wide.FOES_LATE_MAX` 12 -> 14); the new areas 
 `FOES_NEW_MIN/MAX`) until cb18 fills their tables. **R-cb14-6 (recommended A, implemented at the rebase onto
 cb15): the alcoves' pine, shard and tuft are cb15's items**: a dug alcove gives `pouch.PINE`, `ICE` or `TUFT`
 through `sim.give_item`, or leaves it on the ground at the cache when the stack is full, as cb15 does for marrow
-and yarrow (B, the scent placeholder of 30 kept until a later lane, is the other choice; the maintainer's to
+and yarrow (B, the scent placeholder of 30 kept until later work, is the other choice; open to
 overturn). The area and standing-stone lines are registered in the found-lore list by cb15's landmark path
 (`sim.hazards_step`, within four cells), the alcove lines by its dig path.
 
@@ -1674,17 +1674,17 @@ it has held 30 ticks (`score.SETTLE`). **The Hush's wait** (R-cb17-1 A): 300 tic
 silence after an entry while the cold den (den 6) is unlit, then the shadows' motif; once lit, the motif at
 once. **The bank** (R-cb17-2 A): a replay's mixer holds the cues its own scenes reach, at most the engine's
 sixteen. **The prepare** (R-cb17-3 A): one part rendered, written and dropped at a time. The numbers (300
-ticks, row 150, the 60-row causeways, the parts' lengths and levels) are the maintainer's to change by play.
+ticks, row 150, the 60-row causeways, the parts' lengths and levels) are open to change by play.
 
 ## The NPCs, 2026-10-29 (cb16, proposed)
 
-The maintainer's word on the second playtest (`the-maintainer-s-notes.md` item 14): "There are no NPCs like were
+The second playtest's word (its notes, item 14): "There are no NPCs like were
 originally planned. Scatter a few around the map ... propose the lore and ideas for animal / ashen human characters
 to talk to and their dialogue." The orchestrator's proposals (`the-proposals.md` section 5, the bible's sections 15
 and 16) name the nine, where they stand, their roles and their lines; this section is what was built (`src/npc`,
 the rules in `src/sim/sim.lu`'s cb16 block, the drawings in `src/folk`, the frames in `src/talk`). The lines are
-section 5's, word for word (`npc.line`); every number is proposed; every ruling is a recommendation the lane
-implemented, the maintainer's to change by a line.
+section 5's, word for word (`npc.line`); every number is proposed; every decision is a recommendation that was
+implemented, open to change by a line.
 
 | who | where (`npc.place`, per seed) | role | lines |
 |---|---|---|---|
@@ -1874,7 +1874,7 @@ to break its tracking"). Recommend **A**, implemented: the lynx's fixture
 meadow on the way (cb15), and the fighter eats one on a bleed through the
 paused pouch; every world is won in one life again (`fairness lynx attempts
 1:100 … hits 107 20 32 unparryable_hits 32 … damage_events 208`). **B** would
-shorten or narrow the bleed (a balance change, the maintainer's); **C**
+shorten or narrow the bleed (a balance change, a design choice); **C**
 would let the witness and the gate admit the falls. A fighter that licks
 (still twenty ticks) was tried twice: never safe within the lynx's 18-tick
 recoveries, and backing out past its ledge range first left four worlds
@@ -1890,19 +1890,19 @@ before resetting the encounter. A full ground pool retains the tag and
 retries after space opens rather than deleting or duplicating the return.
 **B** would persist held thefts, requiring CUB 9 / journey 8 and migrations
 from the real trunk CUB 8 writer (cb16's). A keeps the existing living-foe reset rule
-and avoids extending persistent state; the final choice belongs to the maintainer; this recommendation is not a ruling.
+and avoids extending persistent state; the final choice was left open; this recommendation is not a decision.
 
 Burn/flash, held theft, branch progress and attack modes are transient;
 save/load resets them. CUB 8 (cb16's: CUB 7's lines and the `npcs` line),
 journey 7's 239 values and the 48 lore slots stay unchanged; cb18 adds no
 saved state. Existing masks keep old guard ordinals; new foes append.
-(Superseded for the held theft by cb19, below: the maintainer ruled **B**.)
+(Superseded for the held theft by cb19, below: **B** was chosen.)
 
 ## The three rulings (cb19, 2026-11-01)
 
-The maintainer's rulings on cub#89 ("Apply the spacing rule to every foe"),
-cub#91 (A) and R-cb18-3 (B), and cub#90's flaky row. Every ruling below is a
-recommendation the lane implemented, the maintainer's to change by a line.
+The decisions on cub#89 ("Apply the spacing rule to every foe"),
+cub#91 (A) and R-cb18-3 (B), and cub#90's flaky row. Every decision below is a
+recommendation that was implemented, open to change by a line.
 
 ### Every foe's spawn keeps the NPCs' talk radius (cub#89 A)
 

@@ -10,7 +10,7 @@
 //! a key is held by the engine's model from its autorepeat ticks alone.
 //! Trunks, deep forest and the Ashwater stop it. The stats of section 3 are
 //! here as the first constants (every number `docs/DESIGN.md`'s, proposed;
-//! R-CB-7: the maintainer's by play): the scaffold moves a fresh cub with
+//! open to change by play): the scaffold moves a fresh cub with
 //! heart, wind, fang, paw and nose at 1; the fight, den and scent loop follows below.
 
 use controls
@@ -39,9 +39,9 @@ pub const TROT_V: int = 36
 
 /// The pace dial (R-cb02c-1 A): the trot, the sneak, the turn rate, the
 /// acceleration, the braking and the foes' speeds are its products. 110
-/// was cb01b's ("Bump cub speed by 10 %"); the maintainer's word on
+/// was cb01b's ("Bump cub speed by 10 %"); the playtest's word on
 /// cb02b's build, 2026-10-25: "The cub moves much too slowly", so 165,
-/// half as fast again; the maintainer's standing word on that build, 2026-10-26:
+/// half as fast again; the playtest's standing word on that build, 2026-10-26:
 /// "The cub moves much too slowly … Bump the cub speed by 20 %", so 198
 /// (cb03). The one constant to move: everything below
 /// follows it, rounded to the nearest unit.
@@ -77,7 +77,7 @@ pub const FOE_TURN_V: int = FOE_STALK_V / 2
 pub const FOE_TURN_RATE: int = 16
 
 /// The dial at which cb02c set the stride and the standing sway (the
-/// maintainer's "Make it natural" on cb02b's build): the gait's base. The
+/// playtest's "Make it natural" on cb02b's build): the gait's base. The
 /// stride and the sway scale with the dial from here (R-cb03-5 A), so a
 /// faster cub strides longer, not quicker: the wag and the paws keep the
 /// cadence in seconds that cb02c's play set, and a tail frame still holds
@@ -90,7 +90,7 @@ pub const GAIT_BASE_PERCENT: int = 165
 /// is four cells, a stride a little under it.
 pub const STRIDE: int = (832 * WALK_PERCENT + GAIT_BASE_PERCENT / 2) / GAIT_BASE_PERCENT
 
-/// One wag of the tail: two strides (R-cb02c-2 A, the maintainer's word,
+/// One wag of the tail: two strides (the playtest's word,
 /// 2026-10-25: "its tail oscillates too quickly. Make it natural."). The
 /// tail is tied to the gait, never to the tick: 26 ticks (0.9 s) at the
 /// trot, 18 at half as fast again.
@@ -2177,7 +2177,7 @@ pub fn title(mut s: Sim) {
 /// Idle ticks on the title before the demo plays (ten seconds).
 pub const TITLE_IDLE: int = 300
 
-// Bodies (cb02c; the maintainer's word, 2026-10-25: "Enemies should never
+// Bodies (cb02c; the playtest's word, 2026-10-25: "Enemies should never
 // overlap with the cub. They should have collision to prevent weird attack
 // moments where the enemy is behind the cub and can't be hit."). A body is
 // the rectangle of cells a creature's drawing covers (`silhouette`'s sizes,
@@ -4152,7 +4152,7 @@ fn boss_speed(kind: int) -> int {
 }
 
 /// A boss's turn rate, heading units a tick: the boar turns slowly (the
-/// maintainer's flank), the lynx quickly.
+/// playtest's flank), the lynx quickly.
 fn boss_turn(kind: int) -> int {
     match kind {
         4 => 8,

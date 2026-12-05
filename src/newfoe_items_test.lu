@@ -172,7 +172,7 @@ fn test_cb18_inventory_pauses_burn_and_flash_until_close() {
 }
 
 fn test_cb18_save_reload_discards_only_transient_status_and_held_theft() {
-    // cb19 (R-cb18-3 B, the maintainer's ruling): the reload still discards
+    // cb19 (adopted): the reload still discards
     // the transient statuses and now keeps the theft, given back to the
     // Stand's marten that took it (by its spawn, the journey's `thefts`).
     var j = fight.journey_at(1, 80, 24, sim.LYNX)

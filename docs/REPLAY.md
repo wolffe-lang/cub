@@ -357,7 +357,7 @@ snuffed wisp remains alive.
 
 Key ids 0..37 are unchanged and no key is added. A live recording begins
 with `journey 8` and `saved-0` through `saved-241`: journey 7's 239 values,
-then the three kept thefts (R-cb18-3 B, the maintainer's ruling): the
+then the three kept thefts (adopted): the
 pouch kind each of the Stand's martens holds, by its spawn (its rank among
 the area's martens, cb18's rows 56, 144, 192 order), or -1. `saved-239` ..
 `saved-241` are the appended numeric events 253..255 (`EV_COUNT` 256).

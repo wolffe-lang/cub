@@ -21,7 +21,7 @@ indices; the plain tier uses the sixteen console colours. These are proposed
 | weasel | 130 | 1 |
 | fox | 166 | 9 |
 
-**The path (cb02c, 2026-10-25).** The maintainer's word: "The branch paths should be the
+**The path (cb02c, 2026-10-25).** The playtest's word: "The branch paths should be the
 same color as the coastline/forest paths." Every path cell has one ground per area,
 `forest.path_kind`: on the coast the shore's gravel, for the shore, the thorn route, the
 four branches and their alcoves, the log's branch and the gate's exit alike (rich marks

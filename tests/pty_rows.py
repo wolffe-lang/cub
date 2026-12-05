@@ -1978,7 +1978,7 @@ ROWS['cb13-registry-files'] = cb13_registry_files
 
 def _cb19_home(ctx, name, legacy=None):
     """A private HOME whose ~/.cub/save is `legacy` (the CUB 1 fixture,
-    cb02's encoding, by default). Never the maintainer's ~/.cub/."""
+    cb02's encoding, by default). Never a player's own ~/.cub/."""
     root = Path(ctx.ROOT) / 'target' / 'pty' / name
     root.mkdir(parents=True, exist_ok=True)
     home = Path(tempfile.mkdtemp(prefix='home-', dir=root))

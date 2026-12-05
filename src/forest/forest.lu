@@ -14,7 +14,7 @@
 //! keeps) and Gravehollow (the old den in the deep wood, the pack's scent
 //! everywhere, the shadow alpha's clearing).
 //!
-//! cb05 widened the forest (the maintainer's word, 2026-10-26: "areas are
+//! cb05 widened the forest (the playtest's word, 2026-10-26: "areas are
 //! also too small ... Dens are too frequent and too close ... Remove
 //! sawtooth paths"): every area has its own length (`length`, R-cb05-2 A),
 //! at most two dens an area at least `DEN_SPACING` route cells apart
@@ -1159,7 +1159,7 @@ pub fn near_route(seed: int, field: int, x: int, at: int) -> bool {
 }
 
 /// The one ground every path cell of an area draws (cb02c; the
-/// maintainer's word, 2026-10-25: "The branch paths should be the same
+/// playtest's word, 2026-10-25: "The branch paths should be the same
 /// color as the coastline/forest paths."): the shore's gravel on the
 /// coast, for the shore, the thorn route, every branch and alcove, the
 /// log branch and the gate's exit alike; the grass inland, under the

@@ -56,8 +56,8 @@ Thornmere's woods to the south and the sides.
 
 ## The cub
 
-2026-10-25 — the maintainer's word: "The sprite when moving sideways should look the same as its north-south orientation."
-2026-10-25 (cb02b) — the maintainer's word: "make the wolf cub sprite more shaped like a wolf — currently it looks like a guy
+2026-10-25 — the playtest's word: "The sprite when moving sideways should look the same as its north-south orientation."
+2026-10-25 (cb02b) — the playtest's word: "make the wolf cub sprite more shaped like a wolf — currently it looks like a guy
 holding a sword — and changing to left/right motion still distorts the sprite past recognizability from the north/south
 orientation; it should look the same, just rotated."
 
@@ -74,7 +74,7 @@ drawn where it is thin; the ground shows through its unlit cells. The poses are 
 drawing: a walk sets the paws out, a sneak tucks the muzzle and lays the ears back, a pant lays them flat
 and opens the mouth.
 
-2026-10-25 (cb02c) — the maintainer's word: "its tail oscillates too quickly. Make it natural." The tail and
+2026-10-25 (cb02c) — the playtest's word: "its tail oscillates too quickly. Make it natural." The tail and
 the paws follow the gait, the ground the cub covers, never the tick (R-cb02c-2 A): the paws step twice a
 stride, the tail wags once in two strides, through five frames walking (the tip two pixels either side of
 the middle, the root one) and three standing, sneaking or panting (one pixel each side, a slow sway). At the
@@ -142,7 +142,7 @@ the existing cardinal cub's one-cell passages.
 
 ## Bodies (cb02c)
 
-2026-10-25 — the maintainer's word: "Enemies should never overlap with the cub. They should have collision
+2026-10-25 — the playtest's word: "Enemies should never overlap with the cub. They should have collision
 to prevent weird attack moments where the enemy is behind the cub and can't be hit." What is drawn is what
 collides: a body is its drawing's rectangle (`silhouette.footprint`, held to the bitmaps by `gait_test`),
 the cub's turned the way the frame draws it. No two bodies share a cell; the leaps stop at a body, drawn or
@@ -169,7 +169,7 @@ mark `·` `․` `░`; plain bright black with `.` `,` `:`), then grass and Thor
 texture (grass `⠖⠶`, trunks `┃`, canopy `⣿⣶⣮⠶` in two greens) on the forest floor. The deep forest is the
 same four glyphs in the deep green alone, with the same trunks among them (plain `& % * ;` and `|`),
 everywhere: beyond an area's bounds, beyond the jetties, in the thicket's dense patches, so there is no
-flat fill anywhere on the screen (cb02b; the maintainer's word: "fix the forest to use the forest
+flat fill anywhere on the screen (cb02b; the playtest's word: "fix the forest to use the forest
 texture throughout"). Two adjacent foliage cells are never the same glyph: the variant alternates its
 glyph set by the cell's parity (`art.terrain_row`), which the census holds (`coast.texture`, FLAT_MAX 2,
 TEXTURED_MIN 90 %). Trunks, deep forest and water stop the cub; grass, gravel, reeds and canopy are open
@@ -186,7 +186,7 @@ The thicket and meadow now have dusk palettes. Night and the later areas remain 
 
 ## Combat sheet vocabulary (2026-10-25)
 
-2026-10-25 — the maintainer's word: "Enemies don't look like enemies; all enemies should have sprites."
+2026-10-25 — the playtest's word: "Enemies don't look like enemies; all enemies should have sprites."
 
 Every foe has a sprite on both tiers, with its windup tell as a posture.
 This rule applies to later foes and bosses, not just the weasel and fox.
@@ -509,7 +509,7 @@ Water is now row6,column1, below the status numbers and both scalable bars.
 
 ## The strikes and the big number (cb07)
 
-2026-10-27 — the maintainer's word: "Attack combos STILL aren't rendering. It should attack forwards-left,
+2026-10-27 — the playtest's word: "Attack combos STILL aren't rendering. It should attack forwards-left,
 forwards-right, then straight forwards with a head shake. … Scent reporting should just be a number and it should
 be bigger, and it should be in the bottom right hand corner. … Have the health and stamina be flush against the map
 background."

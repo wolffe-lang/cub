@@ -3,8 +3,8 @@
 //! Ember the fox), three ashen humans (the Charcoal-burner, the Ferryman,
 //! the Hermit: ash in the shape of the people who burned the forest, grey,
 //! slow, harmless) and the lost (Fenn, Bracken, Loam: shades that were pack
-//! wolves). Who they are, what they say (section 5's lines, verbatim; the
-//! maintainer changes a line by a line), where each stands per seed (cb14's
+//! wolves). Who they are, what they say (section 5's lines, verbatim; a
+//! line changes by a line), where each stands per seed (cb14's
 //! anchors), what the traders sell and for how much. Pure data and rules on
 //! plain numbers: the simulation (`sim`) keeps their state and applies them,
 //! `talk` draws the speech frame and the trade list, `folk` the sprites.

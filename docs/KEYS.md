@@ -140,7 +140,7 @@ The retained Mac failure included sends at602.493 and670.008ms for nominal
 
 ## Physical Shift+Space probe, 2026-10-25
 
-In the maintainer's play terminal, `TERM=xterm-256color`, the pinned engine
+In the playtest terminal, `TERM=xterm-256color`, the pinned engine
 keyprobe received `20  b' '` for Shift+Space, then `71  b'q'`. This is a
 physical-key measurement supplied from that session, not injected pty
 input; the terminal application name was not supplied, so it is not a
