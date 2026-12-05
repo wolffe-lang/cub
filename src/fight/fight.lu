@@ -167,7 +167,7 @@ pub fn journey_at(seed: int, cols: int, rows: int, kind: int) -> sim.Sim {
 }
 
 /// The journey a boss's fight starts from: `journey_at`'s, and for the
-/// lynx a full stack of yarrow (R-cb18-5 A: the bible's answer to its
+/// lynx a full stack of yarrow (adopted: the bible's answer to its
 /// bleeding, §9; the cub comes to the Teeth through the meadow, where it
 /// grows, #73). The dens' journeys (`proof`) keep `journey_at`'s pouch.
 pub fn fight_journey(seed: int, cols: int, rows: int, kind: int) -> sim.Sim {
@@ -269,7 +269,7 @@ fn side_of(s: sim.Sim, i: int, mut st: Fighter) -> int {
 pub fn fight_keys(s: sim.Sim, i: int, mut st: Fighter) -> List[int] {
     var keys = List[int]()
     if s.action == sim.FALL || s.den { return keys }
-    // R-cb18-5 A: bleeding with yarrow in the pouch, the paused pouch, the
+    // Adopted: bleeding with yarrow in the pouch, the paused pouch, the
     // yarrow, its Consume (the walker's own keys for a new foe's bleeding).
     if s.pouch.open {
         if s.pouch.bleeding > 0 && sim.item_count(s, pouch.YARROW) > 0 {
@@ -645,7 +645,7 @@ fn count_hit(s: sim.Sim, before: int, bleeding: int, ticks: int, mut out: Outcom
     if s.health >= before { return }
     out.damage += 1
     let g = copy s.foes[i]
-    // R-cb18-4 B: a bleed tick is a damage event, never a strike of the
+    // Adopted: a bleed tick is a damage event, never a strike of the
     // attack the boss happens to be in.
     let bled = if bleeding < ticks then bleeding else ticks
     if before - s.health <= bled { return }

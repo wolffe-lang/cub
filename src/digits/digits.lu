@@ -72,7 +72,7 @@ pub const RICH_ROWS: int = 3
 /// The plain tier's width in cells: three a digit and a cell between.
 pub fn plain_width(n: int) -> int { pixel_width(decimal(n)) }
 
-/// R-cb07-4, recommendation A: the plain tier's digits are the same
+/// Adopted: the plain tier's digits are the same
 /// three-by-five font in `#` cells, five rows tall. The alternative (B)
 /// is a three-row font of `_` and `|` strokes (`plain_cells_of` with
 /// `false`); this one line switches it.

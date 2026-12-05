@@ -130,7 +130,7 @@ fn test_cb02c_the_forest_is_not_the_path() {
 }
 
 fn test_cb02c_the_pace_scales_through_walk_percent() {
-    // R-cb02c-1 A: one dial; the turn rate, acceleration, braking and the
+    // Adopted: one dial; the turn rate, acceleration, braking and the
     // foes' speeds are its products of #10's values, to the nearest unit.
     assert(sim.WALK_PERCENT == 211, "a fifth faster again (cb03)")
     assert(sim.trot_at(1) == 80, "the trot: 8.79 cells a second")
@@ -156,7 +156,7 @@ fn test_cb02c_the_pace_scales_through_walk_percent() {
 fn test_cb02c_the_fox_keeps_up_on_the_straight_and_loses_in_the_turns() {
     // The duel (measure.duel): the cub and a fox from one start at full
     // speed. Thirty ticks east: the fox ahead. Eight ticks east then twelve
-    // turned south: the cub further south (R-cb02c-6 A, a turn it cannot
+    // turned south: the cub further south (adopted, a turn it cannot
     // make in one tick checks a foe's run).
     let (ahead, _) = measure.duel(30, 0)
     assert(ahead > 0, "the fox keeps up on the straight: {ahead}")
@@ -215,7 +215,7 @@ fn one_wag(paw: int, k: int, settle: int) -> (int, int, int, int, int) {
 }
 
 fn test_cb02c_the_tail_wags_on_the_gait_not_the_tick() {
-    // R-cb02c-2 A: one wag per two strides; ~0.9 s at the trot, ~2 s
+    // Adopted: one wag per two strides; ~0.9 s at the trot, ~2 s
     // standing, ~0.6 s at the fastest trot the game grants (paw 10).
     let (stand, slo, shi, _, _) = one_wag(1, 0, 0)
     assert(stand >= 59 && stand <= 60, "a standing sway of two seconds: {stand}")

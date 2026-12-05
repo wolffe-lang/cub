@@ -17,7 +17,7 @@ use walker
 /// Seeds the crossing census walks at each field.
 pub const CROSSING_SEEDS: int = 10
 
-/// The seeds that must survive at each field (R-cb05-5's bar: nine of ten).
+/// The seeds that must survive at each field (the adopted bar: nine of ten).
 pub const CROSSING_BAR: int = 9
 
 /// A fresh cub at Cinderwick's thorn throat: the Shingle's heart, no
@@ -297,7 +297,7 @@ pub fn town_map(seed: int, field: int) -> int {
 }
 
 /// Seeds the encounter census fights at each field, and how many must
-/// come out under the bar (#56, R-cb07-1: nine of ten).
+/// come out under the bar (#56, adopted: nine of ten).
 pub const ENCOUNTER_SEEDS: int = 10
 
 /// The bar: at most this share of `health_max` lost to one Ashen.

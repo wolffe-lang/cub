@@ -1,6 +1,6 @@
 //! sim — the cub on the Shingle: a position, a heading, a speed and the
 //! held keys that steer them, over `terrain`'s ground, with the camera on
-//! the cub (ruling #130, R-CB-3: a scrolling world, not screens). Pure and
+//! the cub (a scrolling world, not screens). Pure and
 //! deterministic: a run is a function of the seed and the keys by tick
 //! (the track's rule 3), which is what the goldens pin.
 //!
@@ -663,7 +663,7 @@ pub fn resize(mut s: Sim, cols: int, rows: int) {
     s.rows = rows
 }
 
-/// The cub's screen row: the centre (R-CB-3, the camera on the cub).
+/// The cub's screen row: the centre (the camera on the cub).
 pub fn screen_row(s: Sim) -> int {
     s.rows / 2
 }
@@ -1313,7 +1313,7 @@ fn hurt_damage(mut s: Sim, damage: int, status: bool) {
         s.deaths += 1
         mark_time(mut s)
         // Replace, never accumulate: a second death destroys the first mark;
-        // the scent it held is lost for good (R-CB-1), and counted (#30).
+        // the scent it held is lost for good, and counted (#30).
         if s.mark { s.lost += s.mark_scent }
         if s.pouch.tuft > 0 {
             s.pouch.tuft -= 1
@@ -2212,7 +2212,7 @@ pub fn quarter(heading: int) -> int {
     ((heading + 32) % TURN + TURN) % TURN / 64
 }
 
-// R-cb08-6 A keeps #55's locked-roll target-facing rule. A one-line
+// The adopted rule keeps #55's locked-roll target-facing rule. A one-line
 // switch to false selects reading B: the body faces travel while locked.
 const LOCKED_ROLL_FACES_TARGET: bool = true
 
@@ -2483,7 +2483,7 @@ fn turn_foe(mut s: Sim, i: int, heading: int) {
 }
 
 /// The cub's body takes the facing it wants (a turn's eighth, an
-/// attack's aim). A foe in the way of the swing steps aside (R-cb02c-5 A:
+/// attack's aim). A foe in the way of the swing steps aside (adopted:
 /// the body that did not attack yields to the cub's turn, as a tie goes
 /// against the foe); with no room the cub's body keeps its facing this
 /// tick, so a turn never swings the cub into a foe.
@@ -2543,7 +2543,7 @@ pub const FOE_STALK_V: int = (44 * WALK_PERCENT + PACE_BASE_PERCENT / 2) / PACE_
 /// Retreat: 48 at #10's pace, scaled; faster than a fresh cub's trot.
 pub const FOE_RETREAT_V: int = (48 * WALK_PERCENT + PACE_BASE_PERCENT / 2) / PACE_BASE_PERCENT
 
-/// Arrow aim memory shared in name and duration with pack pk06b (500 ms).
+/// Arrow aim memory shared in name and duration with pack#33 (500 ms).
 pub const AIM_WINDOW_TICKS: int = 15
 
 fn aim_axis_order(s: Sim, axis: int) -> int {
@@ -2924,7 +2924,7 @@ pub fn inherited_area_foes_as(
     var group = 0
     while group < group_count(area) {
         let (row, count, first, rest) = group_plan(seed, area, group)
-        // R-cb19-1 A: a group inside an NPC's talk radius moves along its
+        // Adopted: a group inside an NPC's talk radius moves along its
         // route, together, by the fewest rows the den rule allows.
         let at = spaced_row(
             seed,
@@ -2987,7 +2987,7 @@ pub fn inherited_area_foes_as(
         let (_, _, wide, _) = silhouette.footprint(w, 12, 0)
         let len = forest.branch_len(seed, field, area, cache)
         let guards = if cache == 0 && !late then 3 else if cache <= 1 then 2 else 1
-        // R-cb19-1 A: guards inside an NPC's talk radius step back along
+        // Adopted: guards inside an NPC's talk radius step back along
         // their branch together, the fewest cells that clear it.
         let shift = spaced_shift(seed, field, area, cache, kind, len, wide, guards, near)
         var guard = 0
@@ -3026,7 +3026,7 @@ fn home_at_ember(seed: int, field: int, mut foes: List[Foe], member: int) {
     foes[i].home_y = (ey + 3 * member) * FP + FP / 2
 }
 
-/// How many foe groups an area's route holds (#54, R-cb05-4 A: twelve to
+/// How many foe groups an area's route holds (#54, adopted: twelve to
 /// eighteen foes in each big area with the guards; eight to twelve in the
 /// later three; the Shingle's three tutorial groups unchanged).
 pub fn group_count(area: int) -> int {
@@ -3063,7 +3063,7 @@ pub fn group_plan(seed: int, area: int, g: int) -> (int, int, int, int) {
     }
     if area == forest.TOWN {
         let row = (
-            // R-cb05-5: one pair in the lane's first third (row 40 of
+            // Adopted: one pair in the lane's first third (row 40 of
             // 240); the rest beyond the first cross street.
             if g == 0 {
                 40
@@ -3195,7 +3195,7 @@ fn group_clear(
     true
 }
 
-/// R-cb19-1 A, a route group: the row the den rule gave (`at`) when every
+/// Adopted, a route group: the row the den rule gave (`at`) when every
 /// member keeps the gap there; otherwise the nearest row along the same
 /// route, forward on a tie, where every member keeps it and the den rule
 /// holds. The group moves together; it keeps its area, kinds and count.
@@ -3231,7 +3231,7 @@ fn spaced_row(
     at
 }
 
-/// R-cb19-1 A, a branch's guards: 0 when every guard keeps the gap where
+/// Adopted, a branch's guards: 0 when every guard keeps the gap where
 /// the seed put it; otherwise the fewest cells (back toward the route
 /// first) the whole set steps along its branch so every guard keeps it,
 /// still on the branch (0..len).
@@ -3275,7 +3275,7 @@ fn spaced_shift(
     0
 }
 
-/// R-cb19-1 A, a guard with no route of its own (the coast's alcove fox, a
+/// Adopted, a guard with no route of its own (the coast's alcove fox, a
 /// yard's Ashen): the fixed-point point where the seed put it when it keeps
 /// the gap; otherwise the nearest open cell (Manhattan rings, the cell's
 /// own corner kept) that does.
@@ -3354,7 +3354,7 @@ pub const ASHEN_DAMAGE: int = 14
 /// A parry's stagger, ticks: twice an ordinary foe's.
 pub const ASHEN_STAGGER: int = 60
 
-/// How far an Ashen hears a trotting cub, cells (R-cb05-5: sixteen was a
+/// How far an Ashen hears a trotting cub, cells (adopted: sixteen was a
 /// swarm's reach on the second area; ten lets a cub pick its fights).
 pub const ASHEN_HEARING: int = 10
 
@@ -4021,7 +4021,7 @@ pub fn cue_hook(cue: int) -> str {
 // least the parry window; the one unparryable attack beaten by a dodge),
 // a second phase at half health, poise instead of a stagger on every bite,
 // and a beaten state the save keeps that opens the boss's shortcut home.
-// Every number is `docs/DESIGN.md`'s, proposed (R-CB-7).
+// Every number is `docs/DESIGN.md`'s, proposed.
 
 /// Old Snag, the boar of the thicket.
 pub const BOAR: int = 4
@@ -4164,7 +4164,7 @@ fn boss_turn(kind: int) -> int {
 
 /// One telegraphed attack: its windup (the tell, ticks), its active ticks,
 /// its recovery, its damage, its reach in cells (counted from the bodies,
-/// R-cb02c-4 A), whether a parry turns it, how fast it travels (FP units a
+/// adopted), whether a parry turns it, how fast it travels (FP units a
 /// tick along the committed line; 0 for a standing attack), and whether it
 /// hits all round (the stamp) rather than in the cone ahead.
 pub struct Move {
@@ -5430,8 +5430,8 @@ fn set_npc_flag(mut s: Sim, flag: int) {
     if !npc_flag(s, flag) { s.npc_flags += flag }
 }
 
-/// Whether Dunmoss has dug the sett (#88, R-cb16-4 A: the dig opens it;
-/// the squeeze still wants the paw, R-cb14-2 A).
+/// Whether Dunmoss has dug the sett (#88, adopted: the dig opens it;
+/// the squeeze still wants the paw).
 pub fn sett_dug(s: Sim) -> bool { npc_flag(s, npc.DUG) }
 
 /// Whether an NPC lives (a boss led to it kills it; a bite kills one of
@@ -6323,7 +6323,7 @@ pub fn thefts_valid(v: List[int]) -> bool {
     true
 }
 
-// Public pouch APIs only. R-cb19-3 A: a marten holding an item cannot
+// Public pouch APIs only. Adopted: a marten holding an item cannot
 // steal a second; its bite does its plain damage.
 fn marten_steal(mut s: Sim, i: int) {
     if s.foes[i].stolen_item >= 0 { return }
@@ -6332,7 +6332,7 @@ fn marten_steal(mut s: Sim, i: int) {
         let taken = take_one(mut s, kind)
         if taken >= 0 {
             s.foes[i].stolen_item = taken
-            // R-cb18-3 B: the journey keeps it for this marten's spawn.
+            // Adopted: the journey keeps it for this marten's spawn.
             let k = marten_slot(s, i)
             if k >= 0 { s.thefts[k] = taken }
             return

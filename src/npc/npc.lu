@@ -213,7 +213,7 @@ pub const W_STORY: int = 6
 
 /// Prices in scent (the-proposals.md section 4: yarrow 20, pine 50, the
 /// tuft 600; section 5: the dig 150, the toll 60; marrow at Dunmoss the
-/// bible's section 15 price, 35, R-cb16-5 A). The story costs no scent: a
+/// bible's section 15 price, 35). The story costs no scent: a
 /// marrow.
 pub fn price(ware: int) -> int {
     match ware {

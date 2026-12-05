@@ -154,7 +154,7 @@ fn later_line(id: int) -> str {
 /// What a cache holds when dug: a lore line (`LORE`), a marrow bone or a
 /// sprig of yarrow; #80's alcoves also a bundle of pine, a shard of ice
 /// or the mother's tuft (the-proposals.md section 4's kinds; since #73's
-/// merge #73's pine, ice and tuft, `sim.reward_item`, R-cb14-6 A).
+/// merge #73's pine, ice and tuft, `sim.reward_item`).
 pub const LORE: int = 0
 
 /// The reward: marrow (the bible's section 7).

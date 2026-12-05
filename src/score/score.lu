@@ -1,5 +1,5 @@
 //! score — the cub's soundtrack (#24, M-CB3's game half): original parts
-//! (`score/*.part`, px32's part format, carried in the binary by
+//! (`score/*.part`, pax#36's part format, carried in the binary by
 //! tools/score-embed as `parts.lu`) rendered once by the engine's mixer,
 //! and the cue schedule that chooses which sounds. An area's part loops
 //! while the cub is in it; the title's plays over the opening; a den's
@@ -13,9 +13,9 @@
 //! a WAV per part written at start and handed to the engine's output
 //! owner (`sound.start`: afplay on macOS, paplay on Linux), ended with
 //! std.process's kill-then-wait when the cue changes and started again
-//! when its length is up (the loop). lr01's engine mixes prepared PCM and
+//! when its length is up (the loop). lair#8's engine mixes prepared PCM and
 //! streams none (lair's docs/SOUND.md), so the live path carries a cut
-//! where the mixer carries a fade: R-cb03-1 B; the note says so and names
+//! where the mixer carries a fade (adopted); the note says so and names
 //! the lair need. The music is original to cub.
 //!
 //! #84 wrote a part for every area and scene that had none: the ten
@@ -714,7 +714,7 @@ pub fn wav_names() -> List[str] {
 /// Render every part and write its WAV under the player's directory:
 /// loading work, measured by the caller. Every part is read first, so a
 /// part that does not parse writes nothing; then one part at a time is
-/// rendered, written and dropped with its region (R-cb17-3 A: the
+/// rendered, written and dropped with its region (adopted: the
 /// prepare's peak is one part's PCM, not the bank's). The files are the
 /// sink. 0, or 2 with the fault named on stderr.
 pub fn write_wavs(p: Player) -> int {

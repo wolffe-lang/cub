@@ -268,7 +268,7 @@ fn test_cb03_the_sheet_holds_the_bands_and_the_breath() {
 }
 
 fn test_cb03_the_gait_scales_with_the_dial() {
-    // R-cb03-5 A: a faster cub strides longer, not quicker; the wag and
+    // Adopted: a faster cub strides longer, not quicker; the wag and
     // the paws keep #23's cadence in seconds (gait_test pins the ticks).
     assert(sim.GAIT_BASE_PERCENT == 165, "cb02c's dial is the gait's base")
     assert(sim.STRIDE == (832 * sim.WALK_PERCENT + 82) / 165, "the stride: 832 at 165")

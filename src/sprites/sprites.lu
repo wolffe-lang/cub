@@ -1,4 +1,4 @@
-//! sprites — cub's semantic sprites to cells: the sprite table (R-cb00-2 A:
+//! sprites — cub's semantic sprites to cells: the sprite table (adopted:
 //! the game owns its sprites, the engine's `tier` the tiers and the colour
 //! machinery). Two tiers, as pack's:
 //!

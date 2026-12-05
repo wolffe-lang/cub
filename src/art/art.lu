@@ -1606,7 +1606,7 @@ pub fn draw_foes(s: sim.Sim, t: int, mut g: grid.Grid) {
     }
 }
 
-/// R-cb19-2 A, how the cub can tell: a marten holding a stolen item has it
+/// Adopted, how the cub can tell: a marten holding a stolen item has it
 /// in its jaws, one cell ahead of its head along its facing, on both tiers
 /// (`inventory.carried`), up its trunk too.
 pub fn draw_marten_carry(s: sim.Sim, t: int, mut g: grid.Grid, f: sim.Foe) {
@@ -2158,13 +2158,13 @@ pub const HUD_BAR_COL: int = 9
 /// The water line's row: straight under the stamina bar.
 pub const HUD_WATER_ROW: int = 5
 
-/// R-cb07-3, recommendation A: the water charges stay on the play HUD as
+/// Adopted: the water charges stay on the play HUD as
 /// a line under the bars. The alternative (B) keeps them in the `--hud`
 /// debug line only (`hud_text` carries them either way); this one line
 /// switches it.
 pub const HUD_WATER_LINE: bool = true
 
-/// R-cb07-5, recommendation A: the `scent` label stays beside the number
+/// Adopted: the `scent` label stays beside the number
 /// however many digits it has (the field grows leftward past twelve
 /// columns at four digits). The alternative (B) drops the label at four
 /// digits and more; this one line switches it.
@@ -4483,7 +4483,7 @@ pub fn new_foe_sheet(t: int, kind: int) -> grid.Grid {
     g
 }
 
-/// R-cb18-1 A: dim the palette, never the glyphs, on BOTH tiers.
+/// Adopted: dim the palette, never the glyphs, on BOTH tiers.
 /// Bold must be removed or terminals commonly ignore the dim request.
 pub fn dim_moth_palette(s: sim.Sim, mut g: grid.Grid) {
     if !sim.moths_near(s) { return }

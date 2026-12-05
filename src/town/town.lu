@@ -24,7 +24,7 @@ use world
 /// Fixed-point units a cell.
 pub const FP: int = 256
 
-/// The town's length along the route, cells (R-cb05-2 A, shrunk from 288
+/// The town's length along the route, cells (adopted, shrunk from 288
 /// to pay for the width, item 8).
 pub const LENGTH: int = 240
 

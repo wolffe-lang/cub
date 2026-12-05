@@ -8,7 +8,7 @@
 //! `score.step` reading `score.scene_of` each tick: the cues a player
 //! hears, in order, with the area each starts in. The rows: every area
 //! the walk enters cues its own part on the tick it enters (the Hush its
-//! silence, then the shadows' motif 300 ticks on: R-cb17-1 A); the lookout
+//! silence, then the shadows' motif 300 ticks on, adopted); the lookout
 //! cues the reveal; the Mere's water the crossing; the Howe past its
 //! fourth standing stone the walk; the replay ends where the walk did.
 //! `cub --sound-census`: a line a cue, then the summary; exit 1 names the

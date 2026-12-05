@@ -8,7 +8,6 @@
 //! runner and the art study need (`--apply`, `--art-study`,
 //! `--probe-glyphs`, `--selftest`).
 //!
-//! Track 19 of the wolffe-lang planning repo, the cub track (ruling #130).
 //! #2 is the scaffold on the lair engine (M-CB0): the Shingle, a cub
 //! that walks and turns, the camera on it. The moves, the foes, the dens
 //! and the areas are #7's and #14's.
@@ -726,7 +725,7 @@ fn describe(seq: str) -> str {
 
 /// `--selftest`: cub's controls through the engine's decoder (every
 /// control, whole and split at every byte) and the diff property, on THIS
-/// binary, the tier that ships (pack's pk00 found the release tier's
+/// binary, the tier that ships (pack#4 found the release tier's
 /// mid-end miscompiling the decoder while the unit tests passed). Exit 1
 /// on any mismatch.
 fn run_selftest() -> int {

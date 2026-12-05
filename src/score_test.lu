@@ -14,7 +14,7 @@
 //! (a missing part is a red row here and a red cue-schedule golden in
 //! tools/score-check), the new parts' written lengths, the moments read
 //! from the game (the reveal, the crossing, the walk, the Hush's wait,
-//! R-cb17-1 A), the end's Moonford, the reveal held to its end, and every
+//! adopted), the end's Moonford, the reveal held to its end, and every
 //! scene script's bank inside the engine's sixteen.
 
 use forest
@@ -362,7 +362,7 @@ fn test_cb17_the_moments_are_read_from_the_ground() {
 }
 
 fn test_cb17_the_hush_waits_in_silence_while_its_den_is_unlit() {
-    // R-cb17-1 A: 300 ticks of the silence after an entry while the cold
+    // Adopted: 300 ticks of the silence after an entry while the cold
     // den is unlit, then the shadows' motif; once lit, the motif at once.
     var s = play(forest.HUSH)
     s.entered = s.tick

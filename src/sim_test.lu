@@ -158,7 +158,7 @@ fn test_the_stats_give_the_bars() {
 }
 
 fn test_cb01b_speed_scaling_keeps_the_weasel_bars() {
-    // #10's bars at #24's pace (R-cb02c-1 A: the dial at 198 since #24).
+    // #10's bars at #24's pace (adopted: the dial at 198 since #24).
     assert(sim.WALK_PERCENT == 211, "a fifth faster again than cb02c's 165")
     assert(sim.trot_at(1) == (38 * 211 + 50) / 100, "walk rounded to nearest FP unit")
     assert(sim.SNEAK_V == sim.trot_at(1) / 2, "sneak half the walk")

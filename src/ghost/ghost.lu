@@ -1,5 +1,5 @@
-//! ghost — the ghosts from replays (#30, the campaign's innovation 1,
-//! R-CB-1's spot). Every death writes the run to a `.pk` file (the
+//! ghost — the ghosts from replays (#30, the campaign's innovation 1:
+//! a death's spot). Every death writes the run to a `.pk` file (the
 //! engine's format, `write_ghost` in the entry); this module adds to that
 //! file the ghost's **trailer**: the cub's position, facing, pose and area
 //! on each of the last `TICKS` ticks, as numeric events in cub's own

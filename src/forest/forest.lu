@@ -238,7 +238,7 @@ pub fn field_of(cols: int) -> int {
 
 /// An inland area's half width, cells: half the field and a margin, so
 /// the grove covers the screen it was made for (48 at 80 columns, 108 at
-/// 200; R-cb02b-6 A).
+/// 200).
 pub fn half_width(field: int) -> int {
     field / 2 + 8
 }

@@ -549,7 +549,7 @@ pub fn foe_census() -> int {
                     area == forest.BRAMBLEHOLD ||
                     area == forest.LARKMEADOW
                 // #80: the Teeth, the Shallows and the Hush carry their
-                // alcove guards on top of R-cb05-4's band; the
+                // alcove guards on top of the adopted band; the
                 // new areas hold their guards alone until #86's foes.
                 let fresh = area >= forest.STAND
                 let lo = if big then FOES_BIG_MIN else if fresh then FOES_NEW_MIN else FOES_LATE_MIN
