@@ -1,6 +1,6 @@
 # The art study
 
-## The pouch and its finds (cb15)
+## The pouch and its finds (#73)
 
 `pouch-inventory`, `pouch-aim`, `pouch-drop-repickup`, `pouch-consume`,
 `pouch-lore` and `pouch-pickups` are two-tier replay goldens. The pouch is
@@ -27,16 +27,16 @@ The rule for the tiers (pack's campaign R-PK-4, the lair's): one cell model, two
 may use any code point in `docs/GLYPHS.md`; the plain tier uses code points 0-255 and the sixteen colours,
 what PAX's console font draws today. The sheet's plain half is held to that by `sprites_test` and `art_test`.
 
-## FALLEN and the counting corner (cb12)
+## FALLEN and the counting corner (#74)
 
 After the thirty-tick death dissolve has finished, the only ink is a centred
 70-column, fourteen-row `FALLEN` letterform on black, doubling its original
 seven-row strokes so half-closed eyelids visibly cut into the word. The rich tier uses
-full blocks in red196; plain uses bold `#` in bright red9 (SGR91), with identical geometry.
+full blocks in red 196; plain uses bold `#` in bright red9 (SGR91), with identical geometry.
 The word stays whole for twenty ticks, then the opening's exact rounded-eye
 mask and aperture frames run in reverse. Nothing is printed over the fade.
 `cb12-fallen-word`, `cb12-fallen-half` and `cb12-fallen-closed` pin both tiers;
-the half frame is death age65, the final closed frame age380.
+the half frame is death age 65, the final closed frame age 380.
 
 The corner's existing original digit font, colour, alignment and background
 are unchanged. A tick can draw several successive numbers: every integer is
@@ -57,7 +57,7 @@ Thornmere's woods to the south and the sides.
 ## The cub
 
 2026-10-25 — the playtest's word: "The sprite when moving sideways should look the same as its north-south orientation."
-2026-10-25 (cb02b) — the playtest's word: "make the wolf cub sprite more shaped like a wolf — currently it looks like a guy
+2026-10-25 (#22) — the playtest's word: "make the wolf cub sprite more shaped like a wolf — currently it looks like a guy
 holding a sword — and changing to left/right motion still distorts the sprite past recognizability from the north/south
 orientation; it should look the same, just rotated."
 
@@ -67,15 +67,15 @@ above facing north: the nose, the muzzle, the head with an ear out each side, th
 long body, the haunches and a tail trailing south (`src/silhouette/silhouette.lu`, `cub`). Facing east,
 south or west the frame draws the same bitmap turned a quarter, a half or three quarters, pixel for pixel:
 four cells by four north and south, eight by two east and west, the cub's own cell the second row and
-column of the four (R-cb02b-2 A; `grove_test` holds the east drawing to the north one pixel by pixel).
+column of the four (`grove_test` holds the east drawing to the north one pixel by pixel).
 Each cell becomes the full block where all eight pixels are lit, a half block where exactly one half is,
 and the braille pattern of its lit pixels otherwise, so the silhouette is solid where it is thick and
 drawn where it is thin; the ground shows through its unlit cells. The poses are frames of the same
 drawing: a walk sets the paws out, a sneak tucks the muzzle and lays the ears back, a pant lays them flat
 and opens the mouth.
 
-2026-10-25 (cb02c) — the playtest's word: "its tail oscillates too quickly. Make it natural." The tail and
-the paws follow the gait, the ground the cub covers, never the tick (R-cb02c-2 A): the paws step twice a
+2026-10-25 (#23) — the playtest's word: "its tail oscillates too quickly. Make it natural." The tail and
+the paws follow the gait, the ground the cub covers, never the tick: the paws step twice a
 stride, the tail wags once in two strides, through five frames walking (the tip two pixels either side of
 the middle, the root one) and three standing, sneaking or panting (one pixel each side, a slow sway). At the
 trot a wag is 0.9 s, at a grown paw's trot 0.6 s, standing 2 s. `silhouette.wag` holds the eight steps of a
@@ -86,9 +86,9 @@ footprint. Stamina is the fur: fresh, dim when tired or spent. The plain
 tier keeps the footprints in ASCII (`.^^.` over `####` over `.,..` north; `.=####^.` over `,=####>.`
 east). The posture marks sit clear of the silhouette in every facing.
 
-2026-10-26 (cb03) — posture as HUD (campaign innovation 5; pack's idea, cub's drawing): the numbers leave
+2026-10-26 (#24) — posture as HUD (campaign innovation 5; pack's idea, cub's drawing): the numbers leave
 the running HUD, and health is read from the cub as one reads a dog. The one silhouette gains a hurt set
-(`silhouette.cub_posed`, R-cb03-2 A), four bands by health:
+(`silhouette.cub_posed`), four bands by health:
 
 | band | the drawing, facing north |
 |---|---|
@@ -103,10 +103,10 @@ Stamina is the breath: standing, the shoulders (`.######.` → `########`) and t
 same 8 by 16 drawing, so what is drawn is still what collides. The sheet's `hurt` row draws the four bands
 walking north, its `breath` row the out-breath, the in-breath and the pant's two frames; `docs/GLYPHS.md`
 gained sixteen braille cells for them. The plain tier shows the hurt set (the ears' low row from hurt on,
-the tail `,` still on the left from badly hurt on) and the pant; it has no breath. cb01's health tail
-mark (`/ - _`) is gone with the bars; the numbers show at a den and on the death card (R-cb03-3 A).
+the tail `,` still on the left from badly hurt on) and the pant; it has no breath. #7's health tail
+mark (`/ - _`) is gone with the bars; the numbers show at a den and on the death card.
 
-## Eight-way cub (cb08)
+## Eight-way cub (#61)
 
 The diagonal set is a second original drawing facing north-east, on a
 16×16-pixel canvas: muzzle and two ears above the shoulders, a long body,
@@ -126,8 +126,8 @@ keeps its separate side-view drawing. Plain mode uses the same occupied
 cells in ASCII, with a slanted muzzle and comma tail. `diagonal-rich-80`,
 `diagonal-plain-80` and their field-200 companions in the art study show
 the pose vocabulary and the grown wolf.
-The exhaustive art goldens additionally index all410 parameter states
-(400 cub and10 grown), sharing75 identical drawings across their four
+The exhaustive art goldens additionally index all 410 parameter states
+(400 cub and 10 grown), sharing75 identical drawings across their four
 rotations, both tiers and80×24/200×60 fields. `diagonal-manifest.txt`
 maps every state to its sheet. The87-code-point diagonal repertoire is
 cached for the checked machine's budget and independently verified against
@@ -140,7 +140,7 @@ anchor-cell rule; actor collision and doorway shadows use the exact new
 rectangle. Enlarging terrain collision to the drawing would close even
 the existing cardinal cub's one-cell passages.
 
-## Bodies (cb02c)
+## Bodies (#23)
 
 2026-10-25 — the playtest's word: "Enemies should never overlap with the cub. They should have collision
 to prevent weird attack moments where the enemy is behind the cub and can't be hit." What is drawn is what
@@ -169,7 +169,7 @@ mark `·` `․` `░`; plain bright black with `.` `,` `:`), then grass and Thor
 texture (grass `⠖⠶`, trunks `┃`, canopy `⣿⣶⣮⠶` in two greens) on the forest floor. The deep forest is the
 same four glyphs in the deep green alone, with the same trunks among them (plain `& % * ;` and `|`),
 everywhere: beyond an area's bounds, beyond the jetties, in the thicket's dense patches, so there is no
-flat fill anywhere on the screen (cb02b; the playtest's word: "fix the forest to use the forest
+flat fill anywhere on the screen (#22; the playtest's word: "fix the forest to use the forest
 texture throughout"). Two adjacent foliage cells are never the same glyph: the variant alternates its
 glyph set by the cell's parity (`art.terrain_row`), which the census holds (`coast.texture`, FLAT_MAX 2,
 TEXTURED_MIN 90 %). Trunks, deep forest and water stop the cub; grass, gravel, reeds and canopy are open
@@ -253,8 +253,8 @@ sparse scored lines are static; water's ripples move. The separation does
 not depend on a caption or rich glyphs. Both banks call `ground_at` in
 `forest.SHINGLE`: real gravel-band world coordinates, then real closed
 forest coordinates. No coastline or foliage glyph/palette table is
-copied. Gravel spans five rows at80×24 and the widened Shingle's seven
-at120×40/200×60; thick forest spans two/four/six rows on each side. The
+copied. Gravel spans five rows at 80×24 and the widened Shingle's seven
+at 120×40/200×60; thick forest spans two/four/six rows on each side. The
 small viewport clips bank depth rather than shrinking the sprites.
 Tests check every displayed bank/forest pair against world-emitted pairs
 and every wolf cell against the in-game silhouette and footprint.
@@ -288,10 +288,10 @@ drawn cell by cell; terrain no longer culls a whole foe by its centre. The textu
 actual frame, before deliberate HUD/actor overlays, over every camera
 position of every area at both fields and on both tiers.
 
-## The bosses, the wolf and the ghosts (cb04, 2026-10-26)
+## The bosses, the wolf and the ghosts (#30, 2026-10-26)
 
 `boss-rich`, `boss-plain`, `wolf-rich` and `wolf-plain` in the art goldens are the sheets. Each boss is an
-original bitmap at two by four pixels a cell (the silhouette rule, R-cb02b-2 A), drawn facing north and
+original bitmap at two by four pixels a cell (the silhouette rule), drawn facing north and
 turned for the other facings, its body the drawing's rectangle: the boar 12×24 (six cells by six), the
 lynx 10×20, the elk 14×28, the shadow alpha 12×24. Postures by phase: hunting, the windup (the body
 drawn back, the boar's head down, the lynx flat, the elk's rack lowered, the alpha's hackles up), the
@@ -317,7 +317,7 @@ The title is a composition of its own: the name, the four boss silhouettes in a 
 lit in their colours after), their names, the key rows and "any key begins"; the river's `≈` scatter is its
 border. The end card is text alone, centred.
 
-## Larkmeadow landmarks (cb03a)
+## Larkmeadow landmarks (#32)
 
 Original three-cell trees, dark against the gold grass, share a thin root
 and sparse bent limbs. Singletons and three-root copses use the seed's
@@ -334,7 +334,7 @@ Standing stones and burnt stumps have solid roots. Bones are a pale
 non-solid old kill, placed in the same quiet ground as deer forage.
 Crows lift to `v^v^` within five cells and warn hunters within twelve,
 including behind them. Cairns mark sheltered off-route patches, not
-loot. Scent grass leaves trails 150 ticks longer. A creek at row106–107
+loot. Scent grass leaves trails 150 ticks longer. A creek at row 106–107
 is water outside the carved route; the path itself is its guaranteed
 ford. These rules add no respawning currency or save field.
 
@@ -400,7 +400,7 @@ Fresh meat, like ordinary scent, survives its first rendered tick. Learned
 springs keep their empty basin. `art.draw_water` fills row3, columns24–48
 after the HUD's background clear on both tiers.
 
-## Rest interiors (cb04a)
+## Rest interiors (#34)
 
 A den replaces the scrolling field with an original side view of the cub
 lying toward a small fire. Its long back, haunch, lowered muzzle, pointed
@@ -420,7 +420,7 @@ The same cub and fire sit in all six. The left-centred ledger holds the stat cho
 cost and save state; the cub and fire sit to its right.
 
 `rest-{shingle,bramblehold,larkmeadow,teeth,shallows,hush,cinderwick,stand,burn,mere,underteeth}-{80x24,120x40}`
-are the case names (cb14: one an area with a den, the Hush's cold den where cb04's old den was, the four
+are the case names (#80: one an area with a den, the Hush's cold den where #30's old den was, the four
 new dens after it), each rendered rich/plain. Seven-tick samples pin
 fire animation as well as the thirty-sixth tick's inhale. The rich glyph
 repertoire adds the side-view quadrants and vertical half blocks.
@@ -430,13 +430,13 @@ of a five-cell passage. Both faces of edge0 draw the same boundary; the
 opening never draws a closed collision glyph across the passage.
 
 
-## Allocation panel (cb04d)
+## Allocation panel (#38)
 
 A double frame of existing rule glyphs, muted gold179 on near-black232,
 contains bone-white230 labels and aligned current/pending columns. Plain
-uses doubled ASCII rules, gold3 and white15 on black0. The panel is40×22
-at80×24 (left7, top1),50×26 at120×40 (left15, top7) and200×60
-(left42, top17). Its centre is one sixth of the screen width left of the
+uses doubled ASCII rules, gold3 and white15 on black0. The panel is 40×22
+at 80×24 (left7, top1),50×26 at 120×40 (left15, top7) and 200×60
+(left42, top 17). Its centre is one sixth of the screen width left of the
 screen centre, and vertically centred; all three sizes fit without clamping.
 The cub/fire group sits to its right. At80 columns the fire sits six rows
 lower so the complete drawings fit without painting over the muzzle.
@@ -444,7 +444,7 @@ lower so the complete drawings fit without painting over the muzzle.
 Sections are the den name; Level, Scent held, Scent needed, Scent after;
 the five stats and their effects; Confirm and the keyboard hint. A `>`
 selects a row. Raised values and effects are green84/plain10; insufficient
-scent and the refusal explanation are red203/plain12. The explicit arrows,
+scent and the refusal explanation are red 203/plain12. The explicit arrows,
 numbers and explanation carry the same meaning without colour. A refused
 raise displays its attempted total cost; Scent after still describes the
 accepted pending choices, never an unaccepted debt.
@@ -452,7 +452,7 @@ accepted pending choices, never an unaccepted debt.
 `rest-menu-{empty,pending,refused}-{80x24,120x40,200x60}` pin all three states on
 both tiers. The frame uses existing horizontal/vertical rule glyphs only.
 
-## The wide forest (cb05, 2026-10-26)
+## The wide forest (#54, 2026-10-26)
 
 **The Ashen.** Cinderwick's dead from above, four pixels across and twelve down (two cells by three
 north, six by one turned), the same grain as the weasel: a round head, the shoulders, a long thin body,
@@ -492,7 +492,7 @@ fallen oak's roots (`/\___/\` over `(     )` over `(_/ \_)`), the cold hearth's 
 round the fire), the last warm hollow where the fire stopped (`_.-~-._` over `( ~ ~ )`). The ember and the
 smoke are as before.
 
-## Combat motion studies (cb04b)
+## Combat motion studies (#55)
 
 The art study now includes every age of each of the three bites at all
 eight aims, every age of a straight and diagonal roll, and full/mid-rally
@@ -507,7 +507,7 @@ uses eight compact original tuck/turn drawings instead of the standing
 body plus an o mark; recovery returns to the ordinary body without blink.
 Water is now row6,column1, below the status numbers and both scalable bars.
 
-## The strikes and the big number (cb07)
+## The strikes and the big number (#56)
 
 2026-10-27 — the playtest's word: "Attack combos STILL aren't rendering. It should attack forwards-left,
 forwards-right, then straight forwards with a head shake. … Scent reporting should just be a number and it should
@@ -534,7 +534,7 @@ five rows tall), the small `scent` label on the number's middle row to its left.
 `scent-<n>-<field>-<day|night>` frames show 0, 7, 42 and 1234 at 80x24 and 200x60 by day over the Shingle's
 water and by night in Gravehollow.
 
-## cb10 — the low hawk's shadow (2026-10-28)
+## #68 — the low hawk's shadow (2026-10-28)
 
 The pink floaters are hawks (`draw_hawk`), not scent motes. The existing
 8×4-pixel rich shadow is now anchored on the foe cell without the extra
@@ -547,7 +547,7 @@ contact rows cover every posture, both tiers and four headings. The
 hawk-sheet and frames containing hawks change intentionally with this
 alignment; other drawings are unchanged.
 
-## The map overhaul (cb14, 2026-10-28)
+## The map overhaul (#80, 2026-10-28)
 
 **The Stand.** Pines are full braille columns (`⣿`) two cells tall in pine green (29 and 22 by parity; plain `|`
 in green), each with a `⣀` crown in the needle cell up-left of its top (plain `^`); the needle floor is rust 130
@@ -589,7 +589,7 @@ The props atlas (`props-rich`/`props-plain`) grew from 24 drawings to 40 (eight 
 the ninth); `docs/GLYPHS.md` gained `⠛` U+281B, `⡇` U+2847, `⢸` U+28B8 and `⣤` U+28E4, all inside PAX's console
 extent (gm01's `font/extent.txt` draws every braille pattern and block element).
 
-## The NPCs (cb16, 2026-10-29)
+## The NPCs (#88, 2026-10-29)
 
 Nine who speak (`src/folk/folk.lu`; who and where in `docs/DESIGN.md`, "The NPCs"), drawn in the house grammar:
 on the rich tier a silhouette bitmap facing north, turned by quarters to face the cub when it is within four
@@ -612,10 +612,10 @@ inventory's bone-on-dark box): the speaker's name bold, the line wrapped, `Space
 wares`, `The Ferryman's wares`, `The Hermit's story`): a ware a row with its price and what the pouch holds, the
 scent carried and the last purchase's answer under it. The goldens `npc-talk`, `npc-trade` and `npc-toll` show both
 on both tiers. `docs/GLYPHS.md` gained four braille patterns the raven, the badger and the ashen draw: `⡝` U+285D,
-`⡹` U+2879, `⣎` U+28CE and `⣜` U+28DC. cb02's Ember prop (`props.EMBER`, a fox's head at Bramblehold (-10, 24)) is
+`⡹` U+2879, `⣎` U+28CE and `⣜` U+28DC. #14's Ember prop (`props.EMBER`, a fox's head at Bramblehold (-10, 24)) is
 no longer drawn there: Ember herself stands near it; Quill's perch says nothing of its own now (he speaks).
 
-## Six foes (cb18)
+## Six foes (#86)
 
 All six creatures have original north-facing pixel drawings, exact quarter
 turns for the other three facings, and the same occupied cells on the plain
@@ -628,7 +628,7 @@ Five isolated orange moth points orbit an ember; bites visibly remove two
 points at a time. A tall pale heron has a two-cell neck and one supporting
 leg. Pink glow-worms drift slowly and scatter away from a touched neighbour.
 The wisp is a cold-blue point that brightens before moving, then disappears
-for300 ticks when bitten, without a corpse or scent.
+for 300 ticks when bitten, without a corpse or scent.
 
 Moth proximity requests the terminal palette's dim attribute on every cell,
 clearing bold. This is the same request on rich and plain, not third-glyph

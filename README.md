@@ -12,8 +12,8 @@ The second game of the lair, the wolf games collection, on the collection's shar
 **What is in this build:** a seeded route from the Shingle through
 Cinderwick and Bramblehold up the Stand's ridge to Larkmeadow, over the Burn to the Teeth, across the Mere
 to the Shallows, through the Hush and the Howe's barrows to Gravehollow, with the Underteeth under the Teeth
-(cb14: thirteen areas, every one with two or three branches to guarded alcoves, every boss arena half again
-as wide, the Stand's lookout showing the whole forest), the wide forest of cb05: areas of 288, 240 and 224 cells
+(#80: thirteen areas, every one with two or three branches to guarded alcoves, every boss arena half again
+as wide, the Stand's lookout showing the whole forest), the wide forest of #54: areas of 288, 240 and 224 cells
 (the Shingle's 160 stays the tutorial), at most two dens an area and never under 110 route cells apart,
 each den drawn as the place its name promises and the retired dens standing as landmarks (the coal roots'
 stump-field, the low embers' ring of coals, the ash shelter's charred frame), cache branches in four smooth
@@ -78,7 +78,7 @@ tuft keeps scent through one death. `i` opens the paused inventory; arrows
 select, Space opens Consume / Drop / Discard, and Esc or `i` closes. Dropped
 items glow on their cell and can be taken again with `r`. Found lore is kept
 in discovery order and read from the rest menu's Lore row.
-Nine speak (cb16): Quill the raven at Larkmeadow's perch, then at the last den
+Nine speak (#88): Quill the raven at Larkmeadow's perch, then at the last den
 the cub rested at; Dunmoss the badger at his sett in the Teeth; Ember the fox
 in Bramblehold, then Larkmeadow, then her den; three ashen, the people who
 burned the forest, grey and slow: the Charcoal-burner at the Burn's kiln, the
@@ -156,7 +156,7 @@ another path. Deaths also leave self-contained archives under `~/.cub/ghosts/`
 date, length and ending, or accepts a typed path; Esc returns to the fire.
 The New journey prompts offer the seed and wolf, the playable difficulty in
 this build. Every tuning proposal is in `docs/DESIGN.md`.
-Pouch stacks cap at5/3/3/3/1, with at most128 saved ground pickups and48
+Pouch stacks cap at5/3/3/3/1, with at most128 saved ground pickups and 48
 discovered lore lines (32 in a CUB 7 or older; ids 0..32 have lines). The item
 extension follows name/played_ms in CUB 9, CUB 8, CUB 7 and CUB 6; CUB 4/5 and earlier
 CUB 6 wrappers migrate with empty new item fields.
@@ -168,7 +168,7 @@ CUB 6 wrappers migrate with empty new item fields.
 | macOS, Terminal.app or iTerm2 (arm64) | rich: block elements, braille, 256 colours, true colour where `COLORTERM` says so | pty-tested; physical-terminal glyph measurements remain open |
 | Linux, any UTF-8 terminal emulator (x86-64) | rich | the pty rows run in opted-in full CI and nightly, inside a container |
 | a Linux virtual terminal (`TERM=linux`) | plain: code points 0-255 and the sixteen colours | detected from `TERM`; untested on a VT itself |
-| PAX's console | plain today; rich once PAX's font draws `docs/GLYPHS.md` | the installer row and the font row are the cb05 lane's, with pack's pk04 |
+| PAX's console | plain today; rich once PAX's font draws `docs/GLYPHS.md` | the installer row and the font row are the #54 lane's, with pack's pk04 |
 
 The terminal must be at least 80 columns by 24 rows; the field grows to fill a larger one.
 
@@ -200,7 +200,7 @@ On terminals supporting the negotiated keyboard protocol, arrows stay
 held until release and can form diagonal chords. Space and c use the held
 direction at the press, or facing with no arrows. Ctrl+arrows sprint;
 Space during sprint snaps forward. The roll travels10 cells at paw1,
-growing to13 at paw10, with an eight-frame tuck and turn and a recovery.
+growing to 13 at paw 10, with an eight-frame tuck and turn and a recovery.
 
 Press Space during a bite or within six ticks after it to chain left,
 right, then a committed forward leap; two pending presses fit, and the
@@ -284,7 +284,7 @@ or slain, which drops it at the trunk's foot. The lynx's swipe
 bleeds; the marten only steals. The adder burns for forty health ticks; water or yarrow cures
 it, and yarrow also stops bleeding. Ice melts on entering the Burn.
 These timed effects and foe modes are transient; the kept thefts are CUB 9
-and journey 8's (cb19), beside cb16's 48-line lore capacity.
+and journey 8's (#93), beside #88's 48-line lore capacity.
 
 The arena census uses ordinary player keys over 50 seeds at both sizes,
 recording chase travel, contacts, overlaps and dodge counts. The art study
@@ -307,7 +307,7 @@ terminal's1000-frame count at both sizes and tiers, exact held-key and eight-dir
 hand-timed bite requests in all eight facings, real-reader Ghostty-compatible
 Space press/release/repeat sequences checked against an independent
 consumed-tick/stamina oracle (late delivery is measured, not rejected),
-the legacy repeat fallback, regional rest scenes at80×24 and120×40,
+the legacy repeat fallback, regional rest scenes at 80×24 and 120×40,
 found-water/drink/refill and last-den respawn, and performance. Both platform gates
 also bound resident growth to 4096 bytes per actual tick over a resumed checkpoint
 and fresh seed (`sh tools/check-memory target/release/cub`). Frame scratch is
@@ -323,7 +323,7 @@ Fresh-journey terminal rows use separate save paths. The game gates archive
 the previous engine-row save without deleting captures; before invoking
 `.lair/tools/pty` directly in a reused checkout, run
 `python3 -I tools/prepare-pty`. Separate resume rows load committed saves
-written by the accepted cb05 and merged trunk binaries, so fixture isolation
+written by the accepted #54 and merged trunk binaries, so fixture isolation
 does not replace compatibility coverage.
 
 The two compiler backends and both hosts must reproduce identical glyphs,
@@ -361,7 +361,7 @@ without the HUD and holds each painted cell to the bars, labels and digits.
 `--motion-render` times full frames by area; `--fox-roll-census` checks early
 and correctly timed rolls against the fox at body contact.
 `--feel-audit`, `--chase-audit` and `--mouth-audit` census the dens,
-switchbacks, clearings, pursuit and safe arena approaches. cb05's `--den-spacing`,
+switchbacks, clearings, pursuit and safe arena approaches. #54's `--den-spacing`,
 `--foe-census`, `--bends-audit` (no bend reverses within eight cells on any inland route or
 branch), `--spurs-audit` (every spur ends at something named) and `--gen-bench` (an area's
 terrain layer under 50 ms) run in the gameplay gate too. `--measure` reports the pace, the wag, the fox's chase, the path colours

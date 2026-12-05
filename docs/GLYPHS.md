@@ -24,7 +24,7 @@ matching column below with the date. A pseudo-terminal has no font, so the pty r
 Unicode's East Asian Width is `N` (neutral) for every entry, so a conforming terminal gives each one cell;
 that is the expectation the columns above measure against. The ground's glyphs are pack's (its
 `docs/GLYPHS.md`) with the Ashwater's `≈` and the reeds' `⠇`; the creatures and the bundle are cub's pixel
-silhouettes (`src/silhouette/silhouette.lu`, cb02b): every cell of a silhouette is the full block where all
+silhouettes (`src/silhouette/silhouette.lu`, #22): every cell of a silhouette is the full block where all
 eight of its pixels are lit, a half block where exactly one half is, and otherwise the braille pattern of
 its lit pixels, so the braille rows below are the set every drawing produces in each of its four facings,
 not a hand-picked few. The list is generated from `sprites.rich_code_points()` (the test holds it).
@@ -55,9 +55,9 @@ not a hand-picked few. The list is generated from `sprites.rich_code_points()` (
 | U+2597 | ▗ | QUADRANT LOWER RIGHT | Block Elements | E2 96 97 | den volume and fire |
 | U+2598 | ▘ | QUADRANT UPPER LEFT | Block Elements | E2 96 98 | den volume and fire |
 | U+2599 | ▙ | QUADRANT UPPER LEFT AND LOWER LEFT AND LOWER RIGHT | Block Elements | E2 96 99 | den volume and fire |
-| U+259A | ▚ | QUADRANT UPPER LEFT AND LOWER RIGHT | Block Elements | E2 96 9A | the scent digits (cb07) |
+| U+259A | ▚ | QUADRANT UPPER LEFT AND LOWER RIGHT | Block Elements | E2 96 9A | the scent digits (#56) |
 | U+259B | ▛ | QUADRANT UPPER LEFT AND UPPER RIGHT AND LOWER LEFT | Block Elements | E2 96 9B | den volume and fire |
-| U+259C | ▜ | QUADRANT UPPER LEFT AND UPPER RIGHT AND LOWER RIGHT | Block Elements | E2 96 9C | the scent digits (cb07) |
+| U+259C | ▜ | QUADRANT UPPER LEFT AND UPPER RIGHT AND LOWER RIGHT | Block Elements | E2 96 9C | the scent digits (#56) |
 | U+259D | ▝ | QUADRANT UPPER RIGHT | Block Elements | E2 96 9D | den volume and fire |
 | U+259E | ▞ | QUADRANT UPPER RIGHT AND LOWER LEFT | Block Elements | E2 96 9E | den volume and fire |
 | U+259F | ▟ | QUADRANT UPPER RIGHT AND LOWER LEFT AND LOWER RIGHT | Block Elements | E2 96 9F | den volume and fire |
@@ -90,7 +90,7 @@ not a hand-picked few. The list is generated from `sprites.rich_code_points()` (
 | U+2818 | ⠘ | BRAILLE PATTERN DOTS-45 | Braille Patterns | E2 A0 98 | a silhouette cell (braille of its lit pixels) |
 | U+2819 | ⠙ | BRAILLE PATTERN DOTS-145 | Braille Patterns | E2 A0 99 | a silhouette cell (braille of its lit pixels) |
 | U+281A | ⠚ | BRAILLE PATTERN DOTS-245 | Braille Patterns | E2 A0 9A | a silhouette cell (braille of its lit pixels) |
-| U+281B | ⠛ | BRAILLE PATTERN DOTS-1245 | Braille Patterns | E2 A0 9B | a standing stone's mark when read (cb14) |
+| U+281B | ⠛ | BRAILLE PATTERN DOTS-1245 | Braille Patterns | E2 A0 9B | a standing stone's mark when read (#80) |
 | U+281C | ⠜ | BRAILLE PATTERN DOTS-345 | Braille Patterns | E2 A0 9C | a silhouette cell (braille of its lit pixels) |
 | U+281D | ⠝ | BRAILLE PATTERN DOTS-1345 | Braille Patterns | E2 A0 9D | a silhouette cell (braille of its lit pixels) |
 | U+281E | ⠞ | BRAILLE PATTERN DOTS-2345 | Braille Patterns | E2 A0 9E | a silhouette cell (braille of its lit pixels) |
@@ -132,7 +132,7 @@ not a hand-picked few. The list is generated from `sprites.rich_code_points()` (
 | U+2844 | ⡄ | BRAILLE PATTERN DOTS-37 | Braille Patterns | E2 A1 84 | a silhouette cell (braille of its lit pixels) |
 | U+2845 | ⡅ | BRAILLE PATTERN DOTS-137 | Braille Patterns | E2 A1 85 | a silhouette cell (braille of its lit pixels) |
 | U+2846 | ⡆ | BRAILLE PATTERN DOTS-237 | Braille Patterns | E2 A1 86 | a silhouette cell (braille of its lit pixels) |
-| U+2847 | ⡇ | BRAILLE PATTERN DOTS-1237 | Braille Patterns | E2 A1 87 | a charred trunk, the burnt oak, a reed of the Mere (cb14) |
+| U+2847 | ⡇ | BRAILLE PATTERN DOTS-1237 | Braille Patterns | E2 A1 87 | a charred trunk, the burnt oak, a reed of the Mere (#80) |
 | U+2849 | ⡉ | BRAILLE PATTERN DOTS-147 | Braille Patterns | E2 A1 89 | a silhouette cell (braille of its lit pixels) |
 | U+284A | ⡊ | BRAILLE PATTERN DOTS-247 | Braille Patterns | E2 A1 8A | a silhouette cell (braille of its lit pixels) |
 | U+284B | ⡋ | BRAILLE PATTERN DOTS-1247 | Braille Patterns | E2 A1 8B | a silhouette cell (braille of its lit pixels) |
@@ -152,8 +152,8 @@ not a hand-picked few. The list is generated from `sprites.rich_code_points()` (
 | U+285A | ⡚ | BRAILLE PATTERN DOTS-2457 | Braille Patterns | E2 A1 9A | a silhouette cell (braille of its lit pixels) |
 | U+285B | ⡛ | BRAILLE PATTERN DOTS-12457 | Braille Patterns | E2 A1 9B | a silhouette cell (braille of its lit pixels) |
 | U+285C | ⡜ | BRAILLE PATTERN DOTS-3457 | Braille Patterns | E2 A1 9C | a silhouette cell (braille of its lit pixels) |
-| U+285D | ⡝ | BRAILLE PATTERN DOTS-13457 | Braille Patterns | E2 A1 9D | an NPC's cell (braille of its lit pixels; cb16) |
-| U+285E | ⡞ | BRAILLE PATTERN DOTS-23457 | Braille Patterns | E2 A1 9E | the six foes, four-way silhouettes (cb18) |
+| U+285D | ⡝ | BRAILLE PATTERN DOTS-13457 | Braille Patterns | E2 A1 9D | an NPC's cell (braille of its lit pixels; #88) |
+| U+285E | ⡞ | BRAILLE PATTERN DOTS-23457 | Braille Patterns | E2 A1 9E | the six foes, four-way silhouettes (#86) |
 | U+285F | ⡟ | BRAILLE PATTERN DOTS-123457 | Braille Patterns | E2 A1 9F | a silhouette cell (braille of its lit pixels) |
 | U+2860 | ⡠ | BRAILLE PATTERN DOTS-67 | Braille Patterns | E2 A1 A0 | a silhouette cell (braille of its lit pixels) |
 | U+2861 | ⡡ | BRAILLE PATTERN DOTS-167 | Braille Patterns | E2 A1 A1 | a silhouette cell (braille of its lit pixels) |
@@ -179,7 +179,7 @@ not a hand-picked few. The list is generated from `sprites.rich_code_points()` (
 | U+2876 | ⡶ | BRAILLE PATTERN DOTS-23567 | Braille Patterns | E2 A1 B6 | a silhouette cell (braille of its lit pixels) |
 | U+2877 | ⡷ | BRAILLE PATTERN DOTS-123567 | Braille Patterns | E2 A1 B7 | a silhouette cell (braille of its lit pixels) |
 | U+2878 | ⡸ | BRAILLE PATTERN DOTS-4567 | Braille Patterns | E2 A1 B8 | a silhouette cell (braille of its lit pixels) |
-| U+2879 | ⡹ | BRAILLE PATTERN DOTS-14567 | Braille Patterns | E2 A1 B9 | an NPC's cell (braille of its lit pixels; cb16) |
+| U+2879 | ⡹ | BRAILLE PATTERN DOTS-14567 | Braille Patterns | E2 A1 B9 | an NPC's cell (braille of its lit pixels; #88) |
 | U+287A | ⡺ | BRAILLE PATTERN DOTS-24567 | Braille Patterns | E2 A1 BA | a silhouette cell (braille of its lit pixels) |
 | U+287B | ⡻ | BRAILLE PATTERN DOTS-124567 | Braille Patterns | E2 A1 BB | a silhouette cell (braille of its lit pixels) |
 | U+287C | ⡼ | BRAILLE PATTERN DOTS-34567 | Braille Patterns | E2 A1 BC | a silhouette cell (braille of its lit pixels) |
@@ -223,7 +223,7 @@ not a hand-picked few. The list is generated from `sprites.rich_code_points()` (
 | U+28A6 | ⢦ | BRAILLE PATTERN DOTS-2368 | Braille Patterns | E2 A2 A6 | a silhouette cell (braille of its lit pixels) |
 | U+28A7 | ⢧ | BRAILLE PATTERN DOTS-12368 | Braille Patterns | E2 A2 A7 | a silhouette cell (braille of its lit pixels) |
 | U+28A8 | ⢨ | BRAILLE PATTERN DOTS-468 | Braille Patterns | E2 A2 A8 | a silhouette cell (braille of its lit pixels) |
-| U+28A9 | ⢩ | BRAILLE PATTERN DOTS-1468 | Braille Patterns | E2 A2 A9 | the six foes, four-way silhouettes (cb18) |
+| U+28A9 | ⢩ | BRAILLE PATTERN DOTS-1468 | Braille Patterns | E2 A2 A9 | the six foes, four-way silhouettes (#86) |
 | U+28AA | ⢪ | BRAILLE PATTERN DOTS-2468 | Braille Patterns | E2 A2 AA | a silhouette cell (braille of its lit pixels) |
 | U+28AB | ⢫ | BRAILLE PATTERN DOTS-12468 | Braille Patterns | E2 A2 AB | a silhouette cell (braille of its lit pixels) |
 | U+28AC | ⢬ | BRAILLE PATTERN DOTS-3468 | Braille Patterns | E2 A2 AC | a silhouette cell (braille of its lit pixels) |
@@ -238,7 +238,7 @@ not a hand-picked few. The list is generated from `sprites.rich_code_points()` (
 | U+28B5 | ⢵ | BRAILLE PATTERN DOTS-13568 | Braille Patterns | E2 A2 B5 | a silhouette cell (braille of its lit pixels) |
 | U+28B6 | ⢶ | BRAILLE PATTERN DOTS-23568 | Braille Patterns | E2 A2 B6 | a silhouette cell (braille of its lit pixels) |
 | U+28B7 | ⢷ | BRAILLE PATTERN DOTS-123568 | Braille Patterns | E2 A2 B7 | a silhouette cell (braille of its lit pixels) |
-| U+28B8 | ⢸ | BRAILLE PATTERN DOTS-4568 | Braille Patterns | E2 A2 B8 | a charred trunk leaning (cb14) |
+| U+28B8 | ⢸ | BRAILLE PATTERN DOTS-4568 | Braille Patterns | E2 A2 B8 | a charred trunk leaning (#80) |
 | U+28B9 | ⢹ | BRAILLE PATTERN DOTS-14568 | Braille Patterns | E2 A2 B9 | a silhouette cell (braille of its lit pixels) |
 | U+28BA | ⢺ | BRAILLE PATTERN DOTS-24568 | Braille Patterns | E2 A2 BA | a silhouette cell (braille of its lit pixels) |
 | U+28BB | ⢻ | BRAILLE PATTERN DOTS-124568 | Braille Patterns | E2 A2 BB | a silhouette cell (braille of its lit pixels) |
@@ -248,7 +248,7 @@ not a hand-picked few. The list is generated from `sprites.rich_code_points()` (
 | U+28BF | ⢿ | BRAILLE PATTERN DOTS-1234568 | Braille Patterns | E2 A2 BF | a silhouette cell (braille of its lit pixels) |
 | U+28C0 | ⣀ | BRAILLE PATTERN DOTS-78 | Braille Patterns | E2 A3 80 | a silhouette cell (braille of its lit pixels) |
 | U+28C2 | ⣂ | BRAILLE PATTERN DOTS-278 | Braille Patterns | E2 A3 82 | a silhouette cell (braille of its lit pixels) |
-| U+28C3 | ⣃ | BRAILLE PATTERN DOTS-1278 | Braille Patterns | E2 A3 83 | the six foes, four-way silhouettes (cb18) |
+| U+28C3 | ⣃ | BRAILLE PATTERN DOTS-1278 | Braille Patterns | E2 A3 83 | the six foes, four-way silhouettes (#86) |
 | U+28C4 | ⣄ | BRAILLE PATTERN DOTS-378 | Braille Patterns | E2 A3 84 | a silhouette cell (braille of its lit pixels) |
 | U+28C5 | ⣅ | BRAILLE PATTERN DOTS-1378 | Braille Patterns | E2 A3 85 | a silhouette cell (braille of its lit pixels) |
 | U+28C6 | ⣆ | BRAILLE PATTERN DOTS-2378 | Braille Patterns | E2 A3 86 | a silhouette cell (braille of its lit pixels) |
@@ -257,7 +257,7 @@ not a hand-picked few. The list is generated from `sprites.rich_code_points()` (
 | U+28C9 | ⣉ | BRAILLE PATTERN DOTS-1478 | Braille Patterns | E2 A3 89 | a silhouette cell (braille of its lit pixels) |
 | U+28CB | ⣋ | BRAILLE PATTERN DOTS-12478 | Braille Patterns | E2 A3 8B | a silhouette cell (braille of its lit pixels) |
 | U+28CC | ⣌ | BRAILLE PATTERN DOTS-3478 | Braille Patterns | E2 A3 8C | a silhouette cell (braille of its lit pixels) |
-| U+28CE | ⣎ | BRAILLE PATTERN DOTS-23478 | Braille Patterns | E2 A3 8E | an NPC's cell (braille of its lit pixels; cb16) |
+| U+28CE | ⣎ | BRAILLE PATTERN DOTS-23478 | Braille Patterns | E2 A3 8E | an NPC's cell (braille of its lit pixels; #88) |
 | U+28CF | ⣏ | BRAILLE PATTERN DOTS-123478 | Braille Patterns | E2 A3 8F | a silhouette cell (braille of its lit pixels) |
 | U+28D0 | ⣐ | BRAILLE PATTERN DOTS-578 | Braille Patterns | E2 A3 90 | a silhouette cell (braille of its lit pixels) |
 | U+28D2 | ⣒ | BRAILLE PATTERN DOTS-2578 | Braille Patterns | E2 A3 92 | a silhouette cell (braille of its lit pixels) |
@@ -266,7 +266,7 @@ not a hand-picked few. The list is generated from `sprites.rich_code_points()` (
 | U+28D7 | ⣗ | BRAILLE PATTERN DOTS-123578 | Braille Patterns | E2 A3 97 | a silhouette cell (braille of its lit pixels) |
 | U+28DA | ⣚ | BRAILLE PATTERN DOTS-24578 | Braille Patterns | E2 A3 9A | a silhouette cell (braille of its lit pixels) |
 | U+28DB | ⣛ | BRAILLE PATTERN DOTS-124578 | Braille Patterns | E2 A3 9B | a silhouette cell (braille of its lit pixels) |
-| U+28DC | ⣜ | BRAILLE PATTERN DOTS-34578 | Braille Patterns | E2 A3 9C | an NPC's cell (braille of its lit pixels; cb16) |
+| U+28DC | ⣜ | BRAILLE PATTERN DOTS-34578 | Braille Patterns | E2 A3 9C | an NPC's cell (braille of its lit pixels; #88) |
 | U+28DD | ⣝ | BRAILLE PATTERN DOTS-134578 | Braille Patterns | E2 A3 9D | a silhouette cell (braille of its lit pixels) |
 | U+28DE | ⣞ | BRAILLE PATTERN DOTS-234578 | Braille Patterns | E2 A3 9E | a silhouette cell (braille of its lit pixels) |
 | U+28DF | ⣟ | BRAILLE PATTERN DOTS-1234578 | Braille Patterns | E2 A3 9F | a silhouette cell (braille of its lit pixels) |
@@ -274,7 +274,7 @@ not a hand-picked few. The list is generated from `sprites.rich_code_points()` (
 | U+28E1 | ⣡ | BRAILLE PATTERN DOTS-1678 | Braille Patterns | E2 A3 A1 | a silhouette cell (braille of its lit pixels) |
 | U+28E2 | ⣢ | BRAILLE PATTERN DOTS-2678 | Braille Patterns | E2 A3 A2 | a silhouette cell (braille of its lit pixels) |
 | U+28E3 | ⣣ | BRAILLE PATTERN DOTS-12678 | Braille Patterns | E2 A3 A3 | a silhouette cell (braille of its lit pixels) |
-| U+28E4 | ⣤ | BRAILLE PATTERN DOTS-3678 | Braille Patterns | E2 A3 A4 | a barrow's middle, an ember under the ash (cb14) |
+| U+28E4 | ⣤ | BRAILLE PATTERN DOTS-3678 | Braille Patterns | E2 A3 A4 | a barrow's middle, an ember under the ash (#80) |
 | U+28E5 | ⣥ | BRAILLE PATTERN DOTS-13678 | Braille Patterns | E2 A3 A5 | a silhouette cell (braille of its lit pixels) |
 | U+28E6 | ⣦ | BRAILLE PATTERN DOTS-23678 | Braille Patterns | E2 A3 A6 | a silhouette cell (braille of its lit pixels) |
 | U+28E7 | ⣧ | BRAILLE PATTERN DOTS-123678 | Braille Patterns | E2 A3 A7 | a silhouette cell (braille of its lit pixels) |
@@ -304,7 +304,7 @@ not a hand-picked few. The list is generated from `sprites.rich_code_points()` (
 
 158 code points in six blocks: one each in Latin-1 Supplement, General Punctuation, Mathematical Operators
 and Box Drawing, six Block Elements (the gravel's light shade and the five silhouette fills) and 148 Braille
-Patterns (the ground's seven and the silhouettes' rest; cb02c's tail frames added U+287D and U+28DE; cb14's ground added U+281B, U+2847, U+28B8 and U+28E4; cb16's NPCs (the raven, the badger, the ashen, `src/folk/folk.lu`) U+285D, U+2879, U+28CE and U+28DC). The ground is pack's forest and the Shingle's
+Patterns (the ground's seven and the silhouettes' rest; #23's tail frames added U+287D and U+28DE; #80's ground added U+281B, U+2847, U+28B8 and U+28E4; #88's NPCs (the raven, the badger, the ashen, `src/folk/folk.lu`) U+285D, U+2879, U+28CE and U+28DC). The ground is pack's forest and the Shingle's
 marks; the creatures are one drawing each, turned.
 
-The outlined health/stamina bars add eight box-drawing glyphs (cb03a).
+The outlined health/stamina bars add eight box-drawing glyphs (#32).
