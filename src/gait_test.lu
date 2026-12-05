@@ -1,6 +1,6 @@
 //! member: false
 //!
-//! cb02c, the gait: the path's one colour, the pace, the tail on the
+//! #23, the gait: the path's one colour, the pace, the tail on the
 //! gait, and bodies that never overlap.
 
 use art
@@ -131,7 +131,7 @@ fn test_cb02c_the_forest_is_not_the_path() {
 
 fn test_cb02c_the_pace_scales_through_walk_percent() {
     // R-cb02c-1 A: one dial; the turn rate, acceleration, braking and the
-    // foes' speeds are its products of cb01b's values, to the nearest unit.
+    // foes' speeds are its products of #10's values, to the nearest unit.
     assert(sim.WALK_PERCENT == 211, "a fifth faster again (cb03)")
     assert(sim.trot_at(1) == 80, "the trot: 8.79 cells a second")
     let base = sim.PACE_BASE_PERCENT
@@ -141,7 +141,7 @@ fn test_cb02c_the_pace_scales_through_walk_percent() {
     assert(sim.abs(sim.FOE_STALK_V * base - 44 * sim.WALK_PERCENT) * 2 <= base, "foe pursuit")
     assert(sim.abs(sim.FOE_RETREAT_V * base - 48 * sim.WALK_PERCENT) * 2 <= base, "foe retreat")
     // Cornering keeps its feel: the turning circle (speed over turn rate)
-    // within a tenth of cb01b's 42 over 16.
+    // within a tenth of #10's 42 over 16.
     assert(
         sim.abs(sim.trot_at(1) * 16 * 10 - 42 * sim.TURN_RATE * 10) <= 42 * sim.TURN_RATE,
         "radius",
@@ -343,7 +343,7 @@ fn test_cb02c_a_swarm_from_behind_never_overlaps_and_is_fought() {
     // Three weasels converge from behind on a cub facing the river; it
     // bites the one in reach, aimed at it. No body shares a cell with
     // another on any tick, no foe touches the cub out of its bite's reach,
-    // and the bites land (R-cb02c-3 A, R-cb02c-4 A). The fifty-seed, both
+    // and the bites land. The fifty-seed, both
     // sizes form is `cub --body-audit` in the gameplay gate.
     let (c, engaged, kills) = measure.swarm(1, 80, 24, 0, 160)
     assert(c.overlap == 0, "the cub's drawing overlapped a foe: {c.overlap}")
@@ -401,7 +401,7 @@ fn test_cb02c_a_foe_walking_in_stops_on_the_ring_in_reach() {
 
 fn test_cb02c_a_turn_never_swings_the_cub_into_a_foe() {
     // A still weasel touching the flank of a cub facing north; the cub
-    // turns east, toward it: the weasel steps aside (R-cb02c-5 A), never
+    // turns east, toward it: the weasel steps aside, never
     // overlapped, still in reach.
     var s = shore(1)
     s.heading = 0

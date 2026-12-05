@@ -172,7 +172,7 @@ fn test_cb18_inventory_pauses_burn_and_flash_until_close() {
 }
 
 fn test_cb18_save_reload_discards_only_transient_status_and_held_theft() {
-    // cb19 (adopted): the reload still discards
+    // #93 (adopted): the reload still discards
     // the transient statuses and now keeps the theft, given back to the
     // Stand's marten that took it (by its spawn, the journey's `thefts`).
     var j = fight.journey_at(1, 80, 24, sim.LYNX)
@@ -199,7 +199,7 @@ fn test_cb18_save_reload_discards_only_transient_status_and_held_theft() {
     sim.bleed(mut s)
     s.blind_until = 6
     let saved = journey.encode(s)
-    // cb19 saves the theft: CUB 9's `thefts` line.
+    // #93 saves the theft: CUB 9's `thefts` line.
     assert(
         saved.starts_with("CUB 9\n") && saved.contains("\nthefts {tag} -1 -1\n"),
         "CUB 9 keeps it",

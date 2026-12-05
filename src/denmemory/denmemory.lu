@@ -84,9 +84,9 @@ pub fn generate(path: str) -> int {
         replay.push_arg(mut r, 0, controls.saved_event(part), initial[part])
         part += 1
     }
-    // The path: the thorn gate opens on Cinderwick (cb05); out and back.
+    // The path: the thorn gate opens on Cinderwick (#54); out and back.
     // The log: the Shingle's own mouth of it (edge 2) into Bramblehold and
-    // the log back. Two returns, as before cb05; the live pty row replays
+    // the log back. Two returns, as before #54; the live pty row replays
     // the case within its thirty seconds.
     let (x, y) = forest.portal(s.seed, 0, 0)
     if !walker.walk(mut s, mut r, x, y) || s.area != forest.TOWN {

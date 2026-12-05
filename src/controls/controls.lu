@@ -4,7 +4,7 @@
 //! what each means to cub, in the numbers the simulation and the replay
 //! file use. Every key below is recorded in a replay (`vocab`), so a run's
 //! file is complete from the first build on; what the simulation applies
-//! grows with the lanes (cb00: the moves of the feet and the quit; cb01:
+//! grows with the lanes (#2: the moves of the feet and the quit; #7:
 //! bite, lunge, parry, dodge, lock-on, water, rest).
 //!
 //! The table: the arrows move (the cub turns toward the held direction at
@@ -12,7 +12,7 @@
 //! no trail: the bible's section 4 — so Shift+Down is a sneak here, not
 //! pack's parry; cub's parry is `z` alone, R-cb00-4 A); Space bites; `x`
 //! lunges; `z` parries; `c` dodges; Tab locks on; `w` drinks; `r` rests at a
-//! den; `m` mutes the music (cb03); `q` or Esc quits; Ctrl-C interrupts.
+//! den; `m` mutes the music (#24); `q` or Esc quits; Ctrl-C interrupts.
 
 use input
 use replay
@@ -44,25 +44,25 @@ pub const KEY_SNEAK_LEFT: int = 7
 /// Shift+Right: sneak east.
 pub const KEY_SNEAK_RIGHT: int = 8
 
-/// Space: bite (cb01).
+/// Space: bite (#7).
 pub const KEY_BITE: int = 9
 
-/// `x`: lunge (cb01).
+/// `x`: lunge (#7).
 pub const KEY_LUNGE: int = 10
 
-/// `z`: parry (cb01).
+/// `z`: parry (#7).
 pub const KEY_PARRY: int = 11
 
-/// `c`: dodge (cb01).
+/// `c`: dodge (#7).
 pub const KEY_DODGE: int = 12
 
-/// Tab: lock on the nearest foe (cb01).
+/// Tab: lock on the nearest foe (#7).
 pub const KEY_LOCK: int = 13
 
-/// `w`: a mouthful of water (cb01).
+/// `w`: a mouthful of water (#7).
 pub const KEY_WATER: int = 14
 
-/// `r`: rest at a den (cb01).
+/// `r`: rest at a den (#7).
 pub const KEY_REST: int = 15
 
 /// `q` or Esc: quit.
@@ -198,8 +198,8 @@ pub fn key_of(name: str) -> int ! {parse} {
     replay.key_of(vocab(), name)
 }
 
-/// The numeric events by index: `health` and `scent` (cb01's deltas),
-/// `opening` (cb02's scene), `journey` (the snapshot's version) and the
+/// The numeric events by index: `health` and `scent` (#7's deltas),
+/// `opening` (#14's scene), `journey` (the snapshot's version) and the
 /// snapshot's values `saved-0` to `saved-29` (`journey.SNAPSHOT`).
 pub const EV_HEALTH: int = 0
 
@@ -219,14 +219,14 @@ pub const EV_SAVED: int = 4
 /// imports nothing of the save).
 pub const SAVED: int = 30
 
-/// The title scene (cb04): `title 1` at a tick shows the title there.
+/// The title scene (#30): `title 1` at a tick shows the title there.
 pub const EV_TITLE: int = 34
 
-/// The bosses beaten, set as a test/debug delta (cb04): `bosses N` sets
+/// The bosses beaten, set as a test/debug delta (#30): `bosses N` sets
 /// the save's bits, as `health` and `scent` move the cub's numbers.
 pub const EV_BOSSES: int = 35
 
-/// A ghost's trailer (cb04, `ghost`): the cub's position each of the last
+/// A ghost's trailer (#30, `ghost`): the cub's position each of the last
 /// ticks before a death, as the game's own words.
 pub const EV_GHOST_X: int = 36
 
@@ -272,17 +272,17 @@ pub fn vocab() -> replay.Vocab {
     for w in "title bosses ghost-x ghost-y ghost-face ghost-pose ghost-area ghost-death".words() {
         (mut args).push(w)
     }
-    // Slots 30..35 are cb04f's (six slain masks); 36 is cb05's seventh
+    // Slots 30..35 are #46's (six slain masks); 36 is #54's seventh
     // area's, appended after them.
     part = 30
     while part < 37 { (mut args).push("saved-{part}"); part += 1 }
     (mut args).push("pace")
     (mut args).push("combat-witness")
-    // Slots 37..203 follow pace and the witness flag (cb15's journey 5);
-    // 204..210 are appended for cb14's journey 6, which carries thirteen
+    // Slots 37..203 follow pace and the witness flag (#73's journey 5);
+    // 204..210 are appended for #80's journey 6, which carries thirteen
     // masks and the gates word before the pouch's 167 slots; 211..238 for
-    // cb16's journey 7 (the lore widened by sixteen, the NPCs' twelve);
-    // 239..241 for cb19's journey 8 (the three kept thefts).
+    // #88's journey 7 (the lore widened by sixteen, the NPCs' twelve);
+    // 239..241 for #93's journey 8 (the three kept thefts).
     part = 37
     while part < 242 { (mut args).push("saved-{part}"); part += 1 }
     replay.vocab(take names, take args)
@@ -291,7 +291,7 @@ pub fn vocab() -> replay.Vocab {
 /// An otherwise unused decoded key; skips scenes, inert during play.
 pub const KEY_SKIP: int = 25
 
-/// `m`: the music off, on again (cb03); the live loop's, inert in the
+/// `m`: the music off, on again (#24); the live loop's, inert in the
 /// simulation, recorded like every key so a replay is complete.
 pub const KEY_MUTE: int = 26
 
@@ -299,10 +299,10 @@ pub const KEY_MUTE: int = 26
 pub const KEY_CONFIRM: int = 27
 
 /// Snapshot event slots 30..36 are appended, never renumbering older events
-/// (30..35 cb04f's six slain masks, 36 the seventh area's, cb05); 37..238
-/// follow pace and the witness flag (cb15's 167 pouch slots in journey 5,
-/// cb14's six masks, the gates word and the pouch's slots in journey 6,
-/// cb16's 28 more in journey 7: events 225..252; cb19's three kept thefts
+/// (30..35 #46's six slain masks, 36 the seventh area's, #54); 37..238
+/// follow pace and the witness flag (#73's 167 pouch slots in journey 5,
+/// #80's six masks, the gates word and the pouch's slots in journey 6,
+/// #88's 28 more in journey 7: events 225..252; #93's three kept thefts
 /// in journey 8: events 253..255).
 pub fn saved_event(part: int) -> int {
     if part < 30 then EV_SAVED + part else if part < 37 then 42 + part - 30 else 51 + part - 37

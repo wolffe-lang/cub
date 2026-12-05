@@ -1,5 +1,5 @@
 //! member: false
-//! cb08 — real active strikes, with AI held still to isolate the geometry.
+//! #61 — real active strikes, with AI held still to isolate the geometry.
 
 use controls
 use hitcensus
@@ -189,8 +189,8 @@ fn test_cb08_boar_charge_hits_the_diagonal_edge_not_only_its_centre() {
 }
 
 fn test_cb08_half_cell_right_of_south_needs_the_cardinal_aim() {
-    // cb07's stalled walker: a target0.58 cell right, due south. A
-    // diagonal first bite centres at85, outside the target's cardinal
+    // #56's stalled walker: a target0.58 cell right, due south. A
+    // diagonal first bite centres at 85, outside the target's cardinal
     // bearing128. Touching bodies do not authorize a backwards jaw cone.
     for heading in [96, 128] {
         var s = hitcensus.fixture(sim.ASHEN)

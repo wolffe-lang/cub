@@ -3,14 +3,14 @@
 //! machinery). Two tiers, as pack's:
 //!
 //! - **rich**: the ground's braille and heavy box drawing as pack's, the
-//!   Ashwater `≈`; the creatures are `silhouette`'s pixel bitmaps (cb02b),
+//!   Ashwater `≈`; the creatures are `silhouette`'s pixel bitmaps (#22),
 //!   whose block elements and braille patterns `rich_code_points` lists
 //!   with the ground's; `docs/GLYPHS.md` names every code point and a test
 //!   holds the two together;
 //! - **plain**: code points 0-255 and the sixteen colours only —
 //!   `grid.plain_ok` holds a frame to it and a test holds every sprite.
 //!
-//! Colours are named once in `docs/PALETTE.md` (cb01 writes it; the numbers
+//! Colours are named once in `docs/PALETTE.md` (#7 writes it; the numbers
 //! here are the Shingle's afternoon, the dusk and night keyframes to come
 //! with the areas). The posture bands (the bible's section 3: ears for
 //! stamina, the tail for health) are the cub's variants; the scaffold
@@ -51,21 +51,21 @@ pub const SP_REEDS: int = 6
 pub const SP_ROCK: int = 7
 
 /// Shallows: the Ashwater where it can be waded (variant 0-3: still,
-/// three ripples), lighter than the deep water (cb04).
+/// three ripples), lighter than the deep water (#30).
 pub const SP_SHALLOWS: int = 8
 
-/// Ash (cb05): the burn's ground and Cinderwick's (variant 0-3: bare,
+/// Ash (#54): the burn's ground and Cinderwick's (variant 0-3: bare,
 /// three flecks).
 pub const SP_ASH: int = 9
 
-/// A ruined wall (cb05): broken stone in two faces (variant 0-1).
+/// A ruined wall (#54): broken stone in two faces (variant 0-1).
 pub const SP_WALL: int = 10
 
-/// An ember that never went out (cb05): a glowing coal (variant 0-1, the
-/// pulse; cb14: 2 the Burn's coal under the ash, 3 its flare).
+/// An ember that never went out (#54): a glowing coal (variant 0-1, the
+/// pulse; #80: 2 the Burn's coal under the ash, 3 its flare).
 pub const SP_EMBER: int = 11
 
-/// The Stand's needle floor (cb14): bare, two needle marks, the crown of a
+/// The Stand's needle floor (#80): bare, two needle marks, the crown of a
 /// pine (variant 3, drawn in the cell up-left of a trunk's top).
 pub const SP_NEEDLES: int = 12
 
@@ -158,7 +158,7 @@ pub const C_SHALLOW: int = 14
 pub const ROLE_COUNT: int = 15
 
 /// The colour index a palette role has on a tier (the afternoon; the dusk
-/// and night keyframes come with the areas, cb02).
+/// and night keyframes come with the areas, #14).
 pub fn palette(t: int, role: int) -> int {
     if t == tier.RICH {
         return match role {
@@ -434,7 +434,7 @@ fn plain(sprite: int, v: int) -> grid.Cell {
     }
 }
 
-/// The shadow alpha's eyes (cb04): a black circle in red over its head.
+/// The shadow alpha's eyes (#30): a black circle in red over its head.
 pub const CP_EYE: int = 9679
 
 /// Every code point the rich tier can draw, each once, ascending: the
@@ -443,7 +443,7 @@ pub const CP_EYE: int = 9679
 /// and PAX's font row's specification for cub.
 pub fn rich_code_points() -> List[int] {
     var cps = silhouette.all_code_points()
-    // The NPCs' drawings (cb16): the raven's, the badger's, the ashen's.
+    // The NPCs' drawings (#88): the raven's, the badger's, the ashen's.
     folk.code_points(mut cps)
     // Shifted/shaken head composition can form cells absent from a whole
     // unshifted pose. The rendered-art audit checks these against GLYPHS.
@@ -452,7 +452,7 @@ pub fn rich_code_points() -> List[int] {
         for used in cps { if used == cp { present = true } }
         if !present { (mut cps).push(cp) }
     }
-    // cb18's six original foes: measured from their four-way art sheets.
+    // #86's six original foes: measured from their four-way art sheets.
     for cp in [0x285e, 0x28a9, 0x28c3] {
         var present = false
         for used in cps { if used == cp { present = true } }
@@ -461,7 +461,7 @@ pub fn rich_code_points() -> List[int] {
     (mut cps).push(CP_EYE)
     for cp in [9472, 9474, 9484, 9488, 9492, 9496, 9500, 9508] { (mut cps).push(cp) }
     // The den's quadrant-sampled side view and animated fire, and the
-    // HUD's big scent digits (cb07), which use every quadrant block.
+    // HUD's big scent digits (#56), which use every quadrant block.
     for cp in [
         0x258c,
         0x2590,

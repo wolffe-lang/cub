@@ -1,6 +1,6 @@
 //! A deterministic real-key route witness (the walker is `walker`). The
 //! only numeric fixture inputs are starting scent for growth, the
-//! deliberate cross-area death, and cb04's journey snapshots that start a
+//! deliberate cross-area death, and #30's journey snapshots that start a
 //! boss witness at its area's den.
 
 use controls
@@ -96,7 +96,7 @@ pub fn generate(dir: str) -> int {
         eprint("proof: the town's gate")
         return 1
     }
-    // Cinderwick (cb05): down the lane past the Ashen to the way on, the
+    // Cinderwick (#54): down the lane past the Ashen to the way on, the
     // cold hearth rested at on the way.
     let (hx, hy) = forest.den_position(s.seed, 7)
     if !walker.walk(mut s, mut r, hx, hy) { eprint("proof: the cold hearth"); return 1 }
@@ -117,7 +117,7 @@ pub fn generate(dir: str) -> int {
         eprint("proof: the ridge's edge")
         return 1
     }
-    // The Stand (cb14): up the ridge, under the windthrown pine (a sneak),
+    // The Stand (#80): up the ridge, under the windthrown pine (a sneak),
     // and into the meadow.
     if !fight.walk_on(mut s, mut r, forest.LARKMEADOW) || s.area != 2 {
         eprint("proof: meadow edge")
@@ -159,7 +159,7 @@ pub fn generate(dir: str) -> int {
         n += 1
     }
     if s.area != 1 || !s.mark || s.mark_area != 2 { eprint("proof: cross-area death"); return 1 }
-    // Back up the ridge and under the pine to the meadow (cb14).
+    // Back up the ridge and under the pine to the meadow (#80).
     if !walker.walk(mut s, mut r, mx, my) || s.area != forest.STAND {
         eprint("proof: return to the ridge: area {s.area} at {s.x / sim.FP},{s.y / sim.FP}")
         return 1
@@ -252,7 +252,7 @@ pub fn generate(dir: str) -> int {
     demo(dir)
 }
 
-/// Cinderwick's lane at night at the two sizes (cb05): from the cold
+/// Cinderwick's lane at night at the two sizes (#54): from the cold
 /// hearth, a hundred and twenty ticks down the lane, a frame every forty.
 pub fn lanes(dir: str) -> int {
     for size in [(80, 24), (120, 40)] {
@@ -272,7 +272,7 @@ pub fn lanes(dir: str) -> int {
 /// bosses before it beaten), validated by the save's own decoder.
 fn den_journey(seed: int, den: int) -> sim.Sim {
     let area = forest.den_area(den)
-    // The growth and the bosses beaten by the den (cb14: the Stand's and
+    // The growth and the bosses beaten by the den (#80: the Stand's and
     // the Burn's dens lie past the boar, the Mere's and the Underteeth's
     // past the lynx).
     let kind = if area == forest.CRAGS || area == forest.STAND || area == forest.BURN {
@@ -290,7 +290,7 @@ fn den_journey(seed: int, den: int) -> sim.Sim {
     s.last_den = den
     s.lit_dens = sim.light_den(s.lit_dens, den)
     // The bone cache lies through the sett: its journey squeezed through
-    // (and Dunmoss dug it first, cb16).
+    // (and Dunmoss dug it first, #88).
     if den == 15 {
         s.shortcuts += forest.shortcut_bit(forest.EDGE_SETT)
         s.npc_flags += npc.DUG
@@ -302,7 +302,7 @@ fn den_journey(seed: int, den: int) -> sim.Sim {
     }
 }
 
-/// Every landmark (cb05): from the nearest kept den of its area, the walk
+/// Every landmark (#54): from the nearest kept den of its area, the walk
 /// to the clearing's corner beside it, and one frame there.
 pub fn landmarks(dir: str) -> int {
     let seed = 1
@@ -322,7 +322,7 @@ pub fn landmarks(dir: str) -> int {
                 }
                 id += 1
             }
-            // The Howe and Gravehollow have no den (R-cb14-1): their stones
+            // The Howe and Gravehollow have no den: their stones
             // and the pack's mark are reached from the cold den by the
             // fighter's walk on, as their first screens are.
             let den_less = area == forest.HOWE || area == forest.GRAVEHOLLOW
@@ -411,7 +411,7 @@ fn ember_unguarded(s: sim.Sim, x: int, y: int) -> bool {
     true
 }
 
-/// Cinderwick's witnesses (cb05): a single-file passage walked into a
+/// Cinderwick's witnesses (#54): a single-file passage walked into a
 /// yard, an Ashen's windup parried, an ember stood on, a yard's cache dug
 /// once its guard is down. Each from the cold hearth on seed 1.
 pub fn cinderwick(dir: str) -> int {
@@ -585,7 +585,7 @@ pub fn cinderwick(dir: str) -> int {
     0
 }
 
-/// A replay that begins from a journey snapshot (cb04): `journey 2` and
+/// A replay that begins from a journey snapshot (#30): `journey 2` and
 /// the saved values at tick 0, as a live resume records them.
 fn snapshot_replay(s: sim.Sim) -> replay.Replay {
     var r = replay.new(s.seed, 1, s.cols, s.rows)
@@ -612,7 +612,7 @@ fn snapshot_range(dir: str, name: str, r: replay.Replay, to: int, every: int, fr
     print("witness {name} frames {to} every {every} from {from}")
 }
 
-/// The boss witnesses (cb04): from each boss's den with the bible's growth,
+/// The boss witnesses (#30): from each boss's den with the bible's growth,
 /// the walk to the arena and the scripted fighter's winning fight (seed 1,
 /// 80 by 24); three cases a boss share the keys and differ in their frames:
 /// a windup, the second phase, the beaten boss fading; the alpha's fall
@@ -681,7 +681,7 @@ pub fn bosses(dir: str) -> int {
     0
 }
 
-/// The ghost witnesses (cb04): a short run east of the first den ended by
+/// The ghost witnesses (#30): a short run east of the first den ended by
 /// a numeric death (its archive, written with `--ghost-dir`, is the
 /// committed ghost under tests/ghosts), and a run that walks toward that
 /// spot and stands, showing the mark and the ghost's replay (its case
@@ -719,10 +719,10 @@ pub fn ghosts(dir: str) -> int {
     0
 }
 
-/// The new areas' witnesses (cb04): from each area's den, a walk down the
+/// The new areas' witnesses (#30): from each area's den, a walk down the
 /// route for a hundred and twenty ticks, frames every forty.
 pub fn areas(dir: str) -> int {
-    // The first screens: from each area's den (cb14: the Hush's cold den,
+    // The first screens: from each area's den (#80: the Hush's cold den,
     // the root hollow, the kiln, the dry island, the bone cache) a release
     // and a hundred and twenty steps down the route; the Howe and
     // Gravehollow, which have no den, from the cold den by the fighter's
@@ -763,7 +763,7 @@ pub fn areas(dir: str) -> int {
     0
 }
 
-/// The walk (cb14, the contract's item 5): from the Shingle's start to the
+/// The walk (#80, the contract's item 5): from the Shingle's start to the
 /// Howe's stone mouth along the way on, every boss beaten and its shortcut
 /// open (the alpha fixture's journey at the hollow log), every gate opened
 /// as it comes (the thorns, the windthrown pine, the burnt oak); the tick
@@ -799,7 +799,7 @@ pub fn walk(dir: str) -> int {
     0
 }
 
-/// The title's demo (cb04): the first weasel pair fought from the start,
+/// The title's demo (#30): the first weasel pair fought from the start,
 /// three hundred ticks of ordinary keys; embedded by tools/embed-demo.py.
 pub fn demo(dir: str) -> int {
     var s = sim.new(1, 80, 24)

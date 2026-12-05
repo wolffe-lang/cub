@@ -73,9 +73,9 @@ fn test_cb04b_held_arrow_overrides_lock_aim() {
 }
 
 fn test_cb04b_first_bite_moves_the_body_and_settles_its_lean() {
-    // cb07: the first bite lunges a whole cell forward and a cell to the
+    // #56: the first bite lunges a whole cell forward and a cell to the
     // aim's left, holds it through age 6, and eases back to the
-    // commitment point by its last age (cb04b leaned a quarter and a half
+    // commitment point by its last age (#55 leaned a quarter and a half
     // cell for one tick, which no one saw).
     var s = empty()
     s.heading = 64

@@ -1,4 +1,4 @@
-//! score — the cub's soundtrack (cb03, M-CB3's game half): original parts
+//! score — the cub's soundtrack (#24, M-CB3's game half): original parts
 //! (`score/*.part`, px32's part format, carried in the binary by
 //! tools/score-embed as `parts.lu`) rendered once by the engine's mixer,
 //! and the cue schedule that chooses which sounds. An area's part loops
@@ -18,14 +18,14 @@
 //! where the mixer carries a fade: R-cb03-1 B; the note says so and names
 //! the lair need. The music is original to cub.
 //!
-//! cb17 wrote a part for every area and scene that had none: the ten
+//! #84 wrote a part for every area and scene that had none: the ten
 //! later areas, Moonford at the end, and three moments the schedule reads
 //! from the game (`moment_of`): the lookout's reveal, the Mere's crossing,
 //! the Howe's walk to the stone mouth; the Hush's first entry waits in the
-//! silence (R-cb17-1 A). Twenty-five parts and the silence outnumber the
+//! silence. Twenty-five parts and the silence outnumber the
 //! engine's sixteen-cue mixer, so a replay's mixer holds only the cues its
-//! own scenes reach (`scene_bank_with`, R-cb17-2 A); the live sink writes every
-//! part's WAV, one part at a time (R-cb17-3 A).
+//! own scenes reach (`scene_bank_with`); the live sink writes every
+//! part's WAV, one part at a time.
 
 use forest
 use lands
@@ -38,8 +38,8 @@ use std.process
 pub const TICK_HZ: int = 30
 
 /// The parts, in the bank's order: the title, the three first areas, the
-/// four boss themes (cb04 wires the fights), the den's rest, the death
-/// sting, the crack (cb06); then cb17's: the ten later areas in the
+/// four boss themes (#30 wires the fights), the den's rest, the death
+/// sting, the crack (#49); then #84's: the ten later areas in the
 /// journey's order, Moonford, and the three moments.
 pub fn names() -> List[str] {
     [
@@ -81,7 +81,7 @@ pub fn silence_text() -> str {
 }
 
 /// The area's part, by the area's id (`forest`): every one of the
-/// thirteen has its own since cb17; an id past them is `none`, the
+/// thirteen has its own since #84; an id past them is `none`, the
 /// silence.
 pub fn area_part(area: int) -> str {
     match area {
@@ -226,7 +226,7 @@ pub const MOMENT_CROSSING: int = 2
 /// The Howe's walk: from the fourth standing stone to the stone mouth.
 pub const MOMENT_WALK: int = 3
 
-/// The Hush's wait (R-cb17-1 A): the silence for `HUSH_WAIT` ticks after
+/// The Hush's wait: the silence for `HUSH_WAIT` ticks after
 /// an entry while the cold den is unlit.
 pub const MOMENT_HUSH_WAIT: int = 4
 
@@ -351,7 +351,7 @@ pub fn schedule(cues: List[Cue]) -> Schedule {
 }
 
 /// Ticks a change between an area's ground parts must hold before it
-/// sounds (cb17): the Mere's part and its crossing, the Howe's and its
+/// sounds (#84): the Mere's part and its crossing, the Howe's and its
 /// walk. The sound census found the walker's sway across the fourth
 /// stone's row restarting the walk and the Howe's part within eight
 /// ticks; a second's settle keeps the line from chattering.
@@ -459,7 +459,7 @@ pub const REPLAY_TICKS: int = 180
 
 /// The schedule through the engine's mixer over `replay_scene`: the PCM
 /// the golden pins, every cue's fade and the sting's hold in the bytes.
-/// Its mixer holds only the cues the replay reaches (R-cb17-2 A); the
+/// Its mixer holds only the cues the replay reaches; the
 /// mixer reads only cued slots, so the bytes are the whole bank's.
 pub fn replay_pcm() -> List[byte] ! {invalid} {
     scene_pcm("six")
@@ -488,7 +488,7 @@ fn entry(was: int, now: int) -> List[Shot] {
     [shot(0, in_area(was)), shot(45, in_area(now))]
 }
 
-/// The scene scripts behind the cue-schedule goldens (cb17), one for
+/// The scene scripts behind the cue-schedule goldens (#84), one for
 /// each new part: its trigger from the scene before it, through the real
 /// schedule. `six` is the 180-tick replay above (`replay.pcm`).
 pub fn scene_names() -> List[str] {
@@ -542,7 +542,7 @@ pub fn script(name: str) -> List[Shot] {
     if name == "hush" {
         // The first entry from the Shallows: the wait's 300 ticks of
         // silence, the shadows' motif, the cold den's rest, and leaving it
-        // lit: the motif at once (R-cb17-1 A).
+        // lit: the motif at once.
         var den = in_area(forest.HUSH)
         den.den = true
         return [
@@ -668,7 +668,7 @@ pub fn scene_pcm(name: str) -> List[byte] ! {invalid} {
     all
 }
 
-/// The audible sink (R-cb03-1 B): a WAV per part under `dir` and one
+/// The audible sink: a WAV per part under `dir` and one
 /// player child at a time, the engine's output owner (`sound.Output`).
 pub struct Player {
     out: sound.Output,

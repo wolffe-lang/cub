@@ -1,5 +1,5 @@
 //! member: false
-//! cb08 — actual movement keys, not rectangle-only doorway checks.
+//! #61 — actual movement keys, not rectangle-only doorway checks.
 
 use controls
 use forest

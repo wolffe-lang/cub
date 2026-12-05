@@ -1,6 +1,6 @@
 //! member: false
 //!
-//! The score's promises (cb03): every part parses and has its written
+//! The score's promises (#24): every part parses and has its written
 //! length, the binary carries the committed text, and the cue schedule
 //! does what the design says: an area's loop restarts at its length, an
 //! area change cues the new part (the engine fades the old slot out), a
@@ -10,12 +10,12 @@
 //! silence. The checked machine renders no audio here: the renders are
 //! tools/score-check's, over the binaries.
 //!
-//! cb17's rows: every area and every moment names a part the bank holds
+//! #84's rows: every area and every moment names a part the bank holds
 //! (a missing part is a red row here and a red cue-schedule golden in
 //! tools/score-check), the new parts' written lengths, the moments read
 //! from the game (the reveal, the crossing, the walk, the Hush's wait,
 //! R-cb17-1 A), the end's Moonford, the reveal held to its end, and every
-//! scene script's bank inside the engine's sixteen (R-cb17-2 A).
+//! scene script's bank inside the engine's sixteen.
 
 use forest
 use score
@@ -84,7 +84,7 @@ fn test_cb03_each_part_names_its_cue_fade() {
 fn test_cb03_the_areas_and_bosses_have_their_parts_and_slots() {
     assert(score.area_part(0) == "shingle" && score.area_part(1) == "bramblehold", "areas")
     assert(score.area_part(2) == "larkmeadow", "the meadow")
-    // cb17: cb04's slots (`crags`, `river`, `old-den`), cb05's and cb14's
+    // #84: #30's slots (`crags`, `river`, `old-den`), #54's and #80's
     // `none`s are parts now, named for the areas.
     assert(
         score.area_part(3) == "teeth" &&

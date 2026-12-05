@@ -1,9 +1,9 @@
 //! member: false
 //!
-//! cb04, the world's last three areas: the Teeth, the Shallows and
+//! #30, the world's last three areas: the Teeth, the Shallows and
 //! Gravehollow, each with a den, a path in, an arena on its route and a
 //! shortcut home; the boar's clearing off Bramblehold's route; the area
-//! graph; every census bar of cb02b and cb02c extended to six areas.
+//! graph; every census bar of #22 and #23 extended to six areas.
 
 use art
 use controls
@@ -15,8 +15,8 @@ use terrain
 use tier
 
 fn test_cb04_the_graph_has_six_areas_and_nine_edges() {
-    // cb05: seven areas (Cinderwick threaded between the Shingle and
-    // Bramblehold), eight dens in the first bank, ten edges. cb14: thirteen
+    // #54: seven areas (Cinderwick threaded between the Shingle and
+    // Bramblehold), eight dens in the first bank, ten edges. #80: thirteen
     // areas (the Stand, the Burn, the Mere, the Underteeth, the Howe and
     // Gravehollow split off the Hush), twenty edges.
     assert(forest.AREAS == 13 && forest.DENS == 8 && forest.EDGES == 20, "the counts")
@@ -25,7 +25,7 @@ fn test_cb04_the_graph_has_six_areas_and_nine_edges() {
     assert(forest.other(forest.BRAMBLEHOLD, 2) == forest.SHINGLE, "the log still runs to the bank")
     // The way on: Shingle, Bramblehold, the Stand, Larkmeadow, the Burn, the
     // Teeth, the Mere, the Shallows, the Hush, the Howe, Gravehollow, one
-    // path edge between each pair (cb14).
+    // path edge between each pair (#80).
     assert(forest.other(forest.LARKMEADOW, 4) == forest.BURN, "the meadow leads to the burn")
     assert(forest.other(forest.CRAGS, 5) == forest.MERE, "the crags lead to the mere")
     assert(forest.other(forest.RIVER, 6) == forest.HUSH, "the river leads to the hush")
@@ -62,7 +62,7 @@ fn test_cb04_the_graph_has_six_areas_and_nine_edges() {
         e += 1
     }
     // Each new area has one den near its entry (the ledge cleft a little
-    // further in since cb05, a den's spacing from the last warm hollow).
+    // further in since #54, a den's spacing from the last warm hollow).
     assert(
         forest.den_area(4) == forest.CRAGS &&
             forest.den_area(5) == forest.RIVER &&
@@ -83,8 +83,8 @@ fn test_cb04_every_area_reaches_its_dens_portals_and_arena() {
     // The flood over the real tiles is the shipping binary's audit (fifty
     // seeds, both fields, every area); the checked machine samples what it
     // floods: the spine walkable row by row, every den, portal and arena
-    // centre on open ground, in three seeds, for cb04's three areas
-    // (cb14's own are `map_test`'s).
+    // centre on open ground, in three seeds, for #30's three areas
+    // (#80's own are `map_test`'s).
     var seed = 0
     while seed < 3 {
         let field = 80
@@ -182,7 +182,7 @@ fn arenas_are_open_ground_inside_their_bounds(seed: int) {
                 var pillars = 0
                 var dy = 0 - r
                 while dy <= r {
-                    // Every other column (cb14: the radii grew by half; the
+                    // Every other column (#80: the radii grew by half; the
                     // whole bowl is the audit's).
                     var dx = 0 - r
                     while dx <= r {
@@ -262,11 +262,11 @@ fn test_cb04_the_shallows_are_waded_at_half_pace() {
     assert(cx > b, "the ford's arena straddles the bank")
 }
 
-/// cb02b's and cb02c's rules in areas `lo` to `hi` (exclusive), sampled
+/// #22's and #23's rules in areas `lo` to `hi` (exclusive), sampled
 /// (the fifty-seed, every-position census is the shipping binary's audit):
 /// a row of each area drawn on both tiers with no empty forest cell and no
 /// flat pair, stone included; every `step`-th spine cell in its area's one
-/// path colour. A test takes two or four areas (cb14: the checked
+/// path colour. A test takes two or four areas (#80: the checked
 /// machine's budget).
 fn texture_and_path_bars(lo: int, hi: int, step: int) {
     var area = lo
@@ -304,7 +304,7 @@ fn texture_and_path_bars(lo: int, hi: int, step: int) {
             while y <= forest.length(area) {
                 let x = forest.spine(0, area, y)
                 let k = forest.kind(0, 80, area, x, forest.origin(0, area) + y)
-                // cb14: a stepping stone, a gate's cell, a glow-worm
+                // #80: a stepping stone, a gate's cell, a glow-worm
                 // cluster or the spring on the route draws as itself.
                 if k != terrain.STONE &&
                     k != terrain.GATE &&

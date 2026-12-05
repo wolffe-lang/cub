@@ -1,4 +1,4 @@
-//! Explicit cb18 test arenas, separate from the live journey parser.
+//! Explicit #86 test arenas, separate from the live journey parser.
 //! Replays use the existing pk1 key vocabulary; the command's foe argument
 //! selects the disclosed arena fixture, never an event that teleports play.
 

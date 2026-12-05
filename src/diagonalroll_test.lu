@@ -1,5 +1,5 @@
 //! member: false
-//! cb08 R6 A preserves cb04b R4: travel is latched, locked facing tracks.
+//! #61 R6 A preserves #55 R4: travel is latched, locked facing tracks.
 
 use controls
 use forest

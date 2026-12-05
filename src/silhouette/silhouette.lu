@@ -1,4 +1,4 @@
-//! silhouette — solid sprites from pixels (cb02b). A silhouette is a bitmap
+//! silhouette — solid sprites from pixels (#22). A silhouette is a bitmap
 //! at the rich tier's finest grain, two pixels across and four down a
 //! cell: the braille grid, whose pixels are square at a 1:2 cell. One
 //! drawing per creature, facing north; east, south and west are the same
@@ -165,7 +165,7 @@ pub fn anchor(b: Bitmap, facing: int) -> (int, int) {
 
 /// The cells a drawing `w` by `h` pixels covers facing `facing`, from its
 /// anchor cell, without building it: `(dc, dr, cols, rows)`, the left
-/// column and top row offsets and the size, as `draw_at` places it (cb02c:
+/// column and top row offsets and the size, as `draw_at` places it (#23:
 /// the simulation's bodies are these rectangles; `gait_test` holds them to
 /// the drawings).
 pub fn footprint(w: int, h: int, facing: int) -> (int, int, int, int) {
@@ -184,7 +184,7 @@ pub fn cub_size() -> (int, int) {
 
 /// A ground foe's drawing's size in pixels, north (the simulation's
 /// kinds: 0 weasel, 1 fox, 3 deer; the bosses 4 boar, 5 lynx, 6 elk, 7
-/// shadow alpha, cb04: big bodies, two to three cells larger than the cub
+/// shadow alpha, #30: big bodies, two to three cells larger than the cub
 /// each way).
 pub fn foe_size(kind: int) -> (int, int) {
     match kind {
@@ -199,7 +199,7 @@ pub fn foe_size(kind: int) -> (int, int) {
     }
 }
 
-/// The wolf the cub becomes at the end (cb04): the cub's drawing grown
+/// The wolf the cub becomes at the end (#30): the cub's drawing grown
 /// one size, twelve pixels across and twenty-four down (six cells by six
 /// north, twelve by three east).
 pub fn wolf_size() -> (int, int) {
@@ -275,7 +275,7 @@ fn row(s: str, mut out: List[str]) {
 // across and sixteen down is four cells by four north and eight by two
 // east; the weasel is four across (two cells by three, six by one).
 
-/// The tail's offset at eighth `phase` of a wag (cb02c, R-cb02c-2 A):
+/// The tail's offset at eighth `phase` of a wag (#23):
 /// walking the full swing, two pixels each side, through the middle;
 /// standing (or sneaking, panting, winding up) a slow sway of one pixel.
 /// Eight steps a wag, so the tail passes through every intermediate frame.
@@ -335,7 +335,7 @@ pub fn cub(pose: int, legs: int, tail: int) -> Bitmap {
     cub_posed(pose, legs, tail, 0, 0)
 }
 
-/// The cub with its health and its breath in the drawing (cb03, posture as
+/// The cub with its health and its breath in the drawing (#24, posture as
 /// HUD): `hurt` is the health band (0 full, 1 hurt, 2 badly hurt, 3
 /// dying) and `breath` the breath's frame (1 the in-breath; panting, 1
 /// the open mouth). Hurt, the ears go back (1: along the head; 2: laid
@@ -349,7 +349,7 @@ pub fn cub_posed(pose: int, legs: int, tail: int, hurt: int, breath: int) -> Bit
     let swing = legs % 2 == 0
     let low = pose == 2 || pose == 3 || hurt >= 3
     let open = pose == 3 && breath == 1 && hurt < 3
-    // The snap (pose 5, cb07): the jaws thrown open at the nose, the ears
+    // The snap (pose 5, #56): the jaws thrown open at the nose, the ears
     // back along the head, the tail straight out behind: the strike's
     // body, stretched from jaw to tail, distinct from the walk and the
     // lunge's crouch.
@@ -420,7 +420,7 @@ pub fn cub_posed(pose: int, legs: int, tail: int, hurt: int, breath: int) -> Bit
 /// ears, shoulders, haunches and trailing tail drawn on the diagonal.
 /// Its own canvas is 16 by 16 pixels, not a turned cardinal rectangle.
 /// Poses share the cardinal rules; their ears, paws, breath and tail are
-/// redrawn here. Pose 5 is the forward snap (cb07).
+/// redrawn here. Pose 5 is the forward snap (#56).
 pub fn cub_diagonal(pose: int, legs: int, tail: int, hurt: int, breath: int) -> Bitmap {
     var r = List[str]()
     let low = pose == 2 || pose == 3 || hurt >= 3
@@ -603,7 +603,7 @@ pub fn foe(kind: int, phase: int, fade: int) -> Bitmap {
     b
 }
 
-/// An Ashen (cb05): one of Cinderwick's dead from above, four pixels
+/// An Ashen (#54): one of Cinderwick's dead from above, four pixels
 /// across and twelve down (two cells by three north, six by one turned):
 /// the head, the shoulders, a long thin body, the legs. The windup is the
 /// tell a person reads: the arms rise, slowly, up beside the head; the
@@ -709,7 +709,7 @@ pub fn bundle(opened: bool) -> Bitmap {
     parse(r)
 }
 
-/// The bosses (cb04), each one drawing facing north, its tells postures of
+/// The bosses (#30), each one drawing facing north, its tells postures of
 /// the drawing: 0 hunt, 1 windup, 2 strike, 3 recovery, 4 stagger; the
 /// alpha's 7 guard (its parry) and 8 hop (its dodge). A death erodes the
 /// head at fifteen ticks and the body at thirty (the boss fade is forty-
@@ -907,7 +907,7 @@ fn alpha(phase: int) -> Bitmap {
     parse(r)
 }
 
-/// The wolf the cub becomes at the end (cb04): the cub's drawing grown
+/// The wolf the cub becomes at the end (#30): the cub's drawing grown
 /// one size, solid, the tail long; `pose` 0 stands, 1 walks (`legs` the
 /// paws' frame), as the cub's.
 pub fn wolf(pose: int, legs: int) -> Bitmap {
@@ -998,7 +998,7 @@ fn collect(b: Bitmap, mut seen: List[bool], mut cps: List[int]) {
 
 /// Every code point every silhouette can draw, facing each way, each once,
 /// ascending: what `docs/GLYPHS.md` must list for them. A presence table
-/// does the dedup (cb04: the bosses doubled the drawings, and a linear
+/// does the dedup (#30: the bosses doubled the drawings, and a linear
 /// scan per cell put the checked tests over their budget).
 pub fn all_code_points() -> List[int] {
     var cps = List[int]()
@@ -1007,7 +1007,7 @@ pub fn all_code_points() -> List[int] {
     var n = 0
     while n < CP_SPAN { (mut seen).push(false); n += 1 }
     // The cub's frames, one cell row at a time with the parameters that
-    // reach it (cb03: the health bands and the breath multiply the frames,
+    // reach it (#24: the health bands and the breath multiply the frames,
     // and the checked machine's budget is finite): rows 0-3 the head
     // (the pose, a dying head, the pant's mouth); rows 4-7 the ears, neck,
     // shoulders and fore paws (the pose, the paws, every band, the
@@ -1048,7 +1048,7 @@ pub fn all_code_points() -> List[int] {
         hurt += 1
     }
     // Measured diagonal repertoire, independently checked by the exhaustive
-    // native art study. Rebuilding all410 states here exhausts the checked
+    // native art study. Rebuilding all 410 states here exhausts the checked
     // machine's budget before the glyph-document test reaches its assertion.
     for cp in diagonal_code_points() {
         if !seen[cp - CP_BASE] {
@@ -1107,7 +1107,7 @@ pub fn all_code_points() -> List[int] {
     cps
 }
 
-/// The measured diagonal repertoire, from all410 cub/wolf parameter
+/// The measured diagonal repertoire, from all 410 cub/wolf parameter
 /// states and their four rotations. `diagonalstudy.write_all` independently
 /// verifies this exact set against the rendered rich cells on every art
 /// golden run. Cache only the enumeration, never the drawings.

@@ -1,6 +1,6 @@
 //! member: false
 //!
-//! cb02b, the grove: the forest texture everywhere, a coast a screen past
+//! #22, the grove: the forest texture everywhere, a coast a screen past
 //! the view with four branches, a second area that fills its field, a save
 //! that carries the field, and a cub that is one drawing turned.
 
@@ -16,7 +16,7 @@ use tier
 
 /// Render terrain rows of a frame about a camera and check them: every
 /// forest cell drawn, no two adjacent foliage cells identical. `s` is a
-/// journey of `seed` at `field`'s screen, moved here (cb19: one `sim.new` a
+/// journey of `seed` at `field`'s screen, moved here (#93: one `sim.new` a
 /// field, not one a position, since every `sim.new` places the Shingle's
 /// foes against Quill's den perch, the checked machine's budget).
 fn textured_rows(
@@ -87,7 +87,7 @@ fn test_cb02b_forest_texture_everywhere() {
 }
 
 fn test_cb02b_coast_reaches_a_screen_past_the_view() {
-    // One screen past the initial view's edge, floor 120 (R-cb02b-1 A): the
+    // One screen past the initial view's edge, floor 120: the
     // jetty at a field's end is never in view from the spawn.
     assert(forest.coast_extent(80) == 120 && forest.coast_extent(200) == 300, "the extents")
     assert(forest.half_width(80) == 48 && forest.half_width(200) == 108, "the inland widths")
@@ -118,7 +118,7 @@ fn test_cb02b_coast_reaches_a_screen_past_the_view() {
 }
 
 fn test_cb02b_four_branches_leave_the_coast() {
-    // Four offshoots, two each side of the thorn path (R-cb02b-3 A), each
+    // Four offshoots, two each side of the thorn path, each
     // a clear walk from its mouth on the shore to its alcove.
     assert(forest.cache_count(forest.SHINGLE) == 4 && forest.required(forest.SHINGLE) == 7, "four")
     var seed = 0
@@ -162,7 +162,7 @@ fn test_cb02b_four_branches_leave_the_coast() {
 
 fn test_cb02b_the_field_is_saved_and_never_moves() {
     // The field is the terminal's columns at the start (floor 80), kept
-    // through a resize and a resume in another terminal (R-cb02b-4 A).
+    // through a resize and a resume in another terminal.
     var s = sim.new(1, 200, 60)
     assert(s.field == 200, "the field at the start")
     sim.resize(mut s, 80, 24)

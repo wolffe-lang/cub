@@ -1,6 +1,6 @@
 //! member: false
 //!
-//! The HUD (cb07): health, stamina, scent and nothing else. The bars sit
+//! The HUD (#56): health, stamina, scent and nothing else. The bars sit
 //! flush on the map with their one-word labels, no fill and no rail; the
 //! scent is one big number in the bottom right corner. The frame census
 //! holds every painted cell to the HUD's plan.
@@ -40,7 +40,7 @@ fn test_cb07_the_fills_and_rails_are_gone() {
         art.render(s, t, mut full)
         var bare = grid.new(24, 80)
         art.render_bare(s, t, mut bare)
-        // Rows 0, 2 and 4 (cb04b's rails) and row 6 are the map's own.
+        // Rows 0, 2 and 4 (#55's rails) and row 6 are the map's own.
         for row in [0, 2, 4, 6] {
             var col = 0
             while col < 80 {

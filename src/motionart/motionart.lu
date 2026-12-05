@@ -76,7 +76,7 @@ pub fn shifted(
 /// `shifted` for a body whose head is shaken: the body's rows at `(dx,
 /// dy)` and its head row a further `(hdx, hdy)` on, composed into one
 /// bitmap before drawing, so the two never overwrite each other's cells
-/// (cb07: a head swung diagonally lands beside the body's cells, and a
+/// (#56: a head swung diagonally lands beside the body's cells, and a
 /// cell both touch shows both; drawn one after the other, the second
 /// erased the first's pixels there and the body lost its front).
 pub fn shifted_shaken(

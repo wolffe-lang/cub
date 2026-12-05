@@ -1,4 +1,4 @@
-//! demo — the title's recorded demo (cb04): tests/cases/demo.pk, the
+//! demo — the title's recorded demo (#30): tests/cases/demo.pk, the
 //! real-key script the proof generates, embedded line by line so the title
 //! plays it from the binary alone. Written by tools/embed-demo.py; a test
 //! holds it to the case file.

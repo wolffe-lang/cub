@@ -1,6 +1,6 @@
 //! member: false
 //!
-//! cb14, the map overhaul: thirteen areas on one line with the Underteeth
+//! #80, the map overhaul: thirteen areas on one line with the Underteeth
 //! hanging off it, the gates each area's way on is held by, the ground
 //! rules of the new areas (the ash drifts, the stepping stones, the
 //! spring, the flare, the lookout's reveal), the alcoves' bits and slots,
@@ -103,7 +103,7 @@ fn test_cb14_thirteen_areas_on_one_line_and_twenty_edges_agreeing() {
 }
 
 fn test_cb14_the_journey_grew_by_half_and_the_dens_fill_the_second_bank() {
-    // Cells of spine along the way on: cb05's seven areas 1648; after, the
+    // Cells of spine along the way on: #54's seven areas 1648; after, the
     // Hush cut to 160, Gravehollow 128 and four areas of 224 added.
     let line = [0, 6, 1, 7, 2, 8, 3, 9, 4, 5, 11, 12]
     var before = 160 + 240 + 288 + 288 + 224 + 224 + 224
@@ -153,7 +153,7 @@ fn test_cb14_the_journey_grew_by_half_and_the_dens_fill_the_second_bank() {
     }
 }
 
-/// One area's route and destinations, sampled as cb04's reach test
+/// One area's route and destinations, sampled as #30's reach test
 /// samples: the spine walkable row by row, every portal, den, alcove,
 /// landmark and the arena's centre on open ground, the meander bound; one
 /// seed on the checked machine (a flood is past its budget), the
@@ -337,7 +337,7 @@ fn test_cb14_every_alcove_has_its_own_bit_and_a_named_slot() {
         assert(lore.line(id).len > 20, "line {id} written")
         id += 1
     }
-    // The new areas have no route groups; their guards stand, and cb18's
+    // The new areas have no route groups; their guards stand, and #86's
     // six kinds are appended after them (their own rows: newfoe_areas_test).
     for a in [7, 8, 9, 10, 11, 12] {
         assert(sim.group_count(a) == 0, "no route groups in area {a}")
@@ -417,7 +417,7 @@ fn test_cb14_the_sett_is_a_growth_gate_of_paw_two() {
     )
     assert(s.paw == 1, "a fresh cub's paw")
     assert(sim.blocked(s, px / sim.FP, py / sim.FP), "the squeeze holds a cub of paw one")
-    // cb16 (R-cb16-4 A): Dunmoss digs the sett first; the paw is still the
+    // #88: Dunmoss digs the sett first; the paw is still the
     // squeeze's own gate.
     s.npc_flags = npc.DUG
     s.x = px
@@ -611,14 +611,14 @@ fn test_cb14_schema_seven_carries_thirteen_masks_and_older_schemas_migrate() {
             fresh.contains("slain 0 0 0 0 0 0 0 0 0 0 0 0 0\ngates 0\n"),
         "written as seven with empty new masks",
     )
-    // A journey-5 snapshot (cb15: 204 values, seven masks and the pouch's
+    // A journey-5 snapshot (#73: 204 values, seven masks and the pouch's
     // 167 slots) and a journey-4 snapshot (37 values) are still read.
     let v = journey.snapshot(s)
     var five_values = List[int]()
     var i = 0
     while i < 37 { (mut five_values).push(if i < 30 then v[i] else 0); i += 1 }
     // The pouch's seven scalars and first 32 lore slots, then its 128
-    // pickups (cb16's 16 further lore slots and the NPCs' 12 dropped).
+    // pickups (#88's 16 further lore slots and the NPCs' 12 dropped).
     i = 44
     while i < 44 + 7 + 32 { (mut five_values).push(v[i]); i += 1 }
     i = 44 + 7 + 48
