@@ -27,6 +27,10 @@ stage() {
     echo "ci-stage $name END utc=$(date -u +%FT%TZ) elapsed_seconds=$(($(date +%s) - started)) status=$status"
     return "$status"
 }
+stage public-text-self-test python3 -I tools/check-public-text --self-test
+# The container may see the mounted checkout as another user's: trust it for this
+# check's own git calls only.
+stage public-text env GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory 'GIT_CONFIG_VALUE_0=*' python3 -I tools/check-public-text
 stage python-tests python3 -I -m unittest discover -s tests -p '*_test.py'
 stage pty-fixtures python3 -I tools/prepare-pty
 stage engine-check .lair/tools/check-linux
