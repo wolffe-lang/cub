@@ -123,7 +123,7 @@ def feel_combo_once(session):
     trace. True when strike 3 began. False when a link was read only after
     its strike and its grace had ended: under a stalled CPU the game steps
     every due tick at one wake and reads input only at the first (cb19 saw
-    38 ticks stepped in half a millisecond on hasu beside eight busy loops),
+    38 ticks stepped in half a millisecond on a Linux host beside eight busy loops),
     so a window can pass with no byte readable in it. A link read inside its
     window (or its grace) that does not chain is never retried: its strike
     never comes and the row fails by name."""
