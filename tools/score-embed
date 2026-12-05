@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """tools/score-embed — write src/score/parts.lu from score/*.part.
 
-The parts are written and reviewed as text under score/ (px32's part
+The parts are written and reviewed as text under score/ (pax#36's part
 format); the game carries them inside its binary, so `cub` plays from any
 directory and an install needs no data files. This tool is the one way
 the module is written; `src/score_test.lu` holds the embedded text to the

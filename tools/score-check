@@ -6,7 +6,7 @@
 For the native and the release binary: every part renders to the bytes
 the golden pins (tests/goldens/score/<name>.sha256 holds the PCM's sha256
 and length; <name>.head.pcm its first second, so a diff has bytes to show:
-R-cb03-4 B), the cue schedule's replay renders to tests/goldens/score/
+adopted), the cue schedule's replay renders to tests/goldens/score/
 replay.pcm (the whole six seconds), each loop's seam is quiet (the last
 tick under the bar, the first tick's attack rising from near silence), a
 WAV carries the canonical header over the same bytes, and a part that does
@@ -186,7 +186,7 @@ def main():
         for name, ticks in SCENES:
             played[name] = check_scene(binary, tier, name, ticks, update)
         s = played["hush"]
-        # R-cb17-1 A: the Shallows fade out over their 9 ticks from tick 45;
+        # Adopted: the Shallows fade out over their 9 ticks from tick 45;
         # from tick 55 to the wait's end (tick 345) nothing.
         quiet = peak(s[55 * TICK:345 * TICK])
         assert quiet == 0, "score-hush %s FAILED: the first entry's wait peaks at %d" % (tier, quiet)

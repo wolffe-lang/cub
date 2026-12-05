@@ -2120,7 +2120,7 @@ def cb19_old_save_default(binary, ctx):
     second = base / 'save.cub1-old-2'
     if not second.is_file() or b'seed 8 ' not in second.read_bytes():
         problems.append('the second old save was not kept as save.cub1-old-2')
-    # R-cb19-5: a newer cub's save is left where it is, one warning.
+    # Adopted: a newer cub's save is left where it is, one warning.
     newer = b'CUB 99\nseed 7 difficulty 0\ncheck 1\n'
     (base / 'save').write_bytes(newer)
     session = ctx.Session([binary, '--mute', '--trace', '--tier', 'plain'], 24, 80, env)
