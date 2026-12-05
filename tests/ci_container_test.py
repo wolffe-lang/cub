@@ -215,15 +215,16 @@ class ContainerCacheTests(unittest.TestCase):
     def test_stage_markers_keep_every_gate(self):
         result = self.run_staged_gate()
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assert_stages(result, ['python-tests', 'pty-fixtures', 'engine-check', 'native-goldens',
-                                    'score-check', 'native-gameplay', 'release-gameplay', 'memory-gate'])
+        self.assert_stages(result, ['public-text-self-test', 'public-text', 'python-tests', 'pty-fixtures',
+                                    'engine-check', 'native-goldens', 'score-check', 'native-gameplay',
+                                    'release-gameplay', 'memory-gate'])
         self.assertIn('cub check-linux: green', result.stdout)
 
     def test_the_ci_leg_leaves_only_the_gameplay_gates_to_their_job(self):
         result = self.run_staged_gate(args=('--no-gameplay',))
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assert_stages(result, ['python-tests', 'pty-fixtures', 'engine-check', 'native-goldens',
-                                    'score-check', 'memory-gate'])
+        self.assert_stages(result, ['public-text-self-test', 'public-text', 'python-tests', 'pty-fixtures',
+                                    'engine-check', 'native-goldens', 'score-check', 'memory-gate'])
         self.assertNotIn('gameplay START', result.stdout)
         self.assertIn('cub check-linux --no-gameplay: green', result.stdout)
         self.assertNotIn('cub check-linux: green', result.stdout)
