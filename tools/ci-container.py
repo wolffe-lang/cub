@@ -12,9 +12,19 @@ import time
 ROOT = Path(__file__).resolve().parent.parent
 
 
+def recipe_files(root):
+    """The files the engine's image is built from, in the order the staged
+    .lair/tools/in-container reads them for its tag: the Containerfile,
+    ci/apt-retry and every file under ci/bootstrap/ (#105)."""
+    ci = root / '.lair/ci'
+    return [ci / 'Containerfile', ci / 'apt-retry'] + sorted(p for p in (ci / 'bootstrap').glob('*') if p.is_file())
+
+
 def image_name(root):
-    recipe = root / '.lair/ci/Containerfile'
-    return 'localhost/pack-ci:' + hashlib.sha256(recipe.read_bytes()).hexdigest()[:16]
+    digest = hashlib.sha256()
+    for path in recipe_files(root):
+        digest.update(path.read_bytes())
+    return 'localhost/pack-ci:' + digest.hexdigest()[:16]
 
 
 def inspect(engine, image):
