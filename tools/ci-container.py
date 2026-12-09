@@ -17,7 +17,7 @@ def recipe_files(root):
     .lair/tools/in-container reads them for its tag: the Containerfile,
     ci/apt-retry and every file under ci/bootstrap/ (#105)."""
     ci = root / '.lair/ci'
-    return [ci / 'Containerfile', ci / 'apt-retry'] + sorted(p for p in (ci / 'bootstrap').glob('*') if p.is_file())
+    return [ci / 'Containerfile'] + sorted(p for p in (ci / 'bootstrap').glob('*') if p.is_file())
 
 
 def image_name(root):
