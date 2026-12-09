@@ -95,6 +95,8 @@ jobs:
       - run: python3 -I .lair/ci/memgate-test.py
       - name: the engine pin's toolchain fetcher retries through any error (ci/lair-pin-test.py)
         run: python3 -I ci/lair-pin-test.py
+      - name: the prepared image is the one the tests run in (ci/container-tag-test.py)
+        run: python3 -I ci/container-tag-test.py
   linux:
     # tier: pr
     name: linux x86-64 (fmt, tests, builds, goldens, pty rows in the container)
@@ -118,7 +120,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: target/ci-container/image.tar
-          key: lair-container-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.lair/ci/Containerfile') }}
+          key: lair-container-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.lair/ci/Containerfile', '.lair/ci/apt-retry', '.lair/ci/bootstrap/*') }}
       - name: provision the pinned Linux image
         run: python3 -I tools/ci-container.py prepare
       # Save BEFORE tests: even a costly cold fill followed by a test timeout
@@ -170,7 +172,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: target/ci-container/image.tar
-          key: lair-container-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.lair/ci/Containerfile') }}
+          key: lair-container-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.lair/ci/Containerfile', '.lair/ci/apt-retry', '.lair/ci/bootstrap/*') }}
       - name: provision the pinned Linux image
         run: python3 -I tools/ci-container.py prepare
       - name: save the pinned Linux image
@@ -291,7 +293,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: target/ci-container/image.tar
-          key: lair-container-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.lair/ci/Containerfile') }}
+          key: lair-container-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.lair/ci/Containerfile', '.lair/ci/apt-retry', '.lair/ci/bootstrap/*') }}
       - name: provision the pinned Linux image
         run: python3 -I tools/ci-container.py prepare
       - name: save the pinned Linux image
