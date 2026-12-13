@@ -160,7 +160,7 @@ class ContainerCacheTests(unittest.TestCase):
         gameplay = workflow.split('\n  macos-gameplay:', 1)[1].split('\n  perf:', 1)[0]
         self.assertNotIn('tools/gameplay.py', macos)
         self.assertIn('.lair/tools/goldens --bin target/native/cub', macos)
-        self.assertIn('runs-on: macos-latest', gameplay)
+        self.assertRegex(gameplay, r'(?m)^    runs-on:[ \t]+macos-(?:[0-9]{2}|latest)[ \t]*$')
         self.assertNotIn('# tier: pr', gameplay)
         self.assertLess(gameplay.index('.lair/tools/build --all'),
                         gameplay.index('tools/gameplay.py --bin target/native/cub'))
