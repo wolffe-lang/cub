@@ -25,6 +25,13 @@ class ContainerCacheTests(unittest.TestCase):
         self.recipe = self.root / '.lair/ci/Containerfile'
         self.recipe.parent.mkdir(parents=True)
         self.recipe.write_text('FROM example:fixture\n')
+        ci = self.recipe.parent
+        (ci / 'apt-retry').write_text('# fixture retry script\n')
+        bootstrap = ci / 'bootstrap'
+        bootstrap.mkdir()
+        # Create in reverse order so the tag check requires filename order.
+        (bootstrap / 'z.pem').write_bytes(b'fixture z certificate\n')
+        (bootstrap / 'a.pem').write_bytes(b'fixture a certificate\n')
         self.archive = self.root / 'target/ci-container/image.tar'
         self.image = cache.image_name(self.root)
         self.calls = []
