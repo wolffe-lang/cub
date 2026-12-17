@@ -49,10 +49,19 @@ class ContainerCacheTests(unittest.TestCase):
         with mock.patch.object(cache.subprocess, 'run', side_effect=self.engine):
             cache.prepare(self.root, 'fixture-engine')
 
-    def test_tag_matches_engine_recipe_hash_and_changes_with_recipe(self):
-        self.assertEqual(self.image, 'localhost/pack-ci:' + hashlib.sha256(self.recipe.read_bytes()).hexdigest()[:16])
-        self.recipe.write_text('FROM example:changed\n')
-        self.assertNotEqual(self.image, cache.image_name(self.root))
+    def test_tag_matches_engine_input_hash_and_changes_with_every_input(self):
+        ci = self.recipe.parent
+        inputs = (self.recipe, ci / 'apt-retry', ci / 'bootstrap/a.pem', ci / 'bootstrap/z.pem')
+        payload = b''.join(path.read_bytes() for path in inputs)
+        self.assertEqual(self.image, 'localhost/pack-ci:' + hashlib.sha256(payload).hexdigest()[:16])
+        for path in inputs:
+            with self.subTest(input=path.name):
+                original = path.read_bytes()
+                path.write_bytes(original + b'changed\n')
+                try:
+                    self.assertNotEqual(self.image, cache.image_name(self.root))
+                finally:
+                    path.write_bytes(original)
 
     def test_cold_cache_builds_and_saves_exact_image(self):
         self.prepare()
@@ -127,7 +136,7 @@ class ContainerCacheTests(unittest.TestCase):
                    'actions/cache/save@v4', 'tools/ci-container.py run -- tools/check-linux --no-gameplay']
         offsets = [linux.index(marker) for marker in markers]
         self.assertEqual(offsets, sorted(offsets))
-        self.assertIn("hashFiles('.lair/ci/Containerfile')", linux)
+        self.assertIn("hashFiles('.lair/ci/Containerfile', '.lair/ci/apt-retry', '.lair/ci/bootstrap/*')", linux)
         self.assertIn('${{ runner.arch }}', linux)
         self.assertIn('cache-primary-key', linux)
         self.assertNotIn('restore-keys:', linux)
